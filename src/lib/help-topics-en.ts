@@ -1,0 +1,132 @@
+// Help topics beyond the start-page FAQ (English, British spelling). Same
+// ids and order as help-topics-de.ts.
+import type { HelpTopicSource } from "./help-knowledge";
+import { formatPrice, PRODUCTS } from "./products";
+
+export const HELP_TOPICS_EN: HelpTopicSource[] = [
+  {
+    id: "sign-up",
+    question: "How do I sign up?",
+    answer:
+      "Click “Sign up” at the top. You can register with your email address and a password, or with “Continue with Google”. The password needs at least 10 characters with upper- and lower-case letters, a digit and a special character. If you sign up by email, you'll get an email with a confirmation link – your account is active once you've clicked it.",
+    inCatalog: false,
+  },
+  {
+    id: "sign-in-problems",
+    question: "I can't log in – what can I do?",
+    answer:
+      "First check that you've confirmed your email address with the link in the confirmation email. The link is valid for 1 hour; after that an unconfirmed registration is deleted automatically and you simply sign up again. If you've forgotten your password, click “Forgot your password?” when logging in. If you signed up with Google, log in with “Continue with Google”.",
+    inCatalog: true,
+  },
+  {
+    id: "forgot-password",
+    question: "I've forgotten my password.",
+    answer:
+      "Click “Forgot your password?” when logging in and enter your email address. If it's registered with us, you'll get an email with a link where you choose a new password. If the link has expired or was already used, just request a new one.",
+    inCatalog: false,
+  },
+  {
+    id: "confirmation-mail",
+    question: "The confirmation email hasn't arrived.",
+    answer:
+      "Please also check your spam or promotions folder. The confirmation link is valid for 1 hour. After that the unconfirmed registration is deleted automatically and you can sign up again with the same email address.",
+    inCatalog: false,
+  },
+  {
+    id: "create-event",
+    question: "How do I create an event?",
+    answer:
+      "Log in and click “Create event” on the start page. Enter a name and choose a design, the date and the event language; if you like, protect the event with a password or limit the number of participants. Your free event needs a fixed date no more than 3 months ahead. You then land on your event page and can share the link.",
+    inCatalog: true,
+  },
+  {
+    id: "edit-event",
+    question: "How do I edit my event?",
+    answer:
+      "Open your event page – you'll find it on the start page under “My events”. You edit the heading, welcome text, location, date and contact details right on the page with the pencil. You change the design, password and number of participants in the event settings via the gear at the logo.",
+    inCatalog: true,
+  },
+  {
+    id: "delete-event",
+    question: "How do I delete an event?",
+    answer:
+      "On the start page, under “My events”, every event has a delete button. Once you confirm, the event and its whole guest list are deleted – this can't be undone. If you delete your free event, you don't get a new free one.",
+    inCatalog: false,
+  },
+  {
+    id: "add-guests",
+    question: "How do guests get onto the guest list?",
+    answer:
+      "Your guests add themselves: they open the invitation link and accept or decline, without an account. They add companions by name, and companions are counted. You can also add guests yourself with “+ Add guest” in the guest list on your event page.",
+    inCatalog: true,
+  },
+  {
+    id: "remove-guest",
+    question: "How do I change or remove an entry in the guest list?",
+    answer:
+      "In the guest list on the event page, every entry has a pencil to edit it and a bin to delete it. Your guests can also change or delete their entry via the invitation link; you'll get an email when they do.",
+    inCatalog: false,
+  },
+  {
+    id: "share-link",
+    question: "How do I share the invitation?",
+    answer:
+      "Tap the share icon at the bottom of your event page. On a phone your device's share menu opens, e.g. for WhatsApp, Signal or Telegram; otherwise you pick from a list or copy the link. You get a ready-made invitation text with title, date, location and link via “Create invitation text” – you adjust the greeting and sign-off.",
+    inCatalog: true,
+  },
+  {
+    id: "date-poll-how",
+    question: "How do I start a date poll?",
+    answer:
+      "When creating the event, or later under “Edit date”, choose the date type “Let guests vote on the date” and enter 2 to 4 dates, time optional. Your guests vote via the link. You confirm the favourite with one click, and the votes become acceptances and declines. The date poll is a paid extra of an unlocked event.",
+    inCatalog: false,
+  },
+  {
+    id: "designs",
+    question: "Which designs are there?",
+    answer: (locale) =>
+      `The colour designs are free in every event. There are also premium designs with graphics: a single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)} and works for all events in your account, and an unlocked event includes all designs. You'll find every design on the “Designs” page; you change your event's design via the gear at the logo.`,
+    inCatalog: false,
+  },
+  {
+    id: "buy-extras",
+    question: "What do the extras cost and how do I pay?",
+    answer: (locale) =>
+      `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} – with all designs, date polls, leaving the date open and dates up to 12 months ahead. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, an event page without the GASTZILLA note ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Payment is still being set up – soon you'll be able to buy the extras right here.`,
+    inCatalog: true,
+  },
+  {
+    id: "refund",
+    question: "Can I withdraw from a purchase or get a refund?",
+    answer:
+      "The rules on withdrawal and refunds are in the withdrawal policy (the “Withdrawal” page, linked at the bottom of every page). For questions about a purchase, email us at info@gastzilla.de.",
+    inCatalog: false,
+  },
+  {
+    id: "language",
+    question: "How do I change the language?",
+    answer:
+      "You choose the website's language at the top under “Language”: Deutsch, English or Русский. You set your event page's language when creating the event or in the event settings under “Event language” – your guests then see the page in that language. What you write yourself isn't translated.",
+    inCatalog: false,
+  },
+  {
+    id: "delete-account",
+    question: "How do I delete my account?",
+    answer:
+      "Open “My account” at the top and click “Delete account”, then “Delete account for good”. This deletes your login, all your events, all guest lists and any unlocked designs and event credits. It can't be undone, and the invitation links stop working.",
+    inCatalog: true,
+  },
+  {
+    id: "privacy-data",
+    question: "What happens to my data?",
+    answer:
+      "GASTZILLA has no ads, uses no tracking cookies and stores data on servers in the EU. One exception: free-text questions that logged-in users ask here in the help chat are answered by an AI from Cloudflare, possibly outside the EU; they aren't stored. Event pages don't appear in search engines. All the details are in the privacy policy.",
+    inCatalog: false,
+  },
+  {
+    id: "contact",
+    question: "How can I reach you?",
+    answer: "Email us at info@gastzilla.de – we're happy to help.",
+    inCatalog: false,
+  },
+];

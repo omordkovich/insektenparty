@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: LocaleParams) {
   return pageMetadata({
     title: "Über uns – GASTZILLA",
     description:
-      "Warum es GASTZILLA gibt und wer dahintersteht: digitale Einladungen und Gästelisten – werbefrei, ohne Tracking, mit Servern in der EU.",
+      "Warum es GASTZILLA gibt und wer dahintersteht: digitale Einladungen und Gästelisten – werbefrei, ohne Tracking, Daten in der EU gespeichert.",
     path: "/about",
     locale,
     germanOnly: true,
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: LocaleParams) {
 const VALUES = [
   "Keine Werbung",
   "Keine Tracking-Cookies",
-  "Daten auf Servern in der EU",
+  "Daten auf Servern in der EU (außer KI-Antworten im Hilfe-Chat)",
   "Event-Seiten erscheinen nicht in Suchmaschinen",
 ];
 

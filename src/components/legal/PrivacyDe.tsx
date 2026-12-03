@@ -128,7 +128,7 @@ export function PrivacyDe() {
         <SubHeading>Nur mit Einwilligung</SubHeading>
         <List>
           <li>
-            <strong>Google reCAPTCHA</strong> – siehe Abschnitt 11.
+            <strong>Google reCAPTCHA</strong> – siehe Abschnitt 12.
           </li>
         </List>
         <p>
@@ -149,7 +149,7 @@ export function PrivacyDe() {
           dir außerdem Hinweise zu deinen Events: eine Erinnerung, wenn ein
           Event noch keinen Termin hat oder deine Terminabstimmung bald endet,
           und etwa sieben Tage vor der automatischen Löschung eines Events eine
-          Erinnerung daran (siehe Abschnitt 16). Außerdem speichern wir in
+          Erinnerung daran (siehe Abschnitt 17). Außerdem speichern wir in
           deinem Konto die Sprache, die du für die Seite gewählt hast (nur das
           Sprachkürzel), damit sie auf all deinen Geräten gilt und wir dir
           E-Mails in dieser Sprache schicken.
@@ -219,7 +219,7 @@ export function PrivacyDe() {
         </p>
         <p>
           Events werden nach einer festen Frist automatisch gelöscht (siehe
-          Abschnitt 16).
+          Abschnitt 17).
         </p>
         <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</p>
       </Section>
@@ -257,7 +257,7 @@ export function PrivacyDe() {
           Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Teilnahme an der
           Gästeliste). Du kannst deinen Eintrag selbst ändern oder löschen,
           bis das Event vorbei ist (ab dem Tag nach dem Stichtag, siehe
-          Abschnitt 16). Danach wende dich dafür an uns (Abschnitt 17); der
+          Abschnitt 17). Danach wende dich dafür an uns (Abschnitt 18); der
           Veranstalter kann dann nur noch das ganze Event löschen. Spätestens 90 Tage nach dem Stichtag wird dein
           Eintrag mit dem Event automatisch gelöscht.
         </p>
@@ -342,7 +342,52 @@ export function PrivacyDe() {
         </p>
       </Section>
 
-      <Section title="11. Google reCAPTCHA">
+      <Section title="11. Hilfe-Chat">
+        <p>
+          Der Hilfe-Chat (schwebender Button für angemeldete Nutzer und Seite
+          „Hilfe“) zeigt zuerst häufige Fragen mit fest hinterlegten Antworten.
+          Dafür werden keine Daten übertragen. Unter „Sonstiges“ kannst du dein
+          Anliegen frei beschreiben:
+        </p>
+        <List>
+          <li>
+            Ohne Anmeldung öffnet „Per E-Mail senden“ dein eigenes
+            E-Mail-Programm mit einer vorbereiteten E-Mail an uns. Erst wenn du
+            sie abschickst, erhalten wir sie (siehe Abschnitt 9).
+          </li>
+          <li>
+            Bist du angemeldet, schicken wir deine Frage zusammen mit unseren
+            Hilfetexten an Cloudflare Workers AI (Cloudflare, Inc., 101 Townsend
+            St, San Francisco, CA 94107, USA), damit ein KI-Sprachmodell eine
+            Antwort formuliert. Die Verarbeitung kann auch außerhalb der EU
+            stattfinden.
+          </li>
+          <li>
+            Wir speichern weder deine Frage noch die Antwort. Gespeichert wird
+            nur, wie viele Fragen dein Konto an diesem Tag gestellt hat (für ein
+            Tageslimit); dieser Zähler wird am nächsten Tag gelöscht.
+          </li>
+        </List>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung von GASTZILLA,
+          von dir angefragte Hilfe). Bitte gib im Chat keine persönlichen Daten
+          wie Passwörter ein. Antworten der KI können Fehler enthalten;
+          verbindlich sind die Angaben auf unserer Website.
+        </p>
+        <p>
+          Cloudflare verwendet die Inhalte nach eigenen Angaben nicht zum
+          Training von KI-Modellen und verarbeitet sie nur, solange es für die
+          Antwort nötig ist. Mit Cloudflare besteht ein Vertrag zur
+          Auftragsverarbeitung (Art. 28 DSGVO). Soweit Daten in die USA oder
+          andere Drittländer übermittelt werden, erfolgt dies auf Grundlage des
+          EU-US Data Privacy Framework, unter dem Cloudflare zertifiziert ist,
+          sowie ergänzend der Standardvertragsklauseln der EU-Kommission.
+          Weitere Informationen:{" "}
+          <ExternalLink href="https://www.cloudflare.com/privacypolicy/" />
+        </p>
+      </Section>
+
+      <Section title="12. Google reCAPTCHA">
         <p>
           Zum Schutz unserer Formulare (Registrierung, Login, Gästeliste) vor
           Spam und Missbrauch nutzen wir – nur nach deiner Einwilligung – Google
@@ -370,7 +415,7 @@ export function PrivacyDe() {
         </p>
       </Section>
 
-      <Section title="12. Bilder über Cloudinary">
+      <Section title="13. Bilder über Cloudinary">
         <p>
           Einige Grafiken (z. B. Logos) laden wir vom Bilddienst Cloudinary
           (Cloudinary Ltd., 3400 Central Expressway, Suite 110, Santa Clara, CA
@@ -387,7 +432,7 @@ export function PrivacyDe() {
         </p>
       </Section>
 
-      <Section title="13. Schriftarten">
+      <Section title="14. Schriftarten">
         <p>
           Die verwendeten Schriftarten (Nunito, Fredoka) sind lokal auf unserem
           Server eingebunden. Beim Aufruf der Seite wird keine Verbindung zu
@@ -395,7 +440,7 @@ export function PrivacyDe() {
         </p>
       </Section>
 
-      <Section title="14. Unser Auftritt auf Instagram">
+      <Section title="15. Unser Auftritt auf Instagram">
         <p>
           Wir betreiben ein Profil auf Instagram ({INSTAGRAM_HANDLE}). Anbieter
           ist die Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04
@@ -438,7 +483,7 @@ export function PrivacyDe() {
           Rechtsgrundlage ist unser berechtigtes Interesse, GASTZILLA bekannt
           zu machen und mit Interessierten zu kommunizieren (Art. 6 Abs. 1 lit.
           f DSGVO); geht es in deiner Nachricht um die Nutzung von GASTZILLA,
-          auch Art. 6 Abs. 1 lit. b DSGVO. Deine Rechte (Abschnitt 17) kannst
+          auch Art. 6 Abs. 1 lit. b DSGVO. Deine Rechte (Abschnitt 18) kannst
           du sowohl bei uns als auch bei Meta geltend machen; Anfragen, die nur
           Meta erfüllen kann, leiten wir an Meta weiter.
         </p>
@@ -451,7 +496,7 @@ export function PrivacyDe() {
         </p>
       </Section>
 
-      <Section title="15. Zahlungen über Stripe">
+      <Section title="16. Zahlungen über Stripe">
         <p>
           Für kostenpflichtige Erweiterungen wickeln wir Zahlungen über Stripe
           ab. Anbieter ist die Stripe Payments Europe, Ltd., 1 Grand Canal
@@ -479,7 +524,7 @@ export function PrivacyDe() {
         </p>
       </Section>
 
-      <Section title="16. Speicherdauer">
+      <Section title="17. Speicherdauer">
         <List>
           <li>
             <strong>Benutzerkonto:</strong> bis zur Löschung deines Kontos.
@@ -503,13 +548,16 @@ export function PrivacyDe() {
           <li>
             <strong>Eigener Gasteintrag:</strong> bis du ihn selbst löschst
             (möglich, bis das Event vorbei ist; danach auf Anfrage bei uns,
-            siehe Abschnitt 17) oder das Event gelöscht wird,
+            siehe Abschnitt 18) oder das Event gelöscht wird,
             spätestens automatisch 90 Tage nach dem Stichtag.
           </li>
           <li>
             <strong>Zahlungs- und Rechnungsdaten:</strong> gemäß den
             gesetzlichen Aufbewahrungsfristen (bis zu 10 Jahre, § 147 AO, § 257
             HGB).
+          </li>
+          <li>
+            <strong>Zähler des Hilfe-Chats:</strong> bis zum Folgetag.
           </li>
           <li>
             <strong>Server-Logfiles:</strong> nur kurzfristig, anschließend
@@ -529,7 +577,7 @@ export function PrivacyDe() {
         </p>
       </Section>
 
-      <Section title="17. Deine Rechte">
+      <Section title="18. Deine Rechte">
         <p>Du hast gegenüber uns folgende Rechte hinsichtlich deiner Daten:</p>
         <List>
           <li>Auskunft (Art. 15 DSGVO)</li>
@@ -561,7 +609,7 @@ export function PrivacyDe() {
         </p>
       </Section>
 
-      <Section title="18. Pflicht zur Bereitstellung, automatisierte Entscheidungen">
+      <Section title="19. Pflicht zur Bereitstellung, automatisierte Entscheidungen">
         <p>
           Die Bereitstellung deiner Daten ist weder gesetzlich noch vertraglich
           vorgeschrieben. Ohne die als Pflichtfelder gekennzeichneten Angaben
@@ -571,7 +619,7 @@ export function PrivacyDe() {
         </p>
       </Section>
 
-      <Section title="19. Änderungen">
+      <Section title="20. Änderungen">
         <p>
           Wir passen diese Datenschutzerklärung an, wenn sich unsere Leistungen
           oder die Rechtslage ändern. Es gilt die jeweils hier veröffentlichte

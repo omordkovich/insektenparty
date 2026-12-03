@@ -37,7 +37,7 @@ export const FEATURES = [
   "Designs für jeden Anlass: Farbdesigns kostenlos, dazu kostenpflichtige Premium-Designs",
   "Fertiger Einladungstext und Terminbestätigung mit Datum, Ort und Link – anpassbar, mit einem Klick kopierbar oder per WhatsApp, E-Mail & Co. teilbar",
   "Termin in den eigenen Kalender übernehmen",
-  "Werbefrei, ohne Tracking-Cookies, Server in der EU",
+  "Werbefrei, ohne Tracking-Cookies, Daten in der EU gespeichert",
   "Datensparsam: Event, Gästeliste und Abstimmung werden 90 Tage nach dem Event automatisch gelöscht",
 ];
 
@@ -53,7 +53,7 @@ const FEATURES_EN = [
   "Designs for every occasion: colour designs for free, plus paid premium designs",
   "Ready-made invitation text and date confirmation with date, location and link – editable, copied with one click or shared via WhatsApp, email and more",
   "Add the date to your own calendar",
-  "No ads, no tracking cookies, servers in the EU",
+  "No ads, no tracking cookies, data stored in the EU",
   "Data-minimal: event, guest list and poll are deleted automatically 90 days after the event",
 ];
 
@@ -69,7 +69,7 @@ const FEATURES_RU = [
   "Оформление для любого повода: цветные дизайны бесплатно, а также платные премиум-дизайны",
   "Готовый текст приглашения и сообщение о дате с датой, местом и ссылкой – можно изменить, скопировать одним кликом или отправить через WhatsApp, e-mail и другие сервисы",
   "Добавление даты в свой календарь",
-  "Без рекламы, без отслеживающих cookie, серверы в ЕС",
+  "Без рекламы, без отслеживающих cookie, данные хранятся в ЕС",
   "Минимум данных: мероприятие, список гостей и голосование удаляются автоматически через 90 дней после мероприятия",
 ];
 

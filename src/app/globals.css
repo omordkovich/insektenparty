@@ -1911,6 +1911,54 @@ body {
     linear-gradient(180deg, var(--bg-top), var(--bg-mid) 50%, var(--bg-bottom));
 }
 
+/* Pferde theme (light, a sunny paddock in the afternoon). Colors come from the
+   photographs: pale summer sky at the top (so the black velvet riding helmet
+   and the black riding jackets stand out), warm straw cream in the middle and
+   meadow green at the bottom where the horses stand. Saddle-leather brown
+   carries the buttons, meadow green is the accent text, golden straw is honey
+   and the bay horse's brown is petal. */
+.event-theme-pferde {
+  --bg-top: #d3e6ee;
+  --bg-mid: #f6f1e2;
+  --bg-bottom: #c4d69a;
+  --leaf: #2f5a2a;
+  --leaf-dark: #214219;
+  --honey: #e2ab52;
+  --honey-dark: #c98f38;
+  --petal: #8a4a28;
+  --ink: #2a2118;
+  --muted: #5c5242;
+  --surface: rgba(253, 250, 240, 0.92);
+  --surface-solid: #fdfaf0;
+  --danger: #a8302a;
+  --danger-dark: #84221e;
+  --ring: #7a3b1a;
+  --shadow: 0 18px 40px rgba(60, 45, 20, 0.16);
+  --on-honey: #2c1d06;
+  /* Must be set explicitly - the :root defaults are already resolved to
+     natur's green/honey (see the note on --button-primary in :root). */
+  --button-primary: #7a3b1a;
+  --button-primary-text: #ffffff;
+  --button-secondary: #7a3b1a;
+  --button-secondary-text: #ffffff;
+
+  min-height: 100dvh;
+  background: var(--bg-mid);
+  color: var(--ink);
+}
+
+/* Light of the scene: pale summer sky around the helmet (top center), low
+   golden sun from the right where the horses stand, a light haze behind the
+   showjumper on the left and sunlit meadow on the floor. */
+.event-theme-pferde .parallax-background {
+  background:
+    radial-gradient(ellipse 280px 230px at 50% 140px, rgba(255, 255, 255, 0.5), transparent 72%),
+    radial-gradient(ellipse 28% 40% at 8% 55%, rgba(255, 255, 255, 0.35), transparent 75%),
+    radial-gradient(ellipse 30% 42% at 94% 62%, rgba(250, 205, 120, 0.4), transparent 75%),
+    radial-gradient(ellipse 90% 24% at 50% 100%, rgba(150, 185, 90, 0.3), transparent 72%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-mid) 50%, var(--bg-bottom));
+}
+
 /* Schwarz theme: minimal monochrome black/silver palette, no decorative
    side or floating graphics (see Header/ParallaxSideGraphics, which skip
    those images entirely when a theme's assets omit them). */

@@ -45,7 +45,9 @@ export function MadeWithBadge({ share, extraAction, hidden = false, removeButton
           </ShareButtons>
         ) : null}
       </div>
-      <LegalLinks className="mt-2" />
+      {/* Only event pages pass `share` - their visitors are guests, so no
+          "Hilfe" link there (the help is for hosts). */}
+      <LegalLinks className="mt-2" showHelp={share === undefined} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MetadataRoute } from "next";
 import sitemap from "@/app/sitemap";
 import { COMPARISON } from "@/lib/comparison";
+import { HELP_UPDATED } from "@/lib/site";
 import { PRIVACY_VERSION, WITHDRAWAL_VERSION } from "@/lib/legal-info";
 import { designsFor, latestDesignUpdate } from "@/lib/designs";
 import { latestOccasionUpdate, occasionsFor } from "@/lib/occasions";
@@ -60,6 +61,14 @@ describe("sitemap", () => {
     expect(byUrl.get("https://gastzilla.de/ru/priglasheniya/svadba")?.alternates?.languages).toEqual(languages);
   });
 
+  it("lists the help page in every language, linked", () => {
+    const languages = { de: "https://gastzilla.de/hilfe", en: "https://gastzilla.de/en/hilfe", ru: "https://gastzilla.de/ru/hilfe" };
+    for (const url of Object.values(languages)) {
+      expect(byUrl.get(url)?.lastModified).toBe(HELP_UPDATED);
+      expect(byUrl.get(url)?.alternates?.languages).toMatchObject(languages);
+    }
+  });
+
   it("lists the comparison page with its date", () => {
     expect(byUrl.get("https://gastzilla.de/vergleich")?.lastModified).toBe(COMPARISON.updated);
   });
@@ -88,7 +97,7 @@ describe("sitemap", () => {
 
   it("leaves out the German-only pages' English frame", () => {
     const english = entries.filter((entry) => entry.url.startsWith("https://gastzilla.de/en/"));
-    const translated = ["/en/invitations", "/en/designs", "/en/impressum", "/en/datenschutz", "/en/agb", "/en/widerruf"];
+    const translated = ["/en/invitations", "/en/designs", "/en/hilfe", "/en/impressum", "/en/datenschutz", "/en/agb", "/en/widerruf"];
     expect(english.every((entry) => translated.some((path) => entry.url.startsWith(`https://gastzilla.de${path}`)))).toBe(true);
     expect(byUrl.has("https://gastzilla.de/en/about")).toBe(false);
     expect(byUrl.has("https://gastzilla.de/ru/about")).toBe(false);

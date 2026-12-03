@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
+import { HelpButton } from "@/components/HelpButton";
 import { HtmlShell } from "@/components/HtmlShell";
 import { isLocale, LOCALES } from "@/i18n/config";
 
@@ -18,5 +19,12 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
-  return <HtmlShell locale={locale}>{children}</HtmlShell>;
+  // HelpButton only here, not in HtmlShell: event pages (own root layout)
+  // must not get it.
+  return (
+    <HtmlShell locale={locale}>
+      {children}
+      <HelpButton />
+    </HtmlShell>
+  );
 }

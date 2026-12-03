@@ -25,7 +25,7 @@ export function ReviewFigure({ review, texts, date }: ReviewFigureProps) {
       </p>
       <blockquote className="mt-3 flex-1 text-sm text-zinc-700">{texts.quote}</blockquote>
       <figcaption className="mt-3 text-sm">
-        <span className="font-bold text-leaf-dark">– {review.name}</span>
+        <span className="font-bold text-leaf-dark">{review.name}</span>
         {date ? <span className="ml-2 text-xs text-muted">{texts.formatDate(date)}</span> : null}
       </figcaption>
     </figure>

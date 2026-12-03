@@ -3,6 +3,7 @@ import {
   date,
   integer,
   pgTable,
+  primaryKey,
   smallint,
   text,
   timestamp,
@@ -174,3 +175,16 @@ export const reviews = pgTable("reviews", {
 });
 
 export type ReviewRecord = typeof reviews.$inferSelect;
+
+// Help chat: AI questions per user and day (Europe/Berlin), for the daily
+// limit. Never the question itself. user_id references auth.users (FK +
+// on delete cascade live in the migration, like user_entitlements).
+export const helpUsage = pgTable(
+  "help_usage",
+  {
+    userId: uuid("user_id").notNull(),
+    day: date("day", { mode: "string" }).notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.day] })],
+);

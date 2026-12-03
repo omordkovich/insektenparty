@@ -55,6 +55,7 @@ export const DESIGN_SLUGS: Partial<Record<ThemeKey, Record<Locale, string>>> = {
   gaming: { de: "gaming", en: "gaming", ru: "videoigry" },
   kerzenweiss: { de: "blumen-und-kerzen-weiss", en: "flowers-and-candles-white", ru: "tsvety-i-svechi-belyy" },
   kerzenschwarz: { de: "blumen-und-kerzen-schwarz", en: "flowers-and-candles-black", ru: "tsvety-i-svechi-chernyy" },
+  pferde: { de: "pferde", en: "horses", ru: "loshadi" },
   natur: { de: "natur", en: "nature", ru: "priroda" },
 };
 

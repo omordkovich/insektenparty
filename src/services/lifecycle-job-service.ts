@@ -7,6 +7,7 @@ import {
   markMailSent,
 } from "@/repositories/event-repository";
 import { addDays } from "@/lib/date-poll";
+import { deleteHelpUsageBefore } from "@/repositories/help-usage-repository";
 import { deletePendingReviewsCreatedBefore } from "@/repositories/review-repository";
 import { sendFeedbackRequestMail, sendLifecycleMail } from "@/services/notification-service";
 
@@ -62,6 +63,12 @@ export async function runLifecycleJob(today: string): Promise<{ mailed: number; 
     await deletePendingReviewsCreatedBefore(addDays(today, -PENDING_REVIEW_MAX_DAYS));
   } catch (error) {
     console.error("Lifecycle job: deleting unreviewed feedback failed:", error);
+  }
+  // Help-chat counters are only needed for today.
+  try {
+    await deleteHelpUsageBefore(today);
+  } catch (error) {
+    console.error("Lifecycle job: deleting help-chat counters failed:", error);
   }
   return { mailed, deleted };
 }

@@ -30,4 +30,8 @@ export const SITE_DESCRIPTIONS: Record<Locale, string> = {
 };
 
 // Last real text change of "Über uns" (sitemap, schema, visible date).
-export const ABOUT_UPDATED = "2026-10-14";
+export const ABOUT_UPDATED = "2026-11-27";
+
+// Help page with the help chat (same path in every language, like /about).
+export const HELP_PATH = "/hilfe";
+export const HELP_UPDATED = "2026-11-27";

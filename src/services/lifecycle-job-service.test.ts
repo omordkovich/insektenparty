@@ -24,6 +24,9 @@ vi.mock("@/repositories/event-repository", () => ({
 vi.mock("@/repositories/review-repository", () => ({
   deletePendingReviewsCreatedBefore: vi.fn(async () => 0),
 }));
+vi.mock("@/repositories/help-usage-repository", () => ({
+  deleteHelpUsageBefore: vi.fn(async () => {}),
+}));
 vi.mock("@/services/notification-service", () => ({
   sendLifecycleMail: vi.fn(async () => true),
   sendFeedbackRequestMail: vi.fn(async () => true),
@@ -31,6 +34,7 @@ vi.mock("@/services/notification-service", () => ({
 
 const { runLifecycleJob } = await import("@/services/lifecycle-job-service");
 const repo = await import("@/repositories/event-repository");
+const { deleteHelpUsageBefore } = await import("@/repositories/help-usage-repository");
 const { sendFeedbackRequestMail, sendLifecycleMail } = await import("@/services/notification-service");
 
 function row(id: string, overrides: Partial<Row> = {}): Row {
@@ -65,6 +69,16 @@ describe("runLifecycleJob", () => {
     vi.mocked(sendFeedbackRequestMail).mockResolvedValue(true);
     vi.mocked(repo.markFeedbackRequestSent).mockClear();
     vi.spyOn(console, "error").mockImplementation(() => {}).mockClear();
+  });
+
+  it("deletes help-chat counters of earlier days", async () => {
+    await runLifecycleJob("2026-12-01");
+    expect(deleteHelpUsageBefore).toHaveBeenCalledWith("2026-12-01");
+  });
+
+  it("keeps going when deleting help-chat counters fails", async () => {
+    vi.mocked(deleteHelpUsageBefore).mockRejectedValueOnce(new Error("db"));
+    await expect(runLifecycleJob("2026-12-01")).resolves.toEqual({ mailed: 0, deleted: 0 });
   });
 
   it("deletes an event whose Stichtag is 100 days past", async () => {

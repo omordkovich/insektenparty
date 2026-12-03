@@ -10,6 +10,11 @@ describe("/llms.txt", () => {
     expect(text).toContain("(https://gastzilla.de/en/invitations/kids-birthday-party): ");
   });
 
+  it("links the help page", async () => {
+    const text = await GET().text();
+    expect(text).toContain("(https://gastzilla.de/hilfe): ");
+  });
+
   it("lists the design pages", async () => {
     const text = await GET().text();
     expect(text).toContain("## Designs");

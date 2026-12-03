@@ -51,7 +51,7 @@ export const COMPARISON = {
         "deine Einladung zum Anlass passen soll, statt nach Umfrage auszusehen – mit eigener Einladungsseite im passenden Design: Farbdesigns kostenlos, dazu kostenpflichtige Premium-Designs",
         "du den Einladungstext nicht selbst schreiben willst – Titel, Datum, Ort und Link sind schon drin, Anrede und Gruß passt du an",
         "du bei jeder Zu- oder Absage eine E-Mail bekommen möchtest, statt im Chat nachzuzählen",
-        "dir Privatsphäre wichtig ist – werbefrei, ohne Tracking-Cookies, Server in der EU, auf Wunsch mit Passwort",
+        "dir Privatsphäre wichtig ist – werbefrei, ohne Tracking-Cookies, Daten in der EU gespeichert, auf Wunsch mit Passwort",
       ],
       note: "Als Gastgeber legst du ein kostenloses Konto an. Dein erstes Event mit festem Termin ist kostenlos, die Terminabstimmung ist ein kostenpflichtiges Extra.",
     },
@@ -87,7 +87,7 @@ export const COMPARISON = {
   disclaimer:
     "Stand: Oktober 2026. WhatsApp ist eine Marke der WhatsApp LLC, Doodle eine Marke der Doodle AG. Angaben zu anderen Diensten ohne Gewähr – ihre Funktionen können sich ändern.",
   // Last real text change (sitemap lastModified, visible date), YYYY-MM-DD.
-  updated: "2026-11-02",
+  updated: "2026-11-27",
 };
 
 export function comparisonBreadcrumbs(): Breadcrumb[] {

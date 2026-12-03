@@ -3,7 +3,7 @@ import { REVIEWS_PAGE_PATH } from "@/lib/reviews-page";
 import { FAQ } from "@/lib/faq";
 import { LEGAL_DOCUMENTS } from "@/lib/legal-documents";
 import { LEGAL_INFO } from "@/lib/legal-info";
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, SITE_DESCRIPTION, SITE_DESCRIPTIONS, SITE_NAME, SITE_URL } from "@/lib/site";
+import { HELP_PATH, INSTAGRAM_HANDLE, INSTAGRAM_URL, SITE_DESCRIPTION, SITE_DESCRIPTIONS, SITE_NAME, SITE_URL } from "@/lib/site";
 import { FEATURES, LIMITATIONS } from "@/lib/structured-data";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/config";
 import { localizedPath } from "@/lib/page-metadata";
@@ -126,6 +126,7 @@ ${FAQ.map((item) => `### ${item.question}\n\n${item.answer}`).join("\n\n")}
 - [Startseite](${SITE_URL}/): Überblick und kostenlose Registrierung
 - [${COMPARISON.name}](${SITE_URL}${COMPARISON.path}): ${COMPARISON.teaser}
 - [Über uns](${SITE_URL}/about): Wer hinter ${SITE_NAME} steht und was uns wichtig ist
+- [Hilfe](${SITE_URL}${HELP_PATH}): Antworten auf häufige Fragen zur Bedienung – Registrierung, Event erstellen, Gäste, Teilen, Konto, Preise – in Deutsch, Englisch und Russisch
 - [Bewertungen](${SITE_URL}${REVIEWS_PAGE_PATH}): Bewertungen von Gastgebern nach ihrem Event, jede vor der Veröffentlichung gesichtet und in ihrer Originalsprache
 ${Object.values(LEGAL_DOCUMENTS)
   .map((doc) => `- [${doc.title.de}](${SITE_URL}${doc.href}): ${doc.description.de}`)
@@ -134,6 +135,7 @@ ${Object.values(LEGAL_DOCUMENTS)
 ## Kontakt
 
 - E-Mail: ${LEGAL_INFO.email}
+- Hilfe-Chat: auf der [Hilfe-Seite](${SITE_URL}${HELP_PATH}) und für angemeldete Nutzer auf allen Seiten der Website (nicht auf Event-Seiten)
 - Instagram: [${INSTAGRAM_HANDLE}](${INSTAGRAM_URL})
 `;
 

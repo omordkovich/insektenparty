@@ -86,6 +86,7 @@ export const DESIGN_OCCASIONS: Partial<Record<ThemeKey, string[]>> = {
   gaming: ["gaming-night", "birthday", "kids-birthday", "theme-party"],
   kerzenweiss: ["funeral", "family-celebration"],
   kerzenschwarz: ["funeral", "family-celebration"],
+  pferde: ["kids-birthday", "birthday", "sports-together", "theme-party"],
   natur: ["barbecue", "family-celebration", "wedding", "birthday"],
 };
 
@@ -95,8 +96,8 @@ const eventPrice = formatPrice(PRODUCTS.paid_event.priceCents, "de");
 const DESIGNS_HUB_DE: DesignsHub = {
   title: "Designs für deine Online-Einladung",
   metaTitle: "Einladungs-Designs für jeden Anlass – GASTZILLA",
-  description: `Kostenlose Farbdesigns und Premium-Designs für deine Online-Einladung: Halloween, Kindergeburtstag, Hochzeit und mehr – einzeln ${themePrice}.`,
-  intro: `Farbdesigns sind in jedem Event kostenlos. Ein Premium-Design schaltest du einzeln für ${themePrice} frei – oder du schaltest für ${eventPrice} ein ganzes Event frei, dann sind alle Designs dabei.`,
+  description: `Kostenlose Farbdesigns und Premium-Designs für deine Online-Einladung: Halloween, Kindergeburtstag, Hochzeit und mehr, Premium-Designs je ${themePrice}.`,
+  intro: `Farbdesigns sind in jedem Event kostenlos. Ein Premium-Design schaltest du einzeln für ${themePrice} frei, oder du schaltest für ${eventPrice} ein ganzes Event frei, dann sind alle Designs dabei.`,
 };
 
 const BREADCRUMB_NAMES: Record<Locale, { home: string; hub: string }> = {

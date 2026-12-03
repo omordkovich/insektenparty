@@ -125,7 +125,7 @@ export function PrivacyEn() {
         <SubHeading>Only with consent</SubHeading>
         <List>
           <li>
-            <strong>Google reCAPTCHA</strong> – see section 11.
+            <strong>Google reCAPTCHA</strong> – see section 12.
           </li>
         </List>
         <p>
@@ -145,7 +145,7 @@ export function PrivacyEn() {
           notices about your events to this address: a reminder if an event
           has no date yet or your date poll is ending soon, and a reminder
           about seven days before an event is deleted automatically (see
-          section 16). We also store the language you chose for the site in
+          section 17). We also store the language you chose for the site in
           your account (only the language code), so that it applies on all
           your devices and we send you emails in that language.
         </p>
@@ -207,7 +207,7 @@ export function PrivacyEn() {
           password. We store the password so that we can show it to you in
           your invitation text; we do not show it to guests.
         </p>
-        <p>Events are deleted automatically after a fixed period (see section 16).</p>
+        <p>Events are deleted automatically after a fixed period (see section 17).</p>
         <p>The legal basis is Art. 6(1)(b) GDPR.</p>
       </Section>
 
@@ -241,8 +241,8 @@ export function PrivacyEn() {
         <p>
           The legal basis is Art. 6(1)(b) GDPR (taking part in the guest list).
           You can change or delete your entry yourself until the event is over
-          (from the day after the key date, see section 16). After that, please
-          contact us (section 17); the host can then only delete the whole
+          (from the day after the key date, see section 17). After that, please
+          contact us (section 18); the host can then only delete the whole
           event. Your entry is deleted automatically together with the event
           no later than 90 days after the key date.
         </p>
@@ -323,7 +323,50 @@ export function PrivacyEn() {
         </p>
       </Section>
 
-      <Section title="11. Google reCAPTCHA">
+      <Section title="11. Help chat">
+        <p>
+          The help chat (floating button for logged-in users and the “Help”
+          page) first shows common questions with fixed answers. No data is
+          transmitted for these. Under “Something else” you can describe what
+          you need in your own words:
+        </p>
+        <List>
+          <li>
+            Without logging in, “Send by email” opens your own email program
+            with a prepared email to us. We only receive it once you send it
+            (see section 9).
+          </li>
+          <li>
+            If you are logged in, we send your question together with our help
+            texts to Cloudflare Workers AI (Cloudflare, Inc., 101 Townsend St,
+            San Francisco, CA 94107, USA) so that an AI language model can word
+            an answer. Processing may also take place outside the EU.
+          </li>
+          <li>
+            We store neither your question nor the answer. We only store how
+            many questions your account has asked that day (for a daily limit);
+            this counter is deleted the next day.
+          </li>
+        </List>
+        <p>
+          The legal basis is Art. 6(1)(b) GDPR (use of GASTZILLA, help you
+          asked for). Please don’t enter personal data such as passwords in the
+          chat. AI answers may contain mistakes; the information on our website
+          is what counts.
+        </p>
+        <p>
+          According to Cloudflare, it does not use the content to train AI
+          models and processes it only for as long as needed for the answer. We
+          have a data processing agreement with Cloudflare (Art. 28 GDPR).
+          Where data is transferred to the USA or other third countries, this
+          is based on the EU-US Data Privacy Framework, under which Cloudflare
+          is certified, and additionally on the European Commission’s standard
+          contractual clauses. More information:{" "}
+          <ExternalLink href="https://www.cloudflare.com/privacypolicy/" />
+        </p>
+      </Section>
+
+      <Section title="12. Google reCAPTCHA">
         <p>
           To protect our forms (registration, login, guest list) from spam and
           abuse, we use Google reCAPTCHA – only with your consent. The provider
@@ -349,7 +392,7 @@ export function PrivacyEn() {
         </p>
       </Section>
 
-      <Section title="12. Images via Cloudinary">
+      <Section title="13. Images via Cloudinary">
         <p>
           We load some graphics (e.g. logos) from the image service Cloudinary
           (Cloudinary Ltd., 3400 Central Expressway, Suite 110, Santa Clara, CA
@@ -364,7 +407,7 @@ export function PrivacyEn() {
         </p>
       </Section>
 
-      <Section title="13. Fonts">
+      <Section title="14. Fonts">
         <p>
           The fonts used (Nunito, Fredoka) are hosted locally on our server.
           Loading the page does not connect to servers of Google or other font
@@ -372,7 +415,7 @@ export function PrivacyEn() {
         </p>
       </Section>
 
-      <Section title="14. Our presence on Instagram">
+      <Section title="15. Our presence on Instagram">
         <p>
           We run a profile on Instagram ({INSTAGRAM_HANDLE}). The provider is
           Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5,
@@ -411,7 +454,7 @@ export function PrivacyEn() {
           The legal basis is our legitimate interest in making GASTZILLA known
           and communicating with interested people (Art. 6(1)(f) GDPR); if your
           message concerns the use of GASTZILLA, also Art. 6(1)(b) GDPR. You
-          can exercise your rights (section 17) both with us and with Meta; we
+          can exercise your rights (section 18) both with us and with Meta; we
           forward requests that only Meta can fulfil to Meta.
         </p>
         <p>
@@ -422,7 +465,7 @@ export function PrivacyEn() {
         </p>
       </Section>
 
-      <Section title="15. Payments via Stripe">
+      <Section title="16. Payments via Stripe">
         <p>
           We process payments for paid extensions via Stripe. The provider is
           Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal
@@ -448,7 +491,7 @@ export function PrivacyEn() {
         </p>
       </Section>
 
-      <Section title="16. Storage period">
+      <Section title="17. Storage period">
         <List>
           <li>
             <strong>User account:</strong> until your account is deleted.
@@ -472,12 +515,15 @@ export function PrivacyEn() {
           <li>
             <strong>Your own guest entry:</strong> until you delete it yourself
             (possible until the event is over; after that on request to us, see
-            section 17) or the event is deleted, no later than automatically 90
+            section 18) or the event is deleted, no later than automatically 90
             days after the key date.
           </li>
           <li>
             <strong>Payment and invoice data:</strong> in accordance with the
             statutory retention periods (up to 10 years, § 147 AO, § 257 HGB).
+          </li>
+          <li>
+            <strong>Help chat counter:</strong> until the following day.
           </li>
           <li>
             <strong>Server log files:</strong> only briefly, then deleted
@@ -497,7 +543,7 @@ export function PrivacyEn() {
         </p>
       </Section>
 
-      <Section title="17. Your rights">
+      <Section title="18. Your rights">
         <p>You have the following rights regarding your data:</p>
         <List>
           <li>access (Art. 15 GDPR)</li>
@@ -525,7 +571,7 @@ export function PrivacyEn() {
         </p>
       </Section>
 
-      <Section title="18. Obligation to provide data, automated decisions">
+      <Section title="19. Obligation to provide data, automated decisions">
         <p>
           Providing your data is neither required by law nor by contract.
           Without the details marked as required, however, we cannot provide
@@ -534,7 +580,7 @@ export function PrivacyEn() {
         </p>
       </Section>
 
-      <Section title="19. Changes">
+      <Section title="20. Changes">
         <p>
           We adapt this privacy policy when our services or the legal situation
           change. The version published here applies.

@@ -4,7 +4,7 @@ import { languageAlternates, localizedPath } from "@/lib/page-metadata";
 import { LEGAL_DOCUMENTS, type LegalDocument } from "@/lib/legal-documents";
 import { PRIVACY_VERSION, TERMS_VERSION, WITHDRAWAL_VERSION } from "@/lib/legal-info";
 import { COMPARISON } from "@/lib/comparison";
-import { ABOUT_UPDATED, SITE_URL } from "@/lib/site";
+import { ABOUT_UPDATED, HELP_PATH, HELP_UPDATED, SITE_URL } from "@/lib/site";
 import { latestOccasionUpdate, occasionAlternates, occasionPath, occasionsFor, occasionsPath } from "@/lib/occasions";
 import { OCCASION_SECTION } from "@/lib/occasion-slugs";
 import { DESIGN_SECTION } from "@/lib/design-slugs";
@@ -28,7 +28,7 @@ async function latestApproval(): Promise<Date | null> {
 // Date of the last real content change per page - search engines only
 // trust lastModified while it stays accurate, so bump these by hand when a
 // page's text changes (privacy policy and terms follow their versions).
-const HOME_UPDATED = "2026-11-02";
+const HOME_UPDATED = "2026-11-27";
 const LEGAL_UPDATED: Record<LegalDocument, string> = {
   imprint: "2026-09-30",
   privacy: PRIVACY_VERSION,
@@ -53,6 +53,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: `${SITE_URL}/about`, lastModified: ABOUT_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}${COMPARISON.path}`, lastModified: COMPARISON.updated, changeFrequency: "monthly", priority: 0.8 },
+    ...LOCALES.map((locale) => ({
+      url: `${SITE_URL}${localizedPath(HELP_PATH, locale)}`,
+      lastModified: HELP_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+      alternates: { languages: absolute(languageAlternates(HELP_PATH)) },
+    })),
     ...reviews.map(({ locale, lastModified }) => ({
       url: `${SITE_URL}${localizedPath(REVIEWS_PAGE_PATH, locale)}`,
       lastModified,
