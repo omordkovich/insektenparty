@@ -2,6 +2,7 @@ import { apiErrors } from "@/i18n/api-errors";
 import { err } from "@/i18n/errors";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+import { getRequestUserId } from "@/lib/supabase/request-auth";
 import { createClient } from "@/lib/supabase/server";
 import { deleteUser } from "@/repositories/user-repository";
 
@@ -9,11 +10,11 @@ import { deleteUser } from "@/repositories/user-repository";
 // (events, guest lists, unlocks - see deleteUser). Only accepts a JSON body
 // with `confirm: true`: a plain cross-site form post can't send that, which
 // doubles as CSRF protection.
+// Works for the website (session cookies) and the mobile app (bearer token):
+// both stores require that an account can be deleted from inside the app.
 export async function POST(request: Request) {
   const fail = apiErrors();
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  const userId = data?.claims?.sub;
+  const userId = await getRequestUserId();
 
   if (!userId) {
     return fail(err("signInRequired"), 401);
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
   // Clears the session cookies. The user no longer exists, so Supabase may
   // refuse the logout call - irrelevant, the account is gone either way.
   try {
-    await supabase.auth.signOut();
+    await (await createClient()).auth.signOut();
   } catch {}
 
   revalidatePath("/", "layout");

@@ -3,13 +3,15 @@ import { err } from "@/i18n/errors";
 
 vi.mock("@/repositories/event-repository", () => ({ getEventAccessInfo: vi.fn(), getEventLanguage: vi.fn(async () => "en") }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
-vi.mock("next/headers", () => ({ cookies: vi.fn() }));
+vi.mock("next/headers", () => ({ cookies: vi.fn(), headers: vi.fn(async () => new Headers()) }));
 vi.mock("@/services/event-lifecycle-service", () => ({ getEventLifecycle: vi.fn() }));
 
-const { EVENT_EXPIRED_ERROR, denyExpiredEvent, unlockEvent } = await import("@/services/event-access-service");
+const { EVENT_EXPIRED_ERROR, denyExpiredEvent, getViewerAccess, unlockEvent } = await import(
+  "@/services/event-access-service"
+);
 const { getEventLifecycle } = await import("@/services/event-lifecycle-service");
 const { createClient } = await import("@/lib/supabase/server");
-const { cookies } = await import("next/headers");
+const { cookies, headers } = await import("next/headers");
 const { getEventAccessInfo } = await import("@/repositories/event-repository");
 const { signEventAccess } = await import("@/lib/event-access");
 
@@ -55,6 +57,44 @@ describe("unlockEvent", () => {
     delete process.env.EVENT_UNLOCK_SECRET;
     vi.spyOn(console, "error").mockImplementationOnce(() => {});
     expect(await unlockEvent("event-1", { password: "Sommer" })).toMatchObject({ ok: false, status: 500 });
+  });
+});
+
+describe("getViewerAccess", () => {
+  const token = () => signEventAccess("event-1", "Sommer", "test-secret");
+  const request = ({ cookie, header }: { cookie?: string; header?: string }) => {
+    vi.mocked(createClient).mockResolvedValue({ auth: { getClaims: async () => ({ data: null }) } } as never);
+    vi.mocked(cookies).mockResolvedValue({ get: () => (cookie ? { value: cookie } : undefined) } as never);
+    vi.mocked(headers).mockResolvedValue(new Headers(header ? { "x-event-access": header } : {}) as never);
+  };
+
+  beforeEach(() => {
+    process.env.EVENT_UNLOCK_SECRET = "test-secret";
+  });
+
+  it("stays locked without a token", async () => {
+    request({});
+    expect((await getViewerAccess(protectedEvent)).hasAccess).toBe(false);
+  });
+
+  it("opens with the website's cookie", async () => {
+    request({ cookie: token() });
+    expect((await getViewerAccess(protectedEvent)).hasAccess).toBe(true);
+  });
+
+  it("opens with the app's x-event-access header", async () => {
+    request({ header: token() });
+    expect((await getViewerAccess(protectedEvent)).hasAccess).toBe(true);
+  });
+
+  it("opens when one of the two is stale and the other valid", async () => {
+    request({ cookie: "stale", header: token() });
+    expect((await getViewerAccess(protectedEvent)).hasAccess).toBe(true);
+  });
+
+  it("rejects a forged header", async () => {
+    request({ header: signEventAccess("event-1", "Sommer", "other-secret") });
+    expect((await getViewerAccess(protectedEvent)).hasAccess).toBe(false);
   });
 });
 

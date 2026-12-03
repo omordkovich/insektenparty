@@ -1,7 +1,7 @@
 import { apiErrors } from "@/i18n/api-errors";
 import { err } from "@/i18n/errors";
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestClaims } from "@/lib/supabase/request-auth";
 import { isUuid } from "@/lib/validation";
 import { denyLockedEvent } from "@/services/event-access-service";
 import { deletePollVoteForEvent, updatePollVoteForEvent } from "@/services/poll-vote-service";
@@ -34,10 +34,9 @@ export async function PATCH(request: Request, context: RouteContext) {
       return fail(err("invalidRequest"), 400);
     }
 
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getClaims();
+    const claims = await getRequestClaims();
 
-    const result = await updatePollVoteForEvent(eventId, voteId, body, data?.claims?.sub);
+    const result = await updatePollVoteForEvent(eventId, voteId, body, claims?.sub);
     if (!result.ok) {
       return fail(result.error, result.status);
     }
@@ -59,11 +58,10 @@ export async function DELETE(request: Request, context: RouteContext) {
     const denied = await denyLockedEvent(eventId);
     if (denied) return denied;
 
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getClaims();
+    const claims = await getRequestClaims();
 
     const body = (await readBody(request)) ?? {};
-    const result = await deletePollVoteForEvent(eventId, voteId, body, data?.claims?.sub);
+    const result = await deletePollVoteForEvent(eventId, voteId, body, claims?.sub);
     if (!result.ok) {
       return fail(result.error, result.status);
     }

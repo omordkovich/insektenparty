@@ -9,6 +9,9 @@ type RouteContext = {
 };
 
 // Locked event page: checks the password and sets the unlock cookie.
+// The mobile app sends `returnToken: true` and gets the same value as
+// `accessToken` in the body; it sends it back in the x-event-access header.
+// The website doesn't ask, so its token stays in the HttpOnly cookie only.
 export async function POST(request: Request, context: RouteContext) {
   const fail = apiErrors(context);
   try {
@@ -29,7 +32,17 @@ export async function POST(request: Request, context: RouteContext) {
       return fail(result.error, result.status);
     }
 
-    const response = NextResponse.json({ ok: true });
+    const wantsToken = (body as { returnToken?: unknown } | null)?.returnToken === true;
+    const response = NextResponse.json(
+      wantsToken
+        ? {
+            ok: true,
+            // null: the event has no password, nothing to send back.
+            accessToken: result.data.cookie?.value ?? null,
+            expiresIn: result.data.cookie?.maxAge ?? null,
+          }
+        : { ok: true },
+    );
     if (result.data.cookie) {
       response.cookies.set(result.data.cookie.name, result.data.cookie.value, {
         httpOnly: true,
