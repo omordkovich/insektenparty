@@ -10,7 +10,10 @@ export function ImprintRu() {
         <p>
           <PostalAddress locale="ru" />
         </p>
-        <p>GASTZILLA ведёт {LEGAL_INFO.name} в качестве лица свободной профессии (freiberuflich).</p>
+        <p>
+          GASTZILLA ведёт {LEGAL_INFO.name} как индивидуальный предприниматель
+          (Einzelunternehmer) под коммерческим обозначением {LEGAL_INFO.businessName}.
+        </p>
       </Section>
 
       <Section title="Контакты">

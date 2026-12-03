@@ -8,7 +8,10 @@ export function ImprintDe() {
         <p>
           <PostalAddress locale="de" />
         </p>
-        <p>GASTZILLA wird von {LEGAL_INFO.name} freiberuflich betrieben.</p>
+        <p>
+          GASTZILLA wird von {LEGAL_INFO.name} als Einzelunternehmer unter der
+          Geschäftsbezeichnung {LEGAL_INFO.businessName} betrieben.
+        </p>
       </Section>
 
       <Section title="Kontakt">

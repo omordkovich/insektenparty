@@ -48,11 +48,14 @@ export function EmailLink() {
 }
 
 const COUNTRY: Record<Locale, string> = { de: LEGAL_INFO.country, en: "Germany", ru: "Германия" };
+const OWNER_LABEL: Record<Locale, string> = { de: "Inh.", en: "Owner:", ru: "Владелец:" };
 
 export function PostalAddress({ locale }: { locale: Locale }) {
   return (
     <>
-      {LEGAL_INFO.name}
+      {LEGAL_INFO.businessName}
+      <br />
+      {OWNER_LABEL[locale]} {LEGAL_INFO.name}
       <br />
       {LEGAL_INFO.street}
       <br />

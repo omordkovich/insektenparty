@@ -41,7 +41,8 @@ export default async function AboutPage({ params }: LocaleParams) {
         </p>
         <p>
           Hinter GASTZILLA steht <strong className="text-leaf-dark">{LEGAL_INFO.name}</strong> aus
-          Köln, der die Plattform als Freiberufler entwickelt und betreibt.
+          Köln, der die Plattform mit seinem Unternehmen {LEGAL_INFO.businessName} entwickelt und
+          betreibt.
         </p>
       </div>
 

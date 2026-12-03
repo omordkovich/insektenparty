@@ -10,7 +10,10 @@ export function ImprintEn() {
         <p>
           <PostalAddress locale="en" />
         </p>
-        <p>GASTZILLA is run by {LEGAL_INFO.name} as a freelancer.</p>
+        <p>
+          GASTZILLA is run by {LEGAL_INFO.name} as a sole proprietor under the
+          business name {LEGAL_INFO.businessName}.
+        </p>
       </Section>
 
       <Section title="Contact">

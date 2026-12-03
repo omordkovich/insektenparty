@@ -2,7 +2,11 @@
 // Widerrufsbelehrung. Eine ladungsfähige Anschrift (kein Postfach) ist
 // Pflicht (§ 5 DDG).
 export const LEGAL_INFO = {
+  // Inhaber des Einzelunternehmens (Pflichtangabe: voller Vor- und Nachname).
   name: "Oleg Mordkovich",
+  // Geschäftsbezeichnung des angemeldeten Gewerbes - nur als Zusatz zum
+  // Namen, ohne Rechtsformzusatz (kein Handelsregistereintrag).
+  businessName: "BALODEC",
   street: "Am Mutzbach 24",
   city: "51069 Köln",
   country: "Deutschland",
@@ -30,5 +34,5 @@ export const MIN_REGISTRATION_AGE = 16;
 // Änderung selbst immer in allen Sprachen gleichzeitig (src/components/legal,
 // geprüft von legal-parity.test.ts).
 export const TERMS_VERSION = "2026-11-02";
-export const PRIVACY_VERSION = "2026-11-27";
-export const WITHDRAWAL_VERSION = "2026-09-29";
+export const PRIVACY_VERSION = "2026-12-03";
+export const WITHDRAWAL_VERSION = "2026-12-03";
