@@ -48,7 +48,7 @@ export function AccountDialog({ email, name, methods, onCloseAction }: AccountDi
 
       {view === "overview" ? (
         <div className="mt-4 space-y-4">
-          <div className="overflow-hidden rounded-2xl border border-leaf/20 bg-white">
+          <div className="overflow-hidden rounded-2xl border border-leaf/20 bg-field">
             <Row
               label={t("anzeigename")}
               value={name ?? "–"}

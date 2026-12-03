@@ -15,7 +15,8 @@
   },
   "header": {
     "language": "Язык",
-    "homeLabel": "GASTZILLA – на главную"
+    "homeLabel": "GASTZILLA – на главную",
+    "darkMode": "Тёмная тема"
   },
   "footer": {},
   "cookies": {

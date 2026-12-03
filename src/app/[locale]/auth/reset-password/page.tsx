@@ -39,7 +39,7 @@ export default async function ResetPasswordPage({ params }: LocaleParams) {
                 </p>
                 <Link
                   href="/"
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-leaf px-4 font-bold text-white transition hover:bg-leaf-dark"
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-button-primary px-4 font-bold text-button-primary-text transition hover:brightness-90"
                 >
                   {t("zurStartseite")}
                 </Link>

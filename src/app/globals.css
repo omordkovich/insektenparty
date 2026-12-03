@@ -1,6 +1,25 @@
 @import "tailwindcss";
 
-:root {
+/* Light palette. Also declared on [data-theme-root] (the event-theme
+   wrapper on event and design pages): the site's dark mode only overrides
+   these on <html>, so the wrapper resets them - event themes then override
+   what they need. That keeps event pages identical in both site modes. */
+:root,
+[data-theme-root] {
+  /* Fixed light rendering: browsers must not apply their own dark mode
+     (e.g. Chrome's auto-darkening) - the site has its own toggle. */
+  color-scheme: only light;
+  /* Site-only tokens (event themes don't override them). */
+  --page-bg: #f4f4f5;
+  --page-text: #1f2933;
+  --field: #ffffff;
+  --text-strong: #27272a;
+  --text-soft: #3f3f46;
+  --star-empty: #d4d4d8;
+  --tagline: #b45309;
+  --danger-soft: #fef2f2;
+  --logo: #000000;
+
   --bg-top: #e8f6df;
   --bg-mid: #fff8e7;
   --bg-bottom: #d9f0ff;
@@ -42,6 +61,50 @@
   --button-secondary-text: var(--on-honey);
 }
 
+/* Dark mode of the site (toggle in SiteHeader, see lib/site-theme.ts).
+   Set on <html> only - [data-theme-root] above resets everything for event
+   themes, so events and design previews are never affected. */
+html[data-site-theme="dark"] {
+  color-scheme: only dark;
+  --page-bg: #111813;
+  --page-text: #e4ebe6;
+  --field: #1d2721;
+  --text-strong: #e4ebe6;
+  --text-soft: #c3cfc7;
+  --star-empty: #4a574e;
+  --tagline: #f3c04f;
+  --danger-soft: rgba(239, 83, 80, 0.14);
+  --logo: #ffffff;
+
+  --bg-top: #142019;
+  --bg-mid: #111813;
+  --bg-bottom: #121a20;
+  --leaf: #62c084;
+  --leaf-dark: #a9dfb9;
+  --honey: #f0b429;
+  --honey-dark: #f3c04f;
+  --petal: #ff8fab;
+  --ink: #e4ebe6;
+  --muted: #a3b4a9;
+  --surface: rgba(28, 38, 32, 0.86);
+  --surface-solid: #1a231e;
+  --danger: #ef5350;
+  --danger-dark: #d63c39;
+  --ring: #62c084;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --on-honey: #174528;
+  /* Fills stay the muted brand green / honey (see :root) - the light
+     --leaf above is for text and icons on the dark background. */
+  --button-primary: #2f7d4a;
+  --button-primary-text: #ffffff;
+  --button-secondary: #f0b429;
+  --button-secondary-text: #174528;
+}
+
+/* site-dark:… utilities - for things that must look right before React
+   hydrates (e.g. the ThemeToggle knob). */
+@custom-variant site-dark (html[data-site-theme="dark"] &);
+
 @theme inline {
   --color-background: var(--bg-mid);
   --color-foreground: var(--ink);
@@ -59,6 +122,12 @@
   --color-button-primary-text: var(--button-primary-text);
   --color-button-secondary: var(--button-secondary);
   --color-button-secondary-text: var(--button-secondary-text);
+  --color-field: var(--field);
+  --color-strong: var(--text-strong);
+  --color-soft: var(--text-soft);
+  --color-star-empty: var(--star-empty);
+  --color-tagline: var(--tagline);
+  --color-danger-soft: var(--danger-soft);
   /* --font-nunito and --font-fredoka are generated at runtime by next/font
      (see layout.tsx) and applied via a className, not declared in any
      stylesheet the IDE can see - these are not actually unresolved. */
@@ -79,10 +148,10 @@ html {
 body {
   margin: 0;
   min-height: 100%;
-  color: #1f2933;
+  color: var(--page-text);
   /* noinspection CssUnresolvedCustomProperty */
   font-family: var(--font-nunito), system-ui, sans-serif;
-  background: #f4f4f5;
+  background: var(--page-bg);
   /* Inherited by every element below it, so any user-entered text (a long
      name, email, or unbroken word) wraps inside its container instead of
      overflowing it - flex/grid children still need their own min-width: 0
@@ -2312,10 +2381,11 @@ html[data-cookie-banner] .cookie-banner {
 }
 
 /* "Made with GASTZILLA" badge: the image (set inline as mask-image) only
-   provides the shape, the fill comes from here - black on neutral pages,
-   the theme's heading color on event pages. */
+   provides the shape, the fill comes from here - black (white in the
+   site's dark mode) on neutral pages, the theme's heading color on event
+   pages. */
 .made-with-badge {
-  background-color: #000;
+  background-color: var(--logo);
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;

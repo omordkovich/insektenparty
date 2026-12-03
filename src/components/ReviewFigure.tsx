@@ -21,9 +21,9 @@ export function ReviewFigure({ review, texts, date }: ReviewFigureProps) {
     >
       <p className="text-lg leading-none text-amber-500" role="img" aria-label={texts.starsLabel}>
         {"★".repeat(review.rating)}
-        <span className="text-zinc-300">{"★".repeat(5 - review.rating)}</span>
+        <span className="text-star-empty">{"★".repeat(5 - review.rating)}</span>
       </p>
-      <blockquote className="mt-3 flex-1 text-sm text-zinc-700">{texts.quote}</blockquote>
+      <blockquote className="mt-3 flex-1 text-sm text-soft">{texts.quote}</blockquote>
       <figcaption className="mt-3 text-sm">
         <span className="font-bold text-leaf-dark">{review.name}</span>
         {date ? <span className="ml-2 text-xs text-muted">{texts.formatDate(date)}</span> : null}

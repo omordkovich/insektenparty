@@ -91,7 +91,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
           hero={
             claims && entitlements ? (
               <section className="flex flex-col items-center">
-                <h1 className="max-w-xl text-2xl font-normal text-zinc-800 sm:text-3xl">
+                <h1 className="max-w-xl text-2xl font-normal text-strong sm:text-3xl">
                   {t("greeting", { name: name ?? claims.email ?? "" })}
                 </h1>
                 <div className="mt-8 w-full">

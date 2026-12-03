@@ -283,7 +283,7 @@ export function EventDialog(props: EventDialogProps) {
             placeholder={t("namePlaceholder")}
             disabled={saving}
             maxLength={EVENT_TEXT_MAX_LENGTH}
-            className="mt-1 w-full rounded-xl border border-leaf/25 bg-white px-3 py-2 text-zinc-800"
+            className="mt-1 w-full rounded-xl border border-leaf/25 bg-field px-3 py-2 text-strong"
           />
         </>
       ) : null}
@@ -302,7 +302,7 @@ export function EventDialog(props: EventDialogProps) {
             onClick={() => setLanguage(option)}
             disabled={saving}
             className={`min-h-11 rounded-xl border-2 px-4 text-sm font-semibold transition ${
-              language === option ? "border-leaf bg-leaf/10 text-leaf-dark" : "border-leaf/20 text-zinc-700 hover:bg-leaf/5"
+              language === option ? "border-leaf bg-leaf/10 text-leaf-dark" : "border-leaf/20 text-soft hover:bg-leaf/5"
             }`}
           >
             {LOCALE_NAMES[option]}
@@ -334,7 +334,7 @@ export function EventDialog(props: EventDialogProps) {
               }`}
             >
               {selectable ? null : (
-                <span className="absolute top-1 right-1 rounded-full bg-white p-1 text-leaf-dark shadow-sm">
+                <span className="absolute top-1 right-1 rounded-full bg-field p-1 text-leaf-dark shadow-sm">
                   <LockIcon />
                 </span>
               )}

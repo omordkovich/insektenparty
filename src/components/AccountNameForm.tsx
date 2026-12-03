@@ -71,7 +71,7 @@ export function AccountNameForm({ currentName, onDoneAction, onCancelAction }: A
           value={name}
           disabled={saving}
           onChange={(event) => setName(event.target.value)}
-          className="w-full rounded-xl border border-leaf/25 bg-white px-3 py-3"
+          className="w-full rounded-xl border border-leaf/25 bg-field px-3 py-3"
         />
       </div>
 

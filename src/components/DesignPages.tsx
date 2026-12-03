@@ -68,7 +68,7 @@ export async function DesignPageView({ design }: { design: Design }) {
   return (
     <div className={THEME_CLASS_NAMES[design.theme]} data-theme-root>
       <div className="relative flex min-h-dvh flex-col" style={{ isolation: "isolate" }}>
-        <SiteHeader />
+        <SiteHeader themeToggle={false} />
         <main className="flex flex-1 flex-col items-center px-6 pb-16 text-center">
           <JsonLd data={designStructuredData(design)} />
           <div className="relative flex w-full items-center justify-center overflow-hidden pb-6">

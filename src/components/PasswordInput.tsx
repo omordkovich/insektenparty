@@ -15,7 +15,7 @@ export function PasswordInput(props: PasswordInputProps) {
       <input
         {...props}
         type={visible ? "text" : "password"}
-        className="w-full rounded-xl border border-leaf/25 bg-white py-3 pr-12 pl-3"
+        className="w-full rounded-xl border border-leaf/25 bg-field py-3 pr-12 pl-3"
       />
       <button
         type="button"

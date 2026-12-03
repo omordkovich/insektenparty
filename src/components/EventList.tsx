@@ -79,7 +79,7 @@ export function EventList({ initialEvents, entitlements, dummyPayments, startInt
                 {eventList.map((event) => (
                   <li
                     key={event.id}
-                    className="flex items-center gap-3 rounded-2xl border border-leaf/15 bg-white/80 px-4 py-3 shadow-(--shadow) backdrop-blur-sm transition-all duration-500 ease-in-out hover:scale-[1.03] hover:border-leaf/30 hover:bg-white hover:shadow-lg hover:brightness-105 active:scale-[0.97] active:brightness-90 active:duration-150"
+                    className="flex items-center gap-3 rounded-2xl border border-leaf/15 bg-field/80 px-4 py-3 shadow-(--shadow) backdrop-blur-sm transition-all duration-500 ease-in-out hover:scale-[1.03] hover:border-leaf/30 hover:bg-field hover:shadow-lg hover:brightness-105 active:scale-[0.97] active:brightness-90 active:duration-150"
                   >
                     <Link
                       href={`/event/${event.slug}`}
@@ -114,7 +114,7 @@ export function EventList({ initialEvents, entitlements, dummyPayments, startInt
                       <ShareButton
                         url={buildEventShareUrl(event.slug)}
                         title={event.title || t("untitledEvent")}
-                        className="bg-white"
+                        className="bg-field"
                       />
                       <Button
                         variant="outline-danger"

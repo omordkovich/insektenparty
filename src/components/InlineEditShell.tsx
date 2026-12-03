@@ -117,7 +117,7 @@ export function InlineEditShell({
           onClick={() => setEditing(false)}
           disabled={saving}
           aria-label={t("abbrechen")}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-danger/30 text-danger transition hover:bg-red-50 disabled:opacity-50"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-danger/30 text-danger transition hover:bg-danger-soft disabled:opacity-50"
         >
           <CloseIcon />
         </button>

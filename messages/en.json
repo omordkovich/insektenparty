@@ -15,7 +15,8 @@
   },
   "header": {
     "language": "Language",
-    "homeLabel": "GASTZILLA – to the home page"
+    "homeLabel": "GASTZILLA – to the home page",
+    "darkMode": "Dark mode"
   },
   "footer": {},
   "cookies": {

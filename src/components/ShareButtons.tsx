@@ -11,7 +11,7 @@ type ShareProps = {
   url: string;
   title: string;
   /** Extra classes for the icon button - pass the same background the
-   *  neighbouring edit button uses (bg-surface on event pages, bg-white in
+   *  neighbouring edit button uses (bg-surface on event pages, bg-field in
    *  the event list), so all icon buttons in a row look identical. */
   className?: string;
 };

@@ -31,7 +31,7 @@ export function StarRatingInput({ value, onChange, disabled = false, label }: St
             <span
               aria-hidden="true"
               className={`block rounded-lg px-1 text-4xl leading-none transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf ${
-                n <= value ? "text-amber-500" : "text-zinc-300"
+                n <= value ? "text-amber-500" : "text-star-empty"
               }`}
             >
               ★

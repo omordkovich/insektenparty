@@ -62,7 +62,7 @@ export function ResetPasswordForm() {
         <p>{t("deinPasswortWurdeErfolgreich")}</p>
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-leaf px-4 font-bold text-white transition hover:bg-leaf-dark"
+          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-button-primary px-4 font-bold text-button-primary-text transition hover:brightness-90"
         >
           {t("zurStartseite")}
         </Link>
@@ -86,7 +86,7 @@ export function ResetPasswordForm() {
           disabled={saving}
           onChange={(event) => setPassword(event.target.value)}
           aria-describedby={passwordHintId}
-          className="w-full rounded-xl border border-leaf/25 bg-white px-3 py-3"
+          className="w-full rounded-xl border border-leaf/25 bg-field px-3 py-3"
         />
         <PasswordHint id={passwordHintId} />
       </div>
@@ -104,7 +104,7 @@ export function ResetPasswordForm() {
           value={passwordConfirm}
           disabled={saving}
           onChange={(event) => setPasswordConfirm(event.target.value)}
-          className="w-full rounded-xl border border-leaf/25 bg-white px-3 py-3"
+          className="w-full rounded-xl border border-leaf/25 bg-field px-3 py-3"
         />
       </div>
 
