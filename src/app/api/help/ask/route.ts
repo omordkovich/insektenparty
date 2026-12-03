@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { apiErrors } from "@/i18n/api-errors";
 import { err } from "@/i18n/errors";
 import { todayInBerlin } from "@/lib/date-poll";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestClaims } from "@/lib/supabase/request-auth";
 import { askHelp } from "@/services/help-service";
 
 // Help chat: AI answer to a signed-in user's free-text question. No AGB
@@ -10,9 +10,8 @@ import { askHelp } from "@/services/help-service";
 export async function POST(request: Request) {
   const fail = apiErrors();
   try {
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getClaims();
-    const userId = data?.claims?.sub;
+    const claims = await getRequestClaims();
+    const userId = claims?.sub;
     if (!userId) return fail(err("signInRequired"), 401);
 
     let body: unknown;

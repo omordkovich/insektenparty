@@ -1,8 +1,9 @@
 import { errorResponse } from "@/i18n/api-errors";
 import { err, type ErrorMessage } from "@/i18n/errors";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
 import {
+  EVENT_ACCESS_HEADER,
   EVENT_ACCESS_MAX_AGE_SECONDS,
   eventAccessCookieName,
   eventPasswordMatches,
@@ -11,7 +12,7 @@ import {
   signEventAccess,
   type EventAccessInfo,
 } from "@/lib/event-access";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestUserId } from "@/lib/supabase/request-auth";
 import { getEventAccessInfo, getEventLanguage } from "@/repositories/event-repository";
 import { getEventLifecycle } from "@/services/event-lifecycle-service";
 
@@ -27,19 +28,22 @@ export const EVENT_EXPIRED_ERROR = err("eventExpired");
 const WRONG_PASSWORD_DELAY_MS = 500;
 
 // Who is looking at the event: the signed-in owner, a guest who unlocked it
-// (cookie), or someone who still needs the password.
+// (cookie on the website, header in the mobile app), or someone who still
+// needs the password.
 export async function getViewerAccess(
   event: EventAccessInfo,
 ): Promise<{ userId: string | undefined; isOwner: boolean; hasAccess: boolean }> {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  const userId = data?.claims?.sub;
-  const token = (await cookies()).get(eventAccessCookieName(event.id))?.value;
+  const userId = await getRequestUserId();
+  const cookieToken = (await cookies()).get(eventAccessCookieName(event.id))?.value;
+  const headerToken = (await headers()).get(EVENT_ACCESS_HEADER) ?? undefined;
+  const secret = getEventUnlockSecret();
+  const allows = (token: string | undefined) => hasEventAccess(event, { userId, token, secret });
 
   return {
     userId,
     isOwner: !!userId && userId === event.ownerId,
-    hasAccess: hasEventAccess(event, { userId, token, secret: getEventUnlockSecret() }),
+    // Either token may be stale (password changed since) - one valid is enough.
+    hasAccess: allows(cookieToken) || allows(headerToken),
   };
 }
 

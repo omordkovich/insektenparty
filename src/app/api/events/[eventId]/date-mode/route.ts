@@ -1,7 +1,7 @@
 import { apiErrors } from "@/i18n/api-errors";
 import { err } from "@/i18n/errors";
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestClaims } from "@/lib/supabase/request-auth";
 import { isUuid } from "@/lib/validation";
 import { changeDateMode } from "@/services/date-mode-service";
 
@@ -19,9 +19,8 @@ export async function PUT(request: Request, context: RouteContext) {
       return fail(err("invalidEventId"), 400);
     }
 
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getClaims();
-    const userId = data?.claims?.sub;
+    const claims = await getRequestClaims();
+    const userId = claims?.sub;
     if (!userId) {
       return fail(err("signInRequired"), 401);
     }

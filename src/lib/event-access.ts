@@ -7,6 +7,10 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 export const EVENT_ACCESS_MAX_AGE_SECONDS = 180 * 24 * 60 * 60;
 
+// The mobile app has no cookie jar we control: it keeps the unlock token
+// itself and sends it back in this header (same value as the cookie).
+export const EVENT_ACCESS_HEADER = "x-event-access";
+
 export function eventAccessCookieName(eventId: string): string {
   return `gz_event_${eventId}`;
 }

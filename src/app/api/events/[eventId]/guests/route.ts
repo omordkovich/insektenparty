@@ -1,7 +1,7 @@
 import { apiErrors } from "@/i18n/api-errors";
 import { err } from "@/i18n/errors";
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestClaims } from "@/lib/supabase/request-auth";
 import { isUuid } from "@/lib/validation";
 import { denyExpiredEvent, denyLockedEvent } from "@/services/event-access-service";
 import { createGuestForEvent, listGuestsForEvent } from "@/services/guest-service";
@@ -50,9 +50,8 @@ export async function POST(request: Request, context: RouteContext) {
       return fail(err("invalidRequest"), 400);
     }
 
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getClaims();
-    const requesterId = data?.claims?.sub;
+    const claims = await getRequestClaims();
+    const requesterId = claims?.sub;
 
     const result = await createGuestForEvent(eventId, body, requesterId);
 

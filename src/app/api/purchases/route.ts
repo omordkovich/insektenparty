@@ -2,21 +2,20 @@ import { apiErrors } from "@/i18n/api-errors";
 import { err } from "@/i18n/errors";
 import { NextResponse } from "next/server";
 import { purchase } from "@/services/purchase-service";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestClaims } from "@/lib/supabase/request-auth";
 import { consentRequiredError } from "@/lib/terms-consent";
 
 export async function POST(request: Request) {
   const fail = apiErrors();
   try {
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getClaims();
-    const userId = data?.claims?.sub;
+    const claims = await getRequestClaims();
+    const userId = claims?.sub;
 
     if (!userId) {
       return fail(err("signInRequired"), 401);
     }
 
-    const consentError = consentRequiredError(data.claims.user_metadata);
+    const consentError = consentRequiredError(claims?.user_metadata);
     if (consentError) {
       return fail(consentError, 403);
     }
