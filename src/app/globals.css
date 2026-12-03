@@ -159,6 +159,24 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* Site pages (not events): the page colour also sits on its own fixed
+   layer (rendered by app/[locale]/layout.tsx). Some mobile browsers (Mi
+   Browser with the system in dark mode) force a dark background onto
+   html/body regardless of color-scheme - this layer paints over it.
+   isolation makes <body> a stacking context, so the z-index -1 layer lands
+   above the body's own background but below all content. */
+.site-page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--page-bg);
+}
+
+body:has(> .site-page-bg) {
+  isolation: isolate;
+}
+
 .event-theme {
   /* Natur: secondary buttons (e.g. "+ Gast hinzufügen") in the same green
      as the primary ones instead of the honey default. */

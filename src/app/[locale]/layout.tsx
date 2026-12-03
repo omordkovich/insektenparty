@@ -33,6 +33,8 @@ export default async function LocaleLayout({
   return (
     <HtmlShell locale={locale}>
       <SiteThemeScript />
+      {/* Page colour layer - see .site-page-bg in globals.css. */}
+      <div className="site-page-bg" aria-hidden="true" />
       {children}
       <HelpButton />
     </HtmlShell>
