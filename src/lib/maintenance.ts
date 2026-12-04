@@ -1,4 +1,5 @@
 import { splitLocalePrefix } from "@/i18n/locale-path";
+import { logoSvg } from "@/lib/logo";
 import { INSTAGRAM_URL, SITE_URL } from "@/lib/site";
 
 // "Under construction" mode for the public domain, switched on with the env
@@ -55,7 +56,6 @@ export function shouldShowMaintenance({
   return !isAlwaysReachable(pathname);
 }
 
-const LOGO_SRC = "https://res.cloudinary.com/d6sufegz/image/upload/v1789641286/banner_l.webp";
 
 // A self-contained page (no React, no database) so it works even when the
 // app itself is broken. Colors match the neutral start page.
@@ -71,7 +71,7 @@ export function maintenanceHtml(): string {
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
          padding: 24px; box-sizing: border-box; background: #f4f4f5; color: #243528; text-align: center;
          font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  img { width: min(256px, 70vw); height: auto; }
+  svg { width: min(256px, 70vw); height: auto; }
   h1 { margin: 32px 0 8px; font-size: 1.6rem; color: #1f5a34; }
   p { margin: 0; max-width: 28rem; color: #4d6354; line-height: 1.5; }
   nav { margin-top: 48px; font-size: .875rem; }
@@ -79,7 +79,7 @@ export function maintenanceHtml(): string {
 </style>
 </head>
 <body>
-  <img src="${LOGO_SRC}" alt="GASTZILLA" width="256" height="91">
+  ${logoSvg("#000000").replace("<svg ", '<svg role="img" aria-label="GASTZILLA" ')}
   <h1>Hier wird gerade gebaut</h1>
   <p>GASTZILLA ist bald wieder für dich da – digitale Einladungen &amp; Gästelisten für jedes Event.</p>
   <nav><a href="${INSTAGRAM_URL}" rel="me noopener noreferrer">Instagram</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav>

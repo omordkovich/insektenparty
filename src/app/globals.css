@@ -2416,6 +2416,189 @@ html[data-cookie-banner] .cookie-banner {
   background-color: var(--leaf-dark);
 }
 
+/* Header logo (GastzillaLogo, inline SVG in currentColor): black (white in
+   the site's dark mode) on neutral pages, the theme's heading color on
+   themed pages - like the badge above. */
+.site-logo {
+  color: var(--logo);
+}
+
+[data-theme-root] .site-logo {
+  color: var(--leaf-dark);
+}
+
+/* Optical correction for the white logo in dark mode: light shapes on a dark
+   ground look bolder than the same shapes in black on light (irradiation),
+   so the gaps between the letters seemed to shrink. A stroke in the page
+   colour trims every edge a little (5 viewBox units = ~0.6px per side at
+   the 256px header width; it scales with the logo). Not on themed pages -
+   their background is not --page-bg. */
+html[data-site-theme="dark"] .site-logo path {
+  stroke: var(--page-bg);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+html [data-theme-root] .site-logo path {
+  stroke: none;
+}
+
+/* Loading spinner (GastzillaSpinner, shapes in src/lib/logo-spinner.ts).
+   One 3.45s loop: the cross bar is drawn (0-0.25s), then the G (0.3-1.0s),
+   the spikes pop out bottom to top (1.08-1.78s); from 2.1s it all runs
+   backwards without bounce - spikes top to bottom, overlapping with the G
+   being un-drawn, then the bar. A faint G stays behind it, so the spinner
+   is never empty. Same colour as the header logo (.site-logo). */
+.gz-spinner {
+  /* Defaults - GastzillaSpinner overrides size and appear delay inline. */
+  --gz-size: 64px;
+  --gz-appear: 0s;
+  --gz-dur: 3.45s;
+  /* The loop starts when the spinner becomes visible (after --gz-appear). */
+  --gz-delay: var(--gz-appear);
+  display: inline-block;
+  width: var(--gz-size);
+  aspect-ratio: 300 / 370;
+  color: var(--logo);
+  line-height: 0;
+  animation: gz-appear 0.25s ease-out var(--gz-appear) both;
+}
+
+[data-theme-root] .gz-spinner {
+  color: var(--leaf-dark);
+}
+
+.gz-spinner svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gz-spinner path {
+  fill: currentColor;
+}
+
+.gz-spinner .gz-ghost {
+  opacity: 0.14;
+}
+
+/* Mask strokes: white = visible. pathLength=1, so the dash offset runs 1
+   (hidden) to 0 (fully drawn). */
+.gz-spinner .gz-draw {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1 1;
+}
+
+.gz-spinner .gz-draw,
+.gz-spinner .gz-spike {
+  animation-duration: var(--gz-dur);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: var(--gz-delay);
+}
+
+.gz-spinner .gz-draw-bar {
+  animation-name: gz-draw-bar;
+}
+
+.gz-spinner .gz-draw-g {
+  animation-name: gz-draw-g;
+}
+
+/* transform-origin = where each spike sits on the G (its base). */
+.gz-spinner .gz-spike {
+  transform-box: fill-box;
+}
+
+.gz-spinner .gz-s1 {
+  animation-name: gz-spike-1;
+  transform-origin: 100% 45%;
+}
+
+.gz-spinner .gz-s2 {
+  animation-name: gz-spike-2;
+  transform-origin: 100% 60%;
+}
+
+.gz-spinner .gz-s3 {
+  animation-name: gz-spike-3;
+  transform-origin: 100% 75%;
+}
+
+.gz-spinner .gz-s4 {
+  animation-name: gz-spike-4;
+  transform-origin: 85% 100%;
+}
+
+@keyframes gz-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gz-draw-bar {
+  0% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.45,.05,.4,1); }
+  7.25%, 86.38% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  95.65%, 100% { stroke-dashoffset: 1; }
+}
+
+@keyframes gz-draw-g {
+  0%, 8.7% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.45,.05,.4,1); }
+  28.99%, 63.19% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  86.38%, 100% { stroke-dashoffset: 1; }
+}
+
+@keyframes gz-spike-1 {
+  0%, 31.3% { transform: translate(14px, 8px) scale(0); opacity: 0; animation-timing-function: cubic-bezier(.2,.8,.3,1.2); }
+  34.96% { transform: translate(-2px, -1px) scale(1.22); opacity: 1; animation-timing-function: ease-in-out; }
+  37.15% { transform: scale(.9); }
+  39.42%, 73.91% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  81.45%, 100% { transform: translate(14px, 8px) scale(0); opacity: 0; }
+}
+
+@keyframes gz-spike-2 {
+  0%, 35.36% { transform: translate(14px, 8px) scale(0); opacity: 0; animation-timing-function: cubic-bezier(.2,.8,.3,1.2); }
+  39.01% { transform: translate(-2px, -1px) scale(1.22); opacity: 1; animation-timing-function: ease-in-out; }
+  41.21% { transform: scale(.9); }
+  43.48%, 69.57% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  77.1%, 100% { transform: translate(14px, 8px) scale(0); opacity: 0; }
+}
+
+@keyframes gz-spike-3 {
+  0%, 39.42% { transform: translate(14px, 8px) scale(0); opacity: 0; animation-timing-function: cubic-bezier(.2,.8,.3,1.2); }
+  43.07% { transform: translate(-2px, -1px) scale(1.22); opacity: 1; animation-timing-function: ease-in-out; }
+  45.26% { transform: scale(.9); }
+  47.54%, 65.22% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  72.75%, 100% { transform: translate(14px, 8px) scale(0); opacity: 0; }
+}
+
+@keyframes gz-spike-4 {
+  0%, 43.48% { transform: translate(14px, 8px) scale(0); opacity: 0; animation-timing-function: cubic-bezier(.2,.8,.3,1.2); }
+  47.13% { transform: translate(-2px, -1px) scale(1.22); opacity: 1; animation-timing-function: ease-in-out; }
+  49.32% { transform: scale(.9); }
+  51.59%, 60.87% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  68.41%, 100% { transform: translate(14px, 8px) scale(0); opacity: 0; }
+}
+
+/* Reduced motion: the full logo, gently pulsing. */
+@media (prefers-reduced-motion: reduce) {
+  .gz-spinner .gz-draw,
+  .gz-spinner .gz-spike {
+    animation: none;
+  }
+
+  .gz-spinner .gz-whole {
+    animation: gz-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes gz-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
 /* Occasion icons (OccasionIcon): the PNG only provides the shape. */
 .occasion-icon {
   background-color: var(--leaf);

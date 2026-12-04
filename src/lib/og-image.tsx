@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LOGO_ASPECT_RATIO, logoSvg } from "@/lib/logo";
 import { OG_SIZE } from "@/lib/site";
 
 export { OG_SIZE };
@@ -8,9 +9,9 @@ export function cloudinaryPng(url: string): string {
   return url.replace("/image/upload/", "/image/upload/f_png/");
 }
 
-const SITE_LOGO = cloudinaryPng(
-  "https://res.cloudinary.com/d6sufegz/image/upload/v1789641286/banner_l.webp",
-);
+// The vector logo as a data URL: no download while rendering, and next/og
+// draws SVG images fine.
+const SITE_LOGO = `data:image/svg+xml,${encodeURIComponent(logoSvg("#000000"))}`;
 
 type OgCardProps = {
   imageSrc: string;
@@ -71,7 +72,7 @@ export function renderSiteOgImage({
   return renderOgCard({
     imageSrc: SITE_LOGO,
     imageWidth: 420,
-    imageHeight: 149,
+    imageHeight: Math.round(420 / LOGO_ASPECT_RATIO),
     title,
     subtitle,
   });

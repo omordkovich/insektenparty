@@ -1845,7 +1845,7 @@ export function occasionAlternates(id: string): Record<Locale, string> {
   ) as Record<Locale, string>;
 }
 
-// Monoline icon per occasion, hosted on Cloudinary (see occasion-icons.ts).
+// Monoline SVG icon per occasion (see occasion-icons.ts).
 // Named after the id, so it survives slug or language changes.
 export function occasionIconPath(occasion: Occasion): string {
   return occasionIconUrl(occasion.id);

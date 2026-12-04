@@ -1,6 +1,7 @@
 import type { GuestDto } from "@/lib/types";
 import { useTranslations } from "next-intl";
 import { Button } from "./Button";
+import { GastzillaSpinner } from "./GastzillaSpinner";
 import { GuestItem } from "./GuestItem";
 
 type GuestListProps = {
@@ -55,9 +56,10 @@ export function GuestList({
         ) : null}
 
         {loading ? (
-          <p className="mt-8 text-center text-muted" role="status">
-            {t("gastelisteWirdGeladen")}
-          </p>
+          <div className="mt-8 flex flex-col items-center gap-3 text-center text-muted" role="status">
+            <GastzillaSpinner size={56} />
+            <p>{t("gastelisteWirdGeladen")}</p>
+          </div>
         ) : null}
 
         {!loading && error ? (

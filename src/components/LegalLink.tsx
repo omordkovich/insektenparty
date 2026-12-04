@@ -7,13 +7,19 @@ import type { ComponentType, ReactNode } from "react";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import { LEGAL_DOCUMENTS, type LegalDocument } from "@/lib/legal-documents";
 import { localizedPath } from "@/lib/page-metadata";
+import { GastzillaSpinner } from "./GastzillaSpinner";
 import { LegalDialog } from "./LegalDialog";
 
 export type { LegalDocument };
 
 function LoadingText() {
   const t = useTranslations("common");
-  return <p className="text-sm text-muted">{t("loading")}</p>;
+  return (
+    <div className="flex flex-col items-center gap-3 py-6 text-sm text-muted" role="status">
+      <GastzillaSpinner size={48} />
+      <p>{t("loading")}</p>
+    </div>
+  );
 }
 
 // Loaded only when a dialog is opened: the link sits in the cookie banner

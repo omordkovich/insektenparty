@@ -60,7 +60,7 @@ describe("maintenanceHtml", () => {
     const html = maintenanceHtml();
     expect(html).toMatch(/^<!doctype html>/i);
     expect(html).toContain('<html lang="de">');
-    expect(html).toContain("banner_l.webp");
+    expect(html).toContain('aria-label="GASTZILLA"');
     expect(html).toContain('href="/impressum"');
     expect(html).toContain('href="/datenschutz"');
     expect(html).toContain('href="https://www.instagram.com/gastzilla/"');

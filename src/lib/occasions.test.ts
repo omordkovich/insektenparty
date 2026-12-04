@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/i18n/config";
 import {
@@ -167,12 +169,11 @@ describe("latestOccasionUpdate", () => {
 });
 
 describe("occasionIconPath", () => {
-  it("points every occasion at its versioned icon on Cloudinary", () => {
+  it("points every occasion at an existing SVG icon in public/", () => {
     for (const occasion of occasionsFor("de")) {
       const url = occasionIconPath(occasion);
-      const [version, file] = url.replace("https://res.cloudinary.com/d6sufegz/image/upload/", "").split("/");
-      expect(version, `Icon-Version für ${occasion.id} fehlt`).toMatch(/^v\d+$/);
-      expect(file).toBe(`${occasion.id}.webp`);
+      expect(url).toBe(`/icons/occasions/${occasion.id}.svg`);
+      expect(existsSync(join(process.cwd(), "public", url)), `Icon für ${occasion.id} fehlt`).toBe(true);
     }
   });
 });

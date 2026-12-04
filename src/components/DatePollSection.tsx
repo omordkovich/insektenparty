@@ -15,6 +15,7 @@ import {
 import type { InvitationBase } from "@/lib/invitation-text";
 import { Button } from "./Button";
 import { PencilIcon } from "./EditIcons";
+import { GastzillaSpinner } from "./GastzillaSpinner";
 
 // The dialogs open on a click only and carry reCAPTCHA and the validation -
 // loaded then instead of with the event page.
@@ -115,9 +116,10 @@ export function DatePollSection({ eventId, isOwner, announcement, readOnly = fal
           </p>
         ) : null}
         {!poll && !error ? (
-          <p className="mt-8 text-center text-muted" role="status">
-            {t("abstimmungWirdGeladen")}
-          </p>
+          <div className="mt-8 flex flex-col items-center gap-3 text-center text-muted" role="status">
+            <GastzillaSpinner size={56} />
+            <p>{t("abstimmungWirdGeladen")}</p>
+          </div>
         ) : null}
 
         {poll ? (

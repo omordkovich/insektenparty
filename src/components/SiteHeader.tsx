@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import { GastzillaLogo } from "./GastzillaLogo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -14,8 +15,6 @@ type SiteHeaderProps = {
   themeToggle?: boolean;
 };
 
-const LOGO_SRC = "https://res.cloudinary.com/d6sufegz/image/upload/v1789641286/banner_l.webp";
-
 // Sync (useTranslations) so client pages like EventLockedPage can render it too.
 export function SiteHeader({ action, languageSwitcher = true, themeToggle = languageSwitcher }: SiteHeaderProps) {
   const t = useTranslations("header");
@@ -28,14 +27,10 @@ export function SiteHeader({ action, languageSwitcher = true, themeToggle = lang
         </div>
       ) : null}
       <Link href="/" aria-label={t("homeLabel")}>
-        {/* The logo (black on transparent) is used as a mask, like the
-            "made with" badge, so a themed page (design pages) fills it with
-            its heading colour - black alone vanishes on dark designs. */}
-        <span
-          aria-hidden="true"
-          className="made-with-badge block aspect-[256/91] w-64"
-          style={{ maskImage: `url(${LOGO_SRC})`, WebkitMaskImage: `url(${LOGO_SRC})` }}
-        />
+        {/* Coloured via .site-logo: black/white on site pages, the heading
+            colour on themed pages (design pages) - black alone vanishes on
+            dark designs. */}
+        <GastzillaLogo className="site-logo block h-auto w-64" />
       </Link>
       {hasCorner ? (
         // Phones: stacked, so both buttons fit beside the centred logo.

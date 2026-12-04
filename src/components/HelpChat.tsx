@@ -7,6 +7,7 @@ import { catalogTopics, HELP_MAX_QUESTION, type HelpTopic } from "@/lib/help-kno
 import { HELP_EMAIL, helpMailCopyText, helpMailHref } from "@/lib/help-mail";
 import { helpReplyView, type HelpReplyView } from "@/lib/help-reply";
 import { Button, buttonClassName } from "./Button";
+import { GastzillaSpinner } from "./GastzillaSpinner";
 import { useLoggedIn } from "./useLoggedIn";
 
 type HelpChatProps = {
@@ -218,9 +219,14 @@ function OtherRequest({ locale, signedIn, onBack, announce }: OtherRequestProps)
           </div>
           <div className="mt-3">
             {signedIn ? (
-              <Button onClick={ask} disabled={asking || text.trim() === ""}>
-                {asking ? t("asking") : t("ask")}
-              </Button>
+              // The AI answer takes a few seconds: the spinner shows that
+              // something is happening (the text is announced via announce()).
+              <div className="flex items-center gap-3">
+                <Button onClick={ask} disabled={asking || text.trim() === ""}>
+                  {asking ? t("asking") : t("ask")}
+                </Button>
+                {asking ? <GastzillaSpinner size={36} /> : null}
+              </div>
             ) : (
               <MailActions locale={locale} text={text} />
             )}
