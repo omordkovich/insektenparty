@@ -247,30 +247,56 @@ export const THEME_CLASS_NAMES: Record<ThemeKey, string> = {
   natur: "event-theme",
 };
 
+// Logos of the colour designs (weiss ... gelb): one embossed disc - the
+// white design's logo - coloured by Cloudinary on the fly instead of one
+// hand-made image per colour. The white logo is very light, so its tones
+// are first stretched (auto contrast + gamma), then mapped onto three
+// colours: shadow (0%), base colour (50%), light (100%) - like a gradient
+// map. Base colour: one step lighter than the content card under the logo
+// on the design's page, so disc and card belong together (yellow keeps the
+// former hand-made tone). A new colour design only needs three hex values.
+const COLOR_LOGO_VERSION = "v1796389956/logo_white.webp";
+const COLOR_LOGO_BASE = `https://res.cloudinary.com/d6sufegz/image/upload/${COLOR_LOGO_VERSION}`;
+const COLOR_LOGO_PREP = "e_grayscale/e_auto_contrast/e_gamma:-60";
+
+function colorLogo(effects: string): string {
+  return COLOR_LOGO_BASE.replace(COLOR_LOGO_VERSION, `${COLOR_LOGO_PREP}/${effects}/${COLOR_LOGO_VERSION}`);
+}
+
+/** Colour version: hex values without "#" for shadow, base colour, light. */
+function tintedLogo(shadow: string, base: string, light: string): string {
+  return colorLogo(`e_tint:100:${shadow}:0p:${base}:50p:${light}:100p`);
+}
+
+/** Neutral dark version (schwarz): the stretched grey, only darkened. */
+function darkenedLogo(brightness: number): string {
+  return colorLogo(`e_brightness:${brightness}`);
+}
+
 export const THEME_ASSETS: Record<ThemeKey, EventConfig["assets"]> = {
   weiss: {
-    logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790148387/logo_white.webp",
+    logo: COLOR_LOGO_BASE,
   },
   schwarz: {
-    logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790110957/logo_black.webp",
+    logo: darkenedLogo(-70),
   },
   gruen: {
-    logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790155721/logo_green.webp",
+    logo: tintedLogo("071d13", "134b31", "366650"),
   },
   blau: {
-    logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790155524/logo_blue.webp",
+    logo: tintedLogo("07152b", "133671", "365486"),
   },
   rot: {
-    logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790155236/logo_red.webp",
+    logo: tintedLogo("270303", "670909", "7e2e2e"),
   },
   pink: {
-    logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790154843/logo_pink.webp",
+    logo: tintedLogo("604e57", "fdcce4", "fdd4e8"),
   },
   orange: {
-    logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790154536/logo_orange.webp",
+    logo: tintedLogo("4d1d06", "ca4c10", "d26734"),
   },
   gelb: {
-    logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790156281/logo_yellow.webp",
+    logo: tintedLogo("5d5008", "f5d314", "f7dc43"),
   },
   ballons: {
     logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790013301/logo_ballons.webp",
