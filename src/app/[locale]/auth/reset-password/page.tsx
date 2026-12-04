@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { type LocaleParams, pageLocale } from "@/i18n/page-locale";
-import { MadeWithBadge } from "@/components/MadeWithBadge";
+import { LegalLinks } from "@/components/LegalLinks";
 import { ResetPasswordForm } from "@/components/ResetPasswordForm";
 import { SiteHeader } from "@/components/SiteHeader";
 import { createClient } from "@/lib/supabase/server";
@@ -47,7 +47,8 @@ export default async function ResetPasswordPage({ params }: LocaleParams) {
             )}
           </div>
         </div>
-        <MadeWithBadge />
+        {/* "Made with GASTZILLA" is for event pages only: legal links. */}
+        <LegalLinks className="mt-8" />
       </main>
     </>
   );

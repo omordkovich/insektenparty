@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buttonClassName } from "./Button";
-import { MadeWithBadge } from "./MadeWithBadge";
+import { LegalLinks } from "./LegalLinks";
 import { SiteHeader } from "./SiteHeader";
 
 // Frame of the one-off feedback pages (feedback, unsubscribe, moderation).
@@ -15,7 +15,8 @@ export function FeedbackPageShell({ title, children }: { title: string; children
           <h1 className="text-center font-display text-2xl text-leaf-dark sm:text-3xl">{title}</h1>
           <div className="mt-6">{children}</div>
         </div>
-        <MadeWithBadge />
+        {/* "Made with GASTZILLA" is for event pages only: legal links. */}
+        <LegalLinks className="mt-8" />
       </main>
     </>
   );

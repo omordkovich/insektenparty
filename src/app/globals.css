@@ -2398,22 +2398,15 @@ html[data-cookie-banner] .cookie-banner {
   margin-inline: auto;
 }
 
-/* "Made with GASTZILLA" badge: the image (set inline as mask-image) only
-   provides the shape, the fill comes from here - black (white in the
-   site's dark mode) on neutral pages, the theme's heading color on event
-   pages. */
+/* "Made with GASTZILLA" badge (MadeWithBadge, inline SVG in currentColor):
+   black (white in the site's dark mode) on neutral pages, the theme's
+   heading color on event pages. */
 .made-with-badge {
-  background-color: var(--logo);
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
+  color: var(--logo);
 }
 
 [data-theme-root] .made-with-badge {
-  background-color: var(--leaf-dark);
+  color: var(--leaf-dark);
 }
 
 /* Header logo (GastzillaLogo, inline SVG in currentColor): black (white in

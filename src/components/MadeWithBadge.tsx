@@ -1,9 +1,8 @@
 import { Link } from "@/i18n/navigation";
+import { MADE_WITH_PATH, MADE_WITH_VIEWBOX } from "@/lib/made-with-logo";
 import type { ReactNode } from "react";
 import { LegalLinks } from "./LegalLinks";
 import { ShareButtons } from "./ShareButtons";
-
-const BADGE_SRC = "https://res.cloudinary.com/d6sufegz/image/upload/v1789639601/banner_s.webp";
 
 type MadeWithBadgeProps = {
   /** Event pages pass their share URL/title to get share + copy buttons
@@ -19,6 +18,9 @@ type MadeWithBadgeProps = {
   removeButton?: ReactNode;
 };
 
+// Event pages only (event footer): "Made with GASTZILLA" never appears on
+// the site's own pages - those show the logo in the header and end with
+// plain LegalLinks.
 export function MadeWithBadge({ share, extraAction, hidden = false, removeButton }: MadeWithBadgeProps) {
   return (
     <div className="mt-6 text-center">
@@ -27,14 +29,17 @@ export function MadeWithBadge({ share, extraAction, hidden = false, removeButton
         {hidden ? null : (
           <div className="relative">
             <Link href="/" className="block">
-              {/* The badge (black on transparent) is used as a mask so it can be
-                  filled with the event theme's color - see .made-with-badge. */}
-              <span
+              {/* Inline SVG in currentColor: no download, sharp at every size,
+                  coloured per theme - see .made-with-badge. */}
+              <svg
+                viewBox={MADE_WITH_VIEWBOX}
                 role="img"
-                aria-label="made with Gastzilla© 2026"
-                className="made-with-badge mx-auto block aspect-[2/1] w-32"
-                style={{ maskImage: `url(${BADGE_SRC})`, WebkitMaskImage: `url(${BADGE_SRC})` }}
-              />
+                aria-label="Made with GASTZILLA ©"
+                focusable="false"
+                className="made-with-badge mx-auto block h-auto w-32"
+              >
+                <path fill="currentColor" fillRule="evenodd" d={MADE_WITH_PATH} />
+              </svg>
             </Link>
             {removeButton}
           </div>
