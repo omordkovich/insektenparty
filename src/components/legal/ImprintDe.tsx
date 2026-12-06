@@ -1,5 +1,5 @@
 import { LEGAL_INFO } from "@/lib/legal-info";
-import { EmailLink, LegalBody, PostalAddress, Section } from "../LegalText";
+import { BusinessNameLink, EmailLink, LegalBody, PostalAddress, Section } from "../LegalText";
 
 export function ImprintDe() {
   return (
@@ -10,7 +10,7 @@ export function ImprintDe() {
         </p>
         <p>
           GASTZILLA wird von {LEGAL_INFO.name} als Einzelunternehmer unter der
-          Geschäftsbezeichnung {LEGAL_INFO.businessName} betrieben.
+          Geschäftsbezeichnung <BusinessNameLink locale="de" /> betrieben.
         </p>
       </Section>
 

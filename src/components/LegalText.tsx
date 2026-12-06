@@ -39,6 +39,20 @@ export function ExternalLink({ href }: { href: string }) {
   );
 }
 
+// The business name, linked to the company website in the reader's language.
+export function BusinessNameLink({ locale }: { locale: Locale }) {
+  return (
+    <a
+      href={locale === "de" ? LEGAL_INFO.businessUrlDe : LEGAL_INFO.businessUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-2 hover:text-leaf-dark"
+    >
+      {LEGAL_INFO.businessName}
+    </a>
+  );
+}
+
 export function EmailLink() {
   return (
     <a href={`mailto:${LEGAL_INFO.email}`} className="underline underline-offset-2">
@@ -53,7 +67,7 @@ const OWNER_LABEL: Record<Locale, string> = { de: "Inh.", en: "Owner:", ru: "Ð’Ð
 export function PostalAddress({ locale }: { locale: Locale }) {
   return (
     <>
-      {LEGAL_INFO.businessName}
+      <BusinessNameLink locale={locale} />
       <br />
       {OWNER_LABEL[locale]} {LEGAL_INFO.name}
       <br />

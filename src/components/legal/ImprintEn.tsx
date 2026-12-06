@@ -1,5 +1,5 @@
 import { LEGAL_INFO } from "@/lib/legal-info";
-import { EmailLink, LegalBody, PostalAddress, Section } from "../LegalText";
+import { BusinessNameLink, EmailLink, LegalBody, PostalAddress, Section } from "../LegalText";
 
 // English translation of ImprintDe.tsx - same sections and paragraphs;
 // change both together (legal-parity.test.ts).
@@ -12,7 +12,7 @@ export function ImprintEn() {
         </p>
         <p>
           GASTZILLA is run by {LEGAL_INFO.name} as a sole proprietor under the
-          business name {LEGAL_INFO.businessName}.
+          business name <BusinessNameLink locale="en" />.
         </p>
       </Section>
 

@@ -7,6 +7,11 @@ export const LEGAL_INFO = {
   // Geschäftsbezeichnung des angemeldeten Gewerbes - nur als Zusatz zum
   // Namen, ohne Rechtsformzusatz (kein Handelsregistereintrag).
   businessName: "BALODEC",
+  // Website des Unternehmens - der Firmenname ist überall dorthin verlinkt
+  // (BusinessNameLink): die deutsche Seite für Deutsch, sonst die
+  // internationale.
+  businessUrlDe: "https://balodec.de",
+  businessUrl: "https://balodec.com",
   street: "Am Mutzbach 24",
   city: "51069 Köln",
   country: "Deutschland",

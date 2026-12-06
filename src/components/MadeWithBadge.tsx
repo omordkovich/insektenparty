@@ -51,8 +51,8 @@ export function MadeWithBadge({ share, extraAction, hidden = false, removeButton
         ) : null}
       </div>
       {/* Only event pages pass `share` - their visitors are guests, so no
-          "Hilfe" link there (the help is for hosts). */}
-      <LegalLinks className="mt-2" showHelp={share === undefined} />
+          "Hilfe" link there (the help is for hosts) and no BALODEC logo. */}
+      <LegalLinks className="mt-2" showHelp={share === undefined} showMaker={share === undefined} />
     </div>
   );
 }

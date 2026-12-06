@@ -1,8 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
+import { BALODEC_LETTERS_PATH, BALODEC_SYMBOL_PATH, BALODEC_VIEWBOX } from "@/lib/balodec-logo";
 import { Link } from "@/i18n/navigation";
 import { designSectionPath } from "@/lib/design-slugs";
 import { LEGAL_DOCUMENTS, type LegalDocument } from "@/lib/legal-documents";
+import { LEGAL_INFO } from "@/lib/legal-info";
 import { HELP_PATH, INSTAGRAM_URL } from "@/lib/site";
 import { CookieSettingsLink } from "./CookieSettingsLink";
 
@@ -15,13 +17,23 @@ const linkClass = "text-sm text-muted underline underline-offset-2 hover:text-le
 // Legal texts link to their own pages; "Cookies" is a settings dialog, not a
 // document, so it stays an overlay.
 // Event pages pass showHelp={false}: the help is for hosts, not for guests.
-export async function LegalLinks({ className = "", showHelp = true }: { className?: string; showHelp?: boolean }) {
+// Below the links the BALODEC logo (site pages only - event pages pass
+// showMaker={false}).
+export async function LegalLinks({
+  className = "",
+  showHelp = true,
+  showMaker = true,
+}: {
+  className?: string;
+  showHelp?: boolean;
+  showMaker?: boolean;
+}) {
   const t = await getTranslations("legal");
   const locale = await getLocale();
-  return (
+  const nav = (
     <nav
       aria-label={t("navLabel")}
-      className={`flex flex-wrap justify-center gap-x-4 gap-y-1 ${className}`}
+      className={`flex flex-wrap justify-center gap-x-4 gap-y-1 ${showMaker ? "" : className}`}
     >
       {showHelp ? (
         <Link href={HELP_PATH} className={linkClass}>
@@ -44,5 +56,27 @@ export async function LegalLinks({ className = "", showHelp = true }: { classNam
         </Link>
       ))}
     </nav>
+  );
+  if (!showMaker) return nav;
+  return (
+    <div className={className}>
+      {nav}
+      <a
+        href={locale === "de" ? LEGAL_INFO.businessUrlDe : LEGAL_INFO.businessUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={LEGAL_INFO.businessName}
+        // -mb-10: the pages end with py-16 - the logo sits 1.5rem above the
+        // bottom edge instead of 4rem.
+        className="maker-logo mx-auto -mb-10 mt-5 block w-fit opacity-70 transition hover:opacity-100"
+      >
+        {/* Inline SVG in currentColor: black, white in dark mode - see
+            .maker-logo in globals.css. */}
+        <svg viewBox={BALODEC_VIEWBOX} aria-hidden="true" focusable="false" className="block h-auto w-24">
+          <path fill="currentColor" d={BALODEC_LETTERS_PATH} />
+          <path fill="currentColor" fillRule="evenodd" d={BALODEC_SYMBOL_PATH} />
+        </svg>
+      </a>
+    </div>
   );
 }

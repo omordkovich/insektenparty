@@ -2409,6 +2409,15 @@ html[data-cookie-banner] .cookie-banner {
   color: var(--leaf-dark);
 }
 
+/* BALODEC logo under the footer links of site pages (LegalLinks). */
+.maker-logo {
+  color: var(--logo);
+}
+
+[data-theme-root] .maker-logo {
+  color: var(--leaf-dark);
+}
+
 /* Header logo (GastzillaLogo, inline SVG in currentColor): black (white in
    the site's dark mode) on neutral pages, the theme's heading color on
    themed pages - like the badge above. */

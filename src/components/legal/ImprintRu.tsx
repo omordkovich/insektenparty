@@ -1,5 +1,5 @@
 import { LEGAL_INFO } from "@/lib/legal-info";
-import { EmailLink, LegalBody, PostalAddress, Section } from "../LegalText";
+import { BusinessNameLink, EmailLink, LegalBody, PostalAddress, Section } from "../LegalText";
 
 // Russian translation of ImprintDe.tsx - same sections and paragraphs;
 // change all languages together (legal-parity.test.ts).
@@ -12,7 +12,7 @@ export function ImprintRu() {
         </p>
         <p>
           GASTZILLA ведёт {LEGAL_INFO.name} как индивидуальный предприниматель
-          (Einzelunternehmer) под коммерческим обозначением {LEGAL_INFO.businessName}.
+          (Einzelunternehmer) под коммерческим обозначением <BusinessNameLink locale="ru" />.
         </p>
       </Section>
 
