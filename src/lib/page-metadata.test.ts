@@ -26,15 +26,9 @@ describe("pageMetadata", () => {
     expect(meta.alternates?.canonical).toBe("/en");
     expect(meta.openGraph).toMatchObject({ locale: "en_GB", url: "/en" });
   });
-
-  it("German-only content in English: noindex, canonical to German", () => {
-    const meta = pageMetadata({ ...base, locale: "en", germanOnly: true });
-    expect(meta.alternates?.canonical).toBe("/impressum");
-    expect(meta.robots).toEqual({ index: false, follow: true });
-  });
 });
 
-describe("pageMetadata – language alternates", () => {
+describe("pageMetadata - language alternates", () => {
   it("links every language and x-default", () => {
     for (const locale of LOCALES) {
       const meta = pageMetadata({ title: "T", description: "D", path: "/", locale, alternates: true });

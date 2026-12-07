@@ -60,7 +60,7 @@ const NONE_FIT: Record<Locale, string> = {
   ru: "Ничего не подходит",
 };
 
-// "Sa. 11.07. · 15:00–18:00", without an end "Sa. 11.07. · ab 15:00",
+// "Sa. 11.07. · 15:00-18:00", without an end "Sa. 11.07. · ab 15:00",
 // without any time just "Sa. 11.07.".
 export function formatPollOptionLabel(proposal: Proposal, locale: Locale): string {
   const date = utcDate(proposal.date);
@@ -70,7 +70,7 @@ export function formatPollOptionLabel(proposal: Proposal, locale: Locale): strin
   const label = POLL_DAY[locale](weekday, day, month);
   if (!proposal.startTime) return label;
   const time = proposal.endTime
-    ? `${proposal.startTime}–${proposal.endTime}`
+    ? `${proposal.startTime}-${proposal.endTime}`
     : `${POLL_FROM[locale]} ${proposal.startTime}`;
   return `${label} · ${time}`;
 }
@@ -116,7 +116,7 @@ export function leadingOptionIds(options: PollOption[], votes: PollVote[]): stri
   return options.filter((_, index) => counts[index] === max).map((option) => option.id);
 }
 
-// "Sa. 11.07. · 15:00–18:00, So. 12.07. · ab 20:00" or "Nichts davon passt".
+// "Sa. 11.07. · 15:00-18:00, So. 12.07. · ab 20:00" or "Nichts davon passt".
 export function describeChoice(
   vote: { optionIds: string[]; noneFit: boolean },
   options: PollOption[],

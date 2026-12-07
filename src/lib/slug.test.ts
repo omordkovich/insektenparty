@@ -79,7 +79,7 @@ describe("generateSlug", () => {
   });
 });
 
-describe("generateSlug – key", () => {
+describe("generateSlug - key", () => {
   it("returns the random suffix as the event's permanent key", () => {
     const { slug, key } = generate({ title: "Sommerfest", ownerName: "Anna" });
     expect(slug).toBe(`anna-sommerfest-${key}`);

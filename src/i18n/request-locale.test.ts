@@ -29,7 +29,7 @@ describe("cookieLocale", () => {
   });
 });
 
-describe("cookieLocale – browser language", () => {
+describe("cookieLocale - browser language", () => {
   it("uses the browser language when no language was chosen", () => {
     expect(cookieLocale(withCookie(undefined, "en-US,en;q=0.9"))).toBe("en");
     expect(cookieLocale(withCookie(undefined, "fr-FR, de;q=0.5"))).toBe("de");

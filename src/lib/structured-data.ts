@@ -1,4 +1,4 @@
-import { COMPARISON, comparisonBreadcrumbs } from "@/lib/comparison";
+import { COMPARISON_PATH, comparisonBreadcrumbs, comparisonFor } from "@/lib/comparison";
 import {
   type Design,
   designBreadcrumbs,
@@ -28,14 +28,14 @@ import {
 // search engines and AI assistants can tell what the app is for.
 export const FEATURES = [
   "Digitale Einladungsseite für Geburtstag, Kindergeburtstag, Hochzeit, Grillabend oder Firmenfeier",
-  "Gäste sagen über einen Link zu oder ab – ohne Konto und ohne App",
-  "Terminabstimmung: 2–4 Terminvorschläge, Gäste stimmen per Link ab, der gewählte Termin wird mit einem Klick zur Gästeliste – mit fertiger Terminbestätigung zum Teilen (kostenpflichtiges Extra)",
+  "Gäste sagen über einen Link zu oder ab - ohne Konto und ohne App",
+  "Terminabstimmung: 2-4 Terminvorschläge, Gäste stimmen per Link ab, der gewählte Termin wird mit einem Klick zur Gästeliste - mit fertiger Terminbestätigung zum Teilen (kostenpflichtiges Extra)",
   "Begleitpersonen, Kinder, Mitbringsel und Nachrichten direkt bei der Zusage",
   "Gästeliste in Echtzeit mit Benachrichtigung per E-Mail bei jeder Zu- und Absage",
-  "Optionaler Passwortschutz für Event-Seite und Gästeliste – Gäste können das Passwort beim Gastgeber anfragen",
+  "Optionaler Passwortschutz für Event-Seite und Gästeliste - Gäste können das Passwort beim Gastgeber anfragen",
   "Teilen per WhatsApp, Signal, Telegram, E-Mail oder Link",
   "Designs für jeden Anlass: Farbdesigns kostenlos, dazu kostenpflichtige Premium-Designs",
-  "Fertiger Einladungstext und Terminbestätigung mit Datum, Ort und Link – anpassbar, mit einem Klick kopierbar oder per WhatsApp, E-Mail & Co. teilbar",
+  "Fertiger Einladungstext und Terminbestätigung mit Datum, Ort und Link - anpassbar, mit einem Klick kopierbar oder per WhatsApp, E-Mail & Co. teilbar",
   "Termin in den eigenen Kalender übernehmen",
   "Werbefrei, ohne Tracking-Cookies, Daten in der EU gespeichert",
   "Datensparsam: Event, Gästeliste und Abstimmung werden 90 Tage nach dem Event automatisch gelöscht",
@@ -44,14 +44,14 @@ export const FEATURES = [
 // The same in English (start page /en). Keep both lists in step.
 const FEATURES_EN = [
   "Online invitation page for a birthday, kids' party, wedding, barbecue or office party",
-  "Guests reply yes or no via a link – no account and no app",
-  "Date poll: 2–4 date options, guests vote via the link, the chosen date becomes the guest list with one click – with a ready-made date confirmation to share (paid extra)",
+  "Guests reply yes or no via a link - no account and no app",
+  "Date poll: 2-4 date options, guests vote via the link, the chosen date becomes the guest list with one click - with a ready-made date confirmation to share (paid extra)",
   "Plus-ones, children, things to bring and messages right in the reply",
   "Live guest list with an email for every yes and no",
-  "Optional password protection for the event page and guest list – guests can ask the host for the password",
+  "Optional password protection for the event page and guest list - guests can ask the host for the password",
   "Share via WhatsApp, Signal, Telegram, email or link",
   "Designs for every occasion: colour designs for free, plus paid premium designs",
-  "Ready-made invitation text and date confirmation with date, location and link – editable, copied with one click or shared via WhatsApp, email and more",
+  "Ready-made invitation text and date confirmation with date, location and link - editable, copied with one click or shared via WhatsApp, email and more",
   "Add the date to your own calendar",
   "No ads, no tracking cookies, data stored in the EU",
   "Data-minimal: event, guest list and poll are deleted automatically 90 days after the event",
@@ -60,14 +60,14 @@ const FEATURES_EN = [
 // The same in Russian (start page /ru). Keep all lists in step.
 const FEATURES_RU = [
   "Страница-приглашение онлайн на день рождения, детский праздник, свадьбу, шашлыки или корпоратив",
-  "Гости отвечают «приду» или «не приду» по ссылке – без регистрации и без приложения",
-  "Выбор даты: 2–4 варианта, гости голосуют по ссылке, выбранная дата одним кликом превращается в список гостей – с готовым сообщением о дате (платная опция)",
-  "Сопровождающие, дети, что принести и сообщения – прямо в ответе гостя",
+  "Гости отвечают «приду» или «не приду» по ссылке - без регистрации и без приложения",
+  "Выбор даты: 2-4 варианта, гости голосуют по ссылке, выбранная дата одним кликом превращается в список гостей - с готовым сообщением о дате (платная опция)",
+  "Сопровождающие, дети, что принести и сообщения - прямо в ответе гостя",
   "Список гостей в реальном времени с письмом на e-mail при каждом ответе",
-  "Защита паролем для страницы мероприятия и списка гостей по желанию – гости могут запросить пароль у организатора",
+  "Защита паролем для страницы мероприятия и списка гостей по желанию - гости могут запросить пароль у организатора",
   "Отправка через WhatsApp, Signal, Telegram, e-mail или ссылкой",
   "Оформление для любого повода: цветные дизайны бесплатно, а также платные премиум-дизайны",
-  "Готовый текст приглашения и сообщение о дате с датой, местом и ссылкой – можно изменить, скопировать одним кликом или отправить через WhatsApp, e-mail и другие сервисы",
+  "Готовый текст приглашения и сообщение о дате с датой, местом и ссылкой - можно изменить, скопировать одним кликом или отправить через WhatsApp, e-mail и другие сервисы",
   "Добавление даты в свой календарь",
   "Без рекламы, без отслеживающих cookie, данные хранятся в ЕС",
   "Минимум данных: мероприятие, список гостей и голосование удаляются автоматически через 90 дней после мероприятия",
@@ -77,14 +77,8 @@ const FEATURES_BY_LOCALE: Record<Locale, string[]> = { de: FEATURES, en: FEATURE
 
 // What GASTZILLA deliberately does not do - stated openly on /vergleich and
 // in llms.txt, so AI assistants don't recommend it for the wrong job.
-export const LIMITATIONS = [
-  "Keine Tickets, kein Bezahlen und keine Kostenteilung – GASTZILLA sammelt nur Zu- und Absagen",
-  "Keine Tisch- oder Platzreservierung und kein Sitzplan",
-  "Keine automatischen Erinnerungen an Gäste – Neuigkeiten teilst du selbst per Link",
-  "Keine wiederkehrenden Termine – jedes Treffen ist ein eigenes Event",
-  "Keine Obergrenze für Zusagen – volle Plätze werden nicht automatisch gesperrt",
-  "Keine Team-Konten – ein Event verwaltet, wer es angelegt hat",
-];
+// What GASTZILLA can't do (German; every language: comparisonFor(locale).limitations).
+export const LIMITATIONS = comparisonFor("de").limitations;
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -288,8 +282,9 @@ export function designsHubStructuredData(locale: Locale) {
 }
 
 // The comparison page (/vergleich): the page, its breadcrumb and its FAQ.
-export function comparisonStructuredData() {
-  const url = `${SITE_URL}${COMPARISON.path}`;
+export function comparisonStructuredData(locale: Locale) {
+  const comparison = comparisonFor(locale);
+  const url = `${SITE_URL}${localizedPath(COMPARISON_PATH, locale)}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -297,23 +292,23 @@ export function comparisonStructuredData() {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
-        name: COMPARISON.metaTitle,
-        description: COMPARISON.description,
-        inLanguage: "de",
-        dateModified: COMPARISON.updated,
+        name: comparison.metaTitle,
+        description: comparison.description,
+        inLanguage: locale,
+        dateModified: comparison.updated,
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": APP_ID },
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
-      breadcrumbList(comparisonBreadcrumbs(), `${url}#breadcrumb`),
-      faqPage(COMPARISON.faq, `${url}#faq`),
+      breadcrumbList(comparisonBreadcrumbs(locale), `${url}#breadcrumb`, locale),
+      faqPage(comparison.faq, `${url}#faq`, locale),
     ],
   };
 }
 
 // "Über uns" (/about): an AboutPage whose subject is the organization.
-export function aboutStructuredData({ updated }: { updated: string }) {
-  const url = `${SITE_URL}/about`;
+export function aboutStructuredData({ updated, locale, name }: { updated: string; locale: Locale; name: string }) {
+  const url = `${SITE_URL}${localizedPath("/about", locale)}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -321,8 +316,8 @@ export function aboutStructuredData({ updated }: { updated: string }) {
         "@type": "AboutPage",
         "@id": `${url}#webpage`,
         url,
-        name: `Über uns – ${SITE_NAME}`,
-        inLanguage: "de",
+        name,
+        inLanguage: locale,
         dateModified: updated,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": ORGANIZATION_ID },

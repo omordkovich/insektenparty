@@ -15,7 +15,7 @@ function request(url: string, headers: Record<string, string> = {}) {
 
 const EN_COOKIE = { cookie: "NEXT_LOCALE=en" };
 
-describe("proxy – under construction", () => {
+describe("proxy - under construction", () => {
   afterEach(() => {
     delete process.env.MAINTENANCE_MODE;
   });
@@ -53,7 +53,7 @@ describe("proxy – under construction", () => {
   });
 });
 
-describe("proxy – language", () => {
+describe("proxy - language", () => {
   it("sends a visitor who chose English from / to /en", async () => {
     const response = await proxy(request("https://gastzilla.de/", EN_COOKIE));
     expect(response.status).toBe(307);
@@ -83,7 +83,7 @@ describe("proxy – language", () => {
   );
 });
 
-describe("proxy – occasion pages in the other language", () => {
+describe("proxy - occasion pages in the other language", () => {
   async function follow(url: string, headers: Record<string, string> = {}) {
     const hops: string[] = [];
     let response = await proxy(request(url, headers));

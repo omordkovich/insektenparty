@@ -15,7 +15,7 @@ export async function legalPageMetadata(document: LegalDocument, params: LegalPa
   const locale = await pageLocale(params);
   const doc = LEGAL_DOCUMENTS[document];
   return pageMetadata({
-    title: `${doc.title[locale]} – GASTZILLA`,
+    title: `${doc.title[locale]} - GASTZILLA`,
     description: doc.description[locale],
     path: doc.href,
     locale,

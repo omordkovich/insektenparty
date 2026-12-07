@@ -120,7 +120,7 @@ describe("invitation text while the date is open", () => {
 
   it("asks to vote during a poll", () => {
     const text = buildInvitationText({ ...facts, dateMode: "poll" }, wordingDefaults("de").invitation, "de");
-    expect(text).toContain("Wann: wird abgestimmt – bitte stimmt über den Link ab");
+    expect(text).toContain("Wann: wird abgestimmt - bitte stimmt über den Link ab");
     expect(text).not.toContain("Samstag");
   });
 });
@@ -157,7 +157,7 @@ describe("message after fixing the date", () => {
         "Sommerfest",
         "Wann: Samstag, 11. Juli 2026, ab 15:00 Uhr",
         "Wo: Garten",
-        "Bitte vervollständigt eure Angaben in der Gästeliste – z. B. Ankunftszeit, Begleitung oder Mitbringsel:",
+        "Bitte vervollständigt eure Angaben in der Gästeliste - z. B. Ankunftszeit, Begleitung oder Mitbringsel:",
         "https://gastzilla.de/event/abc123",
         "Ich freue mich auf euch!",
         "Anna",

@@ -114,7 +114,7 @@ Files use CRLF line endings - use the Edit tool, not sed/node string replace wit
 
 ### 6. Design page (every theme - premium and plain colour designs)
 
-Each design has a public page in its own theme (plain colour designs are marked free and offer „Kostenlos – in jedem Event“ instead of the 0,99 € option; the overview lists them first), in three languages: `/designs/<slug>`, `/en/designs/<slug>`, `/ru/dizajny/<slug>` (route `src/app/[locale]/[section]/[slug]`, view `src/components/DesignPages.tsx`). It shows the logo with the floating accents, the side graphics, a description, „Passt zu“ links to occasion pages and both purchase options; the occasion pages link back automatically („Passende Designs“ in the „Darum passt GASTZILLA zu …“ card). Load the `optimizing-seo-aeo-geo` skill first.
+Each design has a public page in its own theme (plain colour designs are marked free and offer „Kostenlos - in jedem Event“ instead of the 0,99 € option; the overview lists them first), in three languages: `/designs/<slug>`, `/en/designs/<slug>`, `/ru/dizajny/<slug>` (route `src/app/[locale]/[section]/[slug]`, view `src/components/DesignPages.tsx`). It shows the logo with the floating accents, the side graphics, a description, „Passt zu“ links to occasion pages and both purchase options; the occasion pages link back automatically („Passende Designs“ in the „Darum passt GASTZILLA zu …“ card). Load the `optimizing-seo-aeo-geo` skill first.
 
 1. **Look at every graphic** (logo, both side graphics, both accents - the Read tool shows the PNGs from the input folder) and note motifs, colours and mood. Texts may only describe what is really there. Combine with the owner's short description (input 3).
 2. **Names** in `src/lib/theme-presets.ts`: German in `THEME_LABELS` (picker order), English in `THEME_LABELS_EN` (unless identical), Russian in `THEME_LABELS_RU`.
@@ -122,9 +122,9 @@ Each design has a public page in its own theme (plain colour designs are marked 
 4. **Occasions** in `DESIGN_OCCASIONS` (`src/lib/designs.ts`): 2-5 ids from `OCCASION_SLUGS` (`src/lib/occasion-slugs.ts`) that the graphics really suit (a gold/black balloon design is for adults, not a baby shower).
 5. **Search terms**: `python -X utf8 .claude/skills/optimizing-seo-aeo-geo/scripts/suggest.py "<motiv> einladung"` (en: `suggest_en.py`, ru: `suggest_ru.py`). Little data → use the general pattern „<Anlass>-Einladung“ / "<occasion> invitation design".
 6. **Texts** - one entry each in `src/lib/designs-de.ts`, `designs-en.ts` (British English, written for English searches, not translated word for word), `designs-ru.ts` (written for Russian searches, almost only Cyrillic):
-   - `metaTitle`: ends with „– GASTZILLA“, ≤ 60 characters, e.g. „Halloween-Einladung im Friedhof-Design – GASTZILLA“
+   - `metaTitle`: ends with „- GASTZILLA“, ≤ 60 characters, e.g. „Halloween-Einladung im Friedhof-Design - GASTZILLA“
    - `metaDescription`: 70-160 characters, motifs + occasions; may end with „Gäste sagen per Link zu.“
-   - `title` (H1): name + search term, e.g. „Halloween-Friedhof – düsteres Design für deine Halloween-Einladung“
+   - `title` (H1): name + search term, e.g. „Halloween-Friedhof - düsteres Design für deine Halloween-Einladung“
    - `teaser`: one sentence (overview card, llms.txt)
    - `description`: 1-2 paragraphs - first sentence what the graphics show, then which occasions it suits. Only features from `project-map.md`.
    - `updated`: today (YYYY-MM-DD); it feeds sitemap and schema, it is **not** shown on the page.

@@ -8,13 +8,13 @@ describe("help mail link", () => {
 
   it("encodes umlauts, cyrillic, line breaks and reserved characters", () => {
     const href = helpMailHref({
-      subject: "GASTZILLA – Hilfe-Anfrage",
+      subject: "GASTZILLA - Hilfe-Anfrage",
       text: "Grüße & Fragen?\nПривет #1",
       languageLine: "Sprache: de",
     });
     expect(href.startsWith("mailto:info@gastzilla.de?subject=")).toBe(true);
     const url = new URL(href);
-    expect(url.searchParams.get("subject")).toBe("GASTZILLA – Hilfe-Anfrage");
+    expect(url.searchParams.get("subject")).toBe("GASTZILLA - Hilfe-Anfrage");
     expect(url.searchParams.get("body")).toBe("Grüße & Fragen?\nПривет #1\n\nSprache: de");
   });
 

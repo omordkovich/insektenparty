@@ -1,8 +1,8 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MetadataRoute } from "next";
 import sitemap from "@/app/sitemap";
-import { COMPARISON } from "@/lib/comparison";
-import { HELP_UPDATED } from "@/lib/site";
+import { comparisonFor } from "@/lib/comparison";
+import { ABOUT_UPDATED, HELP_UPDATED } from "@/lib/site";
 import { PRIVACY_VERSION, WITHDRAWAL_VERSION } from "@/lib/legal-info";
 import { designsFor, latestDesignUpdate } from "@/lib/designs";
 import { latestOccasionUpdate, occasionsFor } from "@/lib/occasions";
@@ -69,8 +69,31 @@ describe("sitemap", () => {
     }
   });
 
-  it("lists the comparison page with its date", () => {
-    expect(byUrl.get("https://gastzilla.de/vergleich")?.lastModified).toBe(COMPARISON.updated);
+  it("lists the About page in every language, linked", () => {
+    const languages = {
+      de: "https://gastzilla.de/about",
+      en: "https://gastzilla.de/en/about",
+      ru: "https://gastzilla.de/ru/about",
+      "x-default": "https://gastzilla.de/about",
+    };
+    for (const url of [languages.de, languages.en, languages.ru]) {
+      expect(byUrl.get(url)?.lastModified).toBe(ABOUT_UPDATED);
+      expect(byUrl.get(url)?.alternates?.languages).toEqual(languages);
+    }
+  });
+
+  it("lists the comparison page in every language with its date, linked", () => {
+    const languages = {
+      de: "https://gastzilla.de/vergleich",
+      en: "https://gastzilla.de/en/vergleich",
+      ru: "https://gastzilla.de/ru/vergleich",
+      "x-default": "https://gastzilla.de/vergleich",
+    };
+    for (const locale of ["de", "en", "ru"] as const) {
+      const entry = byUrl.get(languages[locale]);
+      expect(entry?.lastModified).toBe(comparisonFor(locale).updated);
+      expect(entry?.alternates?.languages).toEqual(languages);
+    }
   });
 
   it("lists the English start page, linked with the German one", () => {
@@ -95,13 +118,10 @@ describe("sitemap", () => {
     expect(byUrl.get("https://gastzilla.de/en/widerruf")?.lastModified).toBe(WITHDRAWAL_VERSION);
   });
 
-  it("leaves out the German-only pages' English frame", () => {
+  it("lists only translated pages under /en", () => {
     const english = entries.filter((entry) => entry.url.startsWith("https://gastzilla.de/en/"));
-    const translated = ["/en/invitations", "/en/designs", "/en/hilfe", "/en/impressum", "/en/datenschutz", "/en/agb", "/en/widerruf"];
+    const translated = ["/en/invitations", "/en/designs", "/en/hilfe", "/en/about", "/en/vergleich", "/en/impressum", "/en/datenschutz", "/en/agb", "/en/widerruf"];
     expect(english.every((entry) => translated.some((path) => entry.url.startsWith(`https://gastzilla.de${path}`)))).toBe(true);
-    expect(byUrl.has("https://gastzilla.de/en/about")).toBe(false);
-    expect(byUrl.has("https://gastzilla.de/ru/about")).toBe(false);
-    expect(byUrl.has("https://gastzilla.de/ru/vergleich")).toBe(false);
   });
 
   it("never lists event pages", () => {

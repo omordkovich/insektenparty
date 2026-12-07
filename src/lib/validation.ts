@@ -127,7 +127,7 @@ export type GuestInput = {
   additionalGuestNames: string[];
   /** Null only for a declined guest. */
   arrivalTime: string | null;
-  /** Optional end of the arrival window ("von – bis"); null = only "von". */
+  /** Optional end of the arrival window ("von - bis"); null = only "von". */
   arrivalEndTime: string | null;
   /** Optional "Ich bleibe bis" window; both null when not given. */
   departureTime: string | null;
@@ -159,8 +159,8 @@ const additionalGuestsSchema = z
       .max(MAX_ADDITIONAL_GUESTS, msg("companionsTooMany", { max: MAX_ADDITIONAL_GUESTS })),
   );
 
-// Optional time: missing or empty means "not given". In a "von – bis"
-// window an earlier "bis" means it runs past midnight (22:00 – 01:00), so
+// Optional time: missing or empty means "not given". In a "von - bis"
+// window an earlier "bis" means it runs past midnight (22:00 - 01:00), so
 // only equality is rejected (see guestInputSchema).
 function optionalTimeSchema(formatError: string) {
   return z.preprocess(
@@ -537,7 +537,7 @@ export function validateNewEventTitle(value: unknown): FieldResult<string> {
   return toFieldResult(newEventTitleSchema.safeParse(value));
 }
 
-// Guest list display of a "von – bis" window (arrival, departure):
+// Guest list display of a "von - bis" window (arrival, departure):
 // "zw. 09:30 und 10:30" with an end, "09:30" without.
 const TIME_WINDOW: Record<Locale, (start: string, end: string) => string> = {
   de: (start, end) => `zw. ${start} und ${end}`,

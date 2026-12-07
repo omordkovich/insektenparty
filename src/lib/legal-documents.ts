@@ -16,9 +16,9 @@ export const LEGAL_DOCUMENTS: Record<
     href: "/impressum",
     title: { de: "Impressum", en: "Legal notice", ru: "Выходные данные" },
     description: {
-      de: "Impressum von GASTZILLA – Angaben zum Anbieter gemäß § 5 DDG.",
-      en: "Legal notice of GASTZILLA – information about the provider under § 5 DDG (German Digital Services Act).",
-      ru: "Выходные данные GASTZILLA – сведения о владельце сайта согласно § 5 DDG (закон Германии о цифровых услугах).",
+      de: "Impressum von GASTZILLA - Angaben zum Anbieter gemäß § 5 DDG.",
+      en: "Legal notice of GASTZILLA - information about the provider under § 5 DDG (German Digital Services Act).",
+      ru: "Выходные данные GASTZILLA - сведения о владельце сайта согласно § 5 DDG (закон Германии о цифровых услугах).",
     },
   },
   privacy: {

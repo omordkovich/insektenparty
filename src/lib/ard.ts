@@ -24,7 +24,7 @@ export function ardManifest(): { entries: ArdEntry[] } {
     entries: [
       {
         identifier: `urn:air:${host}:llms-txt`,
-        displayName: `${SITE_NAME} – Überblick für KI-Assistenten`,
+        displayName: `${SITE_NAME} - Überblick für KI-Assistenten`,
         type: "text/markdown",
         url: `${SITE_URL}/llms.txt`,
         description:

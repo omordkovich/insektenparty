@@ -1,6 +1,6 @@
 # Supabase-Auth-Mails mehrsprachig (DE/EN/RU)
 
-Die Mails für Registrierung und Passwort-Reset verschickt Supabase selbst –
+Die Mails für Registrierung und Passwort-Reset verschickt Supabase selbst -
 ihre Vorlagen liegen im Dashboard, nicht im Repo:
 **Supabase → Authentication → Emails → Templates**.
 
@@ -63,17 +63,17 @@ und ergänze nur den englischen und den russischen Teil.
 <h2>Reset your password</h2>
 <p>Click the link to choose a new password:</p>
 <p><a href="{{ .ConfirmationURL }}">Choose a new password</a></p>
-<p>If you didn't request this, you can ignore this email – your password stays the same.</p>
+<p>If you didn't request this, you can ignore this email - your password stays the same.</p>
 {{ else if eq .Data.locale "ru" }}
 <h2>Сброс пароля</h2>
 <p>Перейдите по ссылке, чтобы выбрать новый пароль:</p>
 <p><a href="{{ .ConfirmationURL }}">Выбрать новый пароль</a></p>
-<p>Если вы этого не запрашивали, просто проигнорируйте письмо – ваш пароль останется прежним.</p>
+<p>Если вы этого не запрашивали, просто проигнорируйте письмо - ваш пароль останется прежним.</p>
 {{ else }}
 <h2>Passwort zurücksetzen</h2>
 <p>Über den Link legst du ein neues Passwort fest:</p>
 <p><a href="{{ .ConfirmationURL }}">Neues Passwort festlegen</a></p>
-<p>Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren – dein Passwort bleibt unverändert.</p>
+<p>Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren - dein Passwort bleibt unverändert.</p>
 {{ end }}
 ```
 

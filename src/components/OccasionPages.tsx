@@ -12,9 +12,9 @@ import { OccasionActions } from "@/components/OccasionActions";
 import { OccasionIcon } from "@/components/OccasionIcon";
 import { SiteHeader } from "@/components/SiteHeader";
 import { UpdatedDate } from "@/components/UpdatedDate";
-import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
-import { COMPARISON } from "@/lib/comparison";
+import { COMPARISON_PATH, comparisonFor } from "@/lib/comparison";
 import { designPath, designsForOccasion, designsPath } from "@/lib/designs";
 import { OCCASION_SECTION } from "@/lib/occasion-slugs";
 import {
@@ -190,14 +190,11 @@ export async function OccasionsHubView({ locale }: { locale: Locale }) {
             <span className="mt-3 inline-block font-bold text-leaf-dark">{tDesigns("hubCardCta")}</span>
           </Link>
 
-          {/* The comparison exists in German only - no detour for English readers. */}
-          {locale === DEFAULT_LOCALE ? (
-            <Link href={COMPARISON.path} className={`${cardClass} block text-center transition hover:border-leaf/50`}>
-              <h2 className="font-display text-xl text-leaf-dark">{t("compareTitle")}</h2>
-              <p className="mt-2 text-muted">{COMPARISON.teaser}</p>
-              <span className="mt-3 inline-block font-bold text-leaf-dark">{t("compareCta")}</span>
-            </Link>
-          ) : null}
+          <Link href={COMPARISON_PATH} className={`${cardClass} block text-center transition hover:border-leaf/50`}>
+            <h2 className="font-display text-xl text-leaf-dark">{t("compareTitle")}</h2>
+            <p className="mt-2 text-muted">{comparisonFor(locale).teaser}</p>
+            <span className="mt-3 inline-block font-bold text-leaf-dark">{t("compareCta")}</span>
+          </Link>
         </div>
 
         <LegalLinks className="mt-auto pt-12" />

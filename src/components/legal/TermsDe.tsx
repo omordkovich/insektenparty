@@ -100,7 +100,7 @@ export function TermsDe() {
         </p>
         <p>
           Der Vertrag kommt zustande, wenn wir die Erweiterung in deinem Konto
-          freischalten oder dir eine Bestellbestätigung per E-Mail senden – je
+          freischalten oder dir eine Bestellbestätigung per E-Mail senden - je
           nachdem, was zuerst geschieht.
         </p>
         <p>
@@ -160,7 +160,7 @@ export function TermsDe() {
         </List>
         <p>
           Event-Seiten und Gästelisten sind für alle Personen sichtbar, die den
-          Einladungslink kennen – bei passwortgeschützten Events für alle, die
+          Einladungslink kennen - bei passwortgeschützten Events für alle, die
           zusätzlich das Passwort kennen. Als Veranstalter entscheidest du, an
           wen du Link und Passwort weitergibst, und stellst sicher, dass du die
           von dir eingegebenen Daten Dritter verwenden darfst.

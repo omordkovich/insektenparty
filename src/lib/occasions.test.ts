@@ -52,7 +52,7 @@ describe("occasionsFor", () => {
 
         it("fits search result limits", () => {
           expect(occasion.description.length).toBeLessThanOrEqual(160);
-          expect(occasion.metaTitle.endsWith("– GASTZILLA")).toBe(true);
+          expect(occasion.metaTitle.endsWith("- GASTZILLA")).toBe(true);
         });
 
         it("has an invitation template with placeholders and the invitation link", () => {
@@ -99,7 +99,7 @@ describe("occasionsHub", () => {
   for (const locale of LOCALES) {
     it(`fits search result limits (${locale})`, () => {
       expect(occasionsHub(locale).description.length).toBeLessThanOrEqual(160);
-      expect(occasionsHub(locale).metaTitle.endsWith("– GASTZILLA")).toBe(true);
+      expect(occasionsHub(locale).metaTitle.endsWith("- GASTZILLA")).toBe(true);
     });
   }
 });

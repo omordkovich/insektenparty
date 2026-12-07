@@ -15,9 +15,9 @@ type ModerationPageProps = LocaleParams & {
 };
 
 const RESULTS = {
-  approved: "Gepostet – die Bewertung erscheint jetzt auf der Startseite.",
+  approved: "Gepostet - die Bewertung erscheint jetzt auf der Startseite.",
   already_approved: "Diese Bewertung war schon gepostet.",
-  deleted: "Gelöscht – die Bewertung ist aus der Datenbank entfernt.",
+  deleted: "Gelöscht - die Bewertung ist aus der Datenbank entfernt.",
   gone: "Diese Bewertung gibt es nicht mehr (schon gelöscht).",
 };
 

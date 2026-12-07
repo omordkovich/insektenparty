@@ -14,7 +14,7 @@ describe("reviews page", () => {
 
   it.each(LOCALES)("has search snippet texts within the limits in %s", (locale) => {
     const page = MESSAGES[locale].reviewsPage;
-    expect(page.metaTitle.endsWith("– GASTZILLA")).toBe(true);
+    expect(page.metaTitle.endsWith("- GASTZILLA")).toBe(true);
     expect(page.metaTitle.length).toBeLessThanOrEqual(60);
     expect(page.description.length).toBeLessThanOrEqual(160);
     expect(page.title.trim()).not.toBe("");

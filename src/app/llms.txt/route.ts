@@ -1,4 +1,4 @@
-import { COMPARISON } from "@/lib/comparison";
+import { COMPARISON_PATH, comparisonFor } from "@/lib/comparison";
 import { REVIEWS_PAGE_PATH } from "@/lib/reviews-page";
 import { FAQ } from "@/lib/faq";
 import { LEGAL_DOCUMENTS } from "@/lib/legal-documents";
@@ -34,21 +34,25 @@ function designLinks(locale: Locale, hubNote: string): string {
 // own, written in that language.
 const LANGUAGE_SECTION: Record<
   Exclude<Locale, "de">,
-  { heading: string; startPage: string; legalNote: string; hubNote: string; designsNote: string }
+  { heading: string; startPage: string; legalNote: string; hubNote: string; designsNote: string; about: string; aboutNote: string }
 > = {
   en: {
     heading: "In English",
     startPage: "Start page",
-    legalNote: "Legal texts (translations – the German versions are binding):",
+    legalNote: "Legal texts (translations - the German versions are binding):",
     hubNote: "Overview of all occasion pages",
-    designsNote: "Overview of all designs – free colour designs and premium designs, one page each",
+    designsNote: "Overview of all designs - free colour designs and premium designs, one page each",
+    about: "About us",
+    aboutNote: "Who is behind GASTZILLA and what matters to us",
   },
   ru: {
     heading: "На русском",
     startPage: "Главная страница",
-    legalNote: "Юридические тексты (переводы – обязательной является немецкая версия):",
+    legalNote: "Юридические тексты (переводы - обязательной является немецкая версия):",
     hubNote: "Обзор всех страниц с поводами",
-    designsNote: "Обзор всех дизайнов – бесплатных цветовых и премиум, по странице на каждый",
+    designsNote: "Обзор всех дизайнов - бесплатных цветовых и премиум, по странице на каждый",
+    about: "О нас",
+    aboutNote: "Кто стоит за GASTZILLA и что для нас важно",
   },
 };
 
@@ -67,6 +71,8 @@ ${SITE_DESCRIPTIONS[locale]} ${section.startPage}: [${home}](${home}).
 ${occasionLinks(locale, section.hubNote)}
 
 - [${designsHub(locale).title}](${SITE_URL}${localizedPath(designsPath(locale), locale)}): ${section.designsNote}
+- [${comparisonFor(locale).title}](${SITE_URL}${localizedPath(COMPARISON_PATH, locale)}): ${comparisonFor(locale).teaser}
+- [${section.about}](${SITE_URL}${localizedPath("/about", locale)}): ${section.aboutNote}
 
 ${section.legalNote}
 
@@ -85,7 +91,7 @@ export function GET() {
 
 > ${SITE_DESCRIPTION}
 
-${SITE_NAME} ist ein deutschsprachiger Online-Dienst für digitale Einladungen und Gästelisten. Gastgeber legen in wenigen Minuten eine Einladungsseite an und teilen den Link – die Gäste sagen darüber selbst zu oder ab, ganz ohne Konto oder App. Steht der Termin noch nicht fest, stellen Gastgeber zwei bis vier Terminvorschläge zur Abstimmung; den gewählten Termin legen sie mit einem Klick fest, die Stimmen werden zu Zu- und Absagen, und ein fertiger, anpassbarer Text teilt allen den Termin per WhatsApp, E-Mail & Co. mit. Betrieben von ${LEGAL_INFO.name} aus Köln.
+${SITE_NAME} ist ein deutschsprachiger Online-Dienst für digitale Einladungen und Gästelisten. Gastgeber legen in wenigen Minuten eine Einladungsseite an und teilen den Link - die Gäste sagen darüber selbst zu oder ab, ganz ohne Konto oder App. Steht der Termin noch nicht fest, stellen Gastgeber zwei bis vier Terminvorschläge zur Abstimmung; den gewählten Termin legen sie mit einem Klick fest, die Stimmen werden zu Zu- und Absagen, und ein fertiger, anpassbarer Text teilt allen den Termin per WhatsApp, E-Mail & Co. mit. Betrieben von ${LEGAL_INFO.name} aus Köln.
 
 ## Funktionen
 
@@ -97,7 +103,7 @@ ${LIMITATIONS.map((limitation) => `- ${limitation}`).join("\n")}
 
 ## Für wen
 
-Privatpersonen, Familien, Vereine und kleine Teams, die ein Event organisieren – eine Feier, ein Treffen, einen Ausflug oder einen Spieleabend – und Zusagen nicht mehr im Gruppenchat zählen wollen, z. B. Kindergeburtstag, Geburtstag, Hochzeit, Grillabend, Sommerfest, Firmenfeier, Sport oder Gruppenreise.
+Privatpersonen, Familien, Vereine und kleine Teams, die ein Event organisieren - eine Feier, ein Treffen, einen Ausflug oder einen Spieleabend - und Zusagen nicht mehr im Gruppenchat zählen wollen, z. B. Kindergeburtstag, Geburtstag, Hochzeit, Grillabend, Sommerfest, Firmenfeier, Sport oder Gruppenreise.
 
 ## Preise
 
@@ -113,7 +119,7 @@ ${occasionLinks("de", "Übersicht aller Anlass-Seiten")}
 
 Jedes Design hat eine eigene Seite mit Beschreibung und passenden Anlässen: die schlichten Farbdesigns sind in jedem Event kostenlos, die Premium-Designs mit Grafiken haben Preise.
 
-${designLinks("de", "Übersicht aller Designs – kostenlose Farbdesigns und Premium-Designs")}
+${designLinks("de", "Übersicht aller Designs - kostenlose Farbdesigns und Premium-Designs")}
 
 ${languageSections()}
 
@@ -124,9 +130,9 @@ ${FAQ.map((item) => `### ${item.question}\n\n${item.answer}`).join("\n\n")}
 ## Seiten
 
 - [Startseite](${SITE_URL}/): Überblick und kostenlose Registrierung
-- [${COMPARISON.name}](${SITE_URL}${COMPARISON.path}): ${COMPARISON.teaser}
+- [${comparisonFor("de").name}](${SITE_URL}${COMPARISON_PATH}): ${comparisonFor("de").teaser}
 - [Über uns](${SITE_URL}/about): Wer hinter ${SITE_NAME} steht und was uns wichtig ist
-- [Hilfe](${SITE_URL}${HELP_PATH}): Antworten auf häufige Fragen zur Bedienung – Registrierung, Event erstellen, Gäste, Teilen, Konto, Preise – in Deutsch, Englisch und Russisch
+- [Hilfe](${SITE_URL}${HELP_PATH}): Antworten auf häufige Fragen zur Bedienung - Registrierung, Event erstellen, Gäste, Teilen, Konto, Preise - in Deutsch, Englisch und Russisch
 - [Bewertungen](${SITE_URL}${REVIEWS_PAGE_PATH}): Bewertungen von Gastgebern nach ihrem Event, jede vor der Veröffentlichung gesichtet und in ihrer Originalsprache
 ${Object.values(LEGAL_DOCUMENTS)
   .map((doc) => `- [${doc.title.de}](${SITE_URL}${doc.href}): ${doc.description.de}`)

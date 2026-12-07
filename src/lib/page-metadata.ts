@@ -25,15 +25,11 @@ export function languageAlternates(path: string | Record<Locale, string>): Recor
 // page sets its own - otherwise /about would be shared with the start
 // page's title and URL. That replacement also drops the image inherited
 // from app/[locale]/opengraph-image, hence the explicit reference to it.
-//
-// `germanOnly`: the content exists in German only (About, the comparison).
-// Its /en copy only carries an English frame, so it points search engines at the German page and stays out of the index.
 export function pageMetadata({
   title,
   description,
   path,
   locale,
-  germanOnly = false,
   alternates = false,
   image,
   imageAlt = SITE_NAME,
@@ -43,7 +39,6 @@ export function pageMetadata({
   /** Path in the page's language without locale prefix, e.g. "/about". */
   path: string;
   locale: Locale;
-  germanOnly?: boolean;
   /** The page exists in every language: links them for search engines
    *  (hreflang). true: same path in every language; a map: path per language. */
   alternates?: boolean | Record<Locale, string>;
@@ -51,8 +46,8 @@ export function pageMetadata({
   image?: string;
   imageAlt?: string;
 }): Metadata {
-  const url = germanOnly ? path : localizedPath(path, locale);
-  const imageUrl = image ?? localizedPath("/opengraph-image", germanOnly ? DEFAULT_LOCALE : locale);
+  const url = localizedPath(path, locale);
+  const imageUrl = image ?? localizedPath("/opengraph-image", locale);
   return {
     title,
     description,
@@ -60,11 +55,10 @@ export function pageMetadata({
       canonical: url,
       ...(alternates ? { languages: languageAlternates(alternates === true ? path : alternates) } : {}),
     },
-    ...(germanOnly && locale !== DEFAULT_LOCALE ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
-      locale: OG_LOCALE[germanOnly ? DEFAULT_LOCALE : locale],
+      locale: OG_LOCALE[locale],
       title,
       description,
       url,

@@ -39,10 +39,10 @@ export function PrivacyEn() {
         </p>
         <p>We rely on the following legal bases of the GDPR:</p>
         <List>
-          <li>Art. 6(1)(a) – consent</li>
-          <li>Art. 6(1)(b) – contract or pre-contractual measures (use of GASTZILLA)</li>
-          <li>Art. 6(1)(c) – legal obligation (e.g. retention obligations under tax law)</li>
-          <li>Art. 6(1)(f) – legitimate interests (e.g. secure and stable operation)</li>
+          <li>Art. 6(1)(a) - consent</li>
+          <li>Art. 6(1)(b) - contract or pre-contractual measures (use of GASTZILLA)</li>
+          <li>Art. 6(1)(c) - legal obligation (e.g. retention obligations under tax law)</li>
+          <li>Art. 6(1)(f) - legitimate interests (e.g. secure and stable operation)</li>
         </List>
         <p>
           Storing information on your device and accessing it is additionally
@@ -91,7 +91,7 @@ export function PrivacyEn() {
       <Section title="5. Cookies and local storage">
         <p>
           We only use cookies and local storage that are necessary for
-          operation and – only with your consent – Google reCAPTCHA. We do not
+          operation and - only with your consent - Google reCAPTCHA. We do not
           use analytics, tracking or advertising cookies.
         </p>
         <SubHeading>Technically necessary</SubHeading>
@@ -125,7 +125,7 @@ export function PrivacyEn() {
         <SubHeading>Only with consent</SubHeading>
         <List>
           <li>
-            <strong>Google reCAPTCHA</strong> – see section 12.
+            <strong>Google reCAPTCHA</strong> - see section 12.
           </li>
         </List>
         <p>
@@ -171,7 +171,7 @@ export function PrivacyEn() {
           of the Terms and of the privacy policy in force, and the age
           confirmation, so that we can prove the conclusion of the contract.
           We do not collect a date of birth or identity document. The
-          confirmation is not consent to data processing – the processing of
+          confirmation is not consent to data processing - the processing of
           your account data is based on the user agreement.
         </p>
         <p>
@@ -197,7 +197,7 @@ export function PrivacyEn() {
         <p>
           <strong>Important:</strong> The event page can be opened by anyone
           who knows the invitation link. The contact details shown there are
-          therefore visible to all invitees – and to anyone the link is passed
+          therefore visible to all invitees - and to anyone the link is passed
           on to. Please only enter details you want to share in this way.
         </p>
         <p>
@@ -227,7 +227,7 @@ export function PrivacyEn() {
         </List>
         <p>
           <strong>Important:</strong> The guest list is visible on the event
-          page to everyone who knows the invitation link – for a
+          page to everyone who knows the invitation link - for a
           password-protected event, to everyone who also knows the password.
           Please do not enter sensitive information (e.g. health data such as
           allergies in the message), and for children, stick to the first name
@@ -295,7 +295,7 @@ export function PrivacyEn() {
           we email the host once to ask for a short review of GASTZILLA. The
           legal basis is our legitimate interest in improving our service and
           presenting it with real voices (Art. 6(1)(f) GDPR; § 7(3) UWG, German
-          Unfair Competition Act). You can object at any time – via the “No more
+          Unfair Competition Act). You can object at any time - via the “No more
           feedback emails” link in each of these emails or by email to{" "}
           <EmailLink />. This costs you nothing beyond the transmission costs at
           the basic rates.
@@ -303,7 +303,7 @@ export function PrivacyEn() {
         <p>When you send the feedback form, we store:</p>
         <List>
           <li>your star rating (1 to 5) and your text,</li>
-          <li>your first name – only if you explicitly enter it,</li>
+          <li>your first name - only if you explicitly enter it,</li>
           <li>the language of the form and the times it was received and approved.</li>
         </List>
         <p>
@@ -313,9 +313,9 @@ export function PrivacyEn() {
         </p>
         <p>
           We read every review before it appears. Approved reviews are shown on
-          gastzilla.de – on the start page and on the “Reviews” page, in every
+          gastzilla.de - on the start page and on the “Reviews” page, in every
           language version of the website and always in the language you wrote
-          them in – with your first name or without a name. The legal basis for publishing is your consent in the form (Art.
+          them in - with your first name or without a name. The legal basis for publishing is your consent in the form (Art.
           6(1)(a) GDPR). You can withdraw it at any time by email to{" "}
           <EmailLink />; please quote the text of your review, as we cannot link
           it to an account. We will then delete it. Reviews we do not publish
@@ -369,7 +369,7 @@ export function PrivacyEn() {
       <Section title="12. Google reCAPTCHA">
         <p>
           To protect our forms (registration, login, guest list) from spam and
-          abuse, we use Google reCAPTCHA – only with your consent. The provider
+          abuse, we use Google reCAPTCHA - only with your consent. The provider
           is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4,
           Ireland.
         </p>
@@ -429,9 +429,9 @@ export function PrivacyEn() {
         </p>
         <p>
           When you visit our profile or interact with us (e.g. follow, like,
-          comment, direct messages), Meta processes personal data – including
+          comment, direct messages), Meta processes personal data - including
           IP address, device and browser information and your usage behaviour
-          – and uses cookies or similar technologies for this, in some cases
+          - and uses cookies or similar technologies for this, in some cases
           even if you have no Instagram account or are not logged in. A
           transfer to Meta Platforms, Inc. in the USA is possible; Meta is
           certified under the EU-US Data Privacy Framework.
@@ -447,7 +447,7 @@ export function PrivacyEn() {
           . We have no access to individual user profiles or the raw data.
         </p>
         <p>
-          Content you send us yourself – such as comments or direct messages –
+          Content you send us yourself - such as comments or direct messages -
           we process in order to reply to you.
         </p>
         <p>

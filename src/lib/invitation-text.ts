@@ -56,7 +56,7 @@ const WORDING: Record<Locale, Record<WordingKind, InvitationWording>> = {
       greeting: "Hallo zusammen,",
       intro: "nach der Abstimmung haben wir uns gemeinsam für diesen Termin entschieden:",
       callToAction:
-        "Bitte vervollständigt eure Angaben in der Gästeliste – z. B. Ankunftszeit, Begleitung oder Mitbringsel:",
+        "Bitte vervollständigt eure Angaben in der Gästeliste - z. B. Ankunftszeit, Begleitung oder Mitbringsel:",
       closing: "Ich freue mich auf euch!",
     },
   },
@@ -71,7 +71,7 @@ const WORDING: Record<Locale, Record<WordingKind, InvitationWording>> = {
       greeting: "Hi everyone,",
       intro: "after the vote, we've picked this date together:",
       callToAction:
-        "Please complete your details on the guest list – e.g. arrival time, plus-ones or things to bring:",
+        "Please complete your details on the guest list - e.g. arrival time, plus-ones or things to bring:",
       closing: "Looking forward to seeing you!",
     },
   },
@@ -86,7 +86,7 @@ const WORDING: Record<Locale, Record<WordingKind, InvitationWording>> = {
       greeting: "Всем привет!",
       intro: "По итогам голосования мы вместе выбрали дату:",
       callToAction:
-        "Пожалуйста, дополните свои данные в списке гостей – например, время прихода, сопровождающих или что вы принесёте:",
+        "Пожалуйста, дополните свои данные в списке гостей - например, время прихода, сопровождающих или что вы принесёте:",
       closing: "Жду вас!",
     },
   },
@@ -103,21 +103,21 @@ const LABELS: Record<Locale, { when: string; where: string; password: string; da
     where: "Wo",
     password: "Passwort für die Event-Seite",
     dateFollows: "Termin folgt",
-    voting: "wird abgestimmt – bitte stimmt über den Link ab",
+    voting: "wird abgestimmt - bitte stimmt über den Link ab",
   },
   en: {
     when: "When",
     where: "Where",
     password: "Password for the event page",
     dateFollows: "date to follow",
-    voting: "being voted on – please vote via the link",
+    voting: "being voted on - please vote via the link",
   },
   ru: {
     when: "Когда",
     where: "Где",
     password: "Пароль для страницы мероприятия",
     dateFollows: "дата будет позже",
-    voting: "идёт голосование – проголосуйте по ссылке",
+    voting: "идёт голосование - проголосуйте по ссылке",
   },
 };
 

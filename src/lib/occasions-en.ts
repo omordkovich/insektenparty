@@ -8,7 +8,7 @@ import type { OccasionContent, OccasionsHub } from "@/lib/occasions";
 
 export const OCCASIONS_HUB_EN: OccasionsHub = {
   title: "Online invitations for every occasion",
-  metaTitle: "Online Invitations for Every Occasion – GASTZILLA",
+  metaTitle: "Online Invitations for Every Occasion - GASTZILLA",
   description:
     "Kids' party, wedding or BBQ: create a free online invitation, share the link and collect every RSVP in one guest list. Guests need no app or account.",
   intro:
@@ -22,7 +22,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "kids-birthday",
     name: "Kids' birthday party",
     title: "Create a kids' birthday party invitation online",
-    metaTitle: "Kids' Birthday Party Invitations Online – GASTZILLA",
+    metaTitle: "Kids' Birthday Party Invitations Online - GASTZILLA",
     description:
       "Kids' birthday party invitation by link: parents RSVP without an account, and you see drop-off and pick-up times and who brings what. Free & ad-free.",
     teaser: "Parents RSVP via the link, with drop-off and pick-up times, siblings and snacks.",
@@ -86,7 +86,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "kids-playdate",
     name: "Playdate",
     title: "Organise a group playdate for kids by link",
-    metaTitle: "Organise a Group Playdate for Kids – GASTZILLA",
+    metaTitle: "Organise a Group Playdate for Kids - GASTZILLA",
     description:
       "Planning a playdate for several kids: parents RSVP via a link without an account and say when they'll drop off and pick up. Free & ad-free.",
     teaser: "Several kids, one afternoon: parents add drop-off and pick-up times themselves.",
@@ -150,7 +150,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "school-start",
     name: "First day of school",
     title: "Create an invitation for a first-day-of-school party",
-    metaTitle: "First Day of School Party Invitations – GASTZILLA",
+    metaTitle: "First Day of School Party Invitations - GASTZILLA",
     description:
       "First-day-of-school party or back-to-school get-together: family and friends RSVP via a link without an account and note what they're bringing.",
     teaser: "A party for the first day of school or a back-to-school get-together: who's coming after school?",
@@ -214,7 +214,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "school-events",
     name: "School & nursery events",
     title: "Organise school and nursery events: sign-ups by link",
-    metaTitle: "School & Nursery Events: Sign-Ups by Link – GASTZILLA",
+    metaTitle: "School & Nursery Events: Sign-Ups by Link - GASTZILLA",
     description:
       "Leavers' party, summer fair, lantern walk or open day: families sign up via a link without an account and note what they're bringing. Free & ad-free.",
     teaser: "Leavers' party, summer fair, lantern walk or open day: sign-ups and the cake stall via one link.",
@@ -278,7 +278,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "graduation",
     name: "Graduation party & prom",
     title: "Plan a graduation party or prom together by link",
-    metaTitle: "Plan a Graduation Party or Prom – GASTZILLA",
+    metaTitle: "Plan a Graduation Party or Prom - GASTZILLA",
     description:
       "Graduation party, prom or leavers' ball: classmates, families and teachers RSVP via a link without an account and add their guests. Free & ad-free.",
     teaser: "Prom, leavers' party or graduation celebration: who's coming, with how many guests, and who's helping?",
@@ -342,7 +342,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "birthday",
     name: "Birthday party",
     title: "Create a birthday party invitation online",
-    metaTitle: "Birthday Party Invitations Online – GASTZILLA",
+    metaTitle: "Birthday Party Invitations Online - GASTZILLA",
     description:
       "Birthday invitation by link: guests RSVP without an account, bring a plus-one and leave you a message, whether 18th, 30th or 50th. Free & ad-free.",
     teaser: "18th, 30th or 60th: RSVPs, plus-ones and birthday wishes in one list.",
@@ -406,7 +406,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "wedding",
     name: "Wedding",
     title: "Create an online wedding invitation with guest list and RSVP",
-    metaTitle: "Online Wedding Invitation & RSVP – GASTZILLA",
+    metaTitle: "Online Wedding Invitation & RSVP - GASTZILLA",
     description:
       "Digital wedding invitation with a guest list: guests RSVP via a link, add their plus-ones by name and leave you a message. Free & ad-free.",
     teaser: "RSVPs with plus-ones, names and a personal message, all in one list.",
@@ -470,7 +470,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "bachelor-party",
     name: "Hen & stag party",
     title: "Plan a hen or stag party: invitations by link",
-    metaTitle: "Plan a Hen or Stag Party by Link – GASTZILLA",
+    metaTitle: "Plan a Hen or Stag Party by Link - GASTZILLA",
     description:
       "Hen do, stag do, bachelor or bachelorette party: friends RSVP via a link without an account, for one night or a whole weekend. Free & ad-free.",
     teaser: "A night out or a whole weekend: who's in, and who's sorting the T-shirts, games and drinks?",
@@ -534,7 +534,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "baby-shower",
     name: "Baby shower & gender reveal",
     title: "Create a baby shower or gender reveal party invitation online",
-    metaTitle: "Baby Shower & Gender Reveal Invitations – GASTZILLA",
+    metaTitle: "Baby Shower & Gender Reveal Invitations - GASTZILLA",
     description:
       "Baby shower or gender reveal party: guests RSVP via a link without an account, coordinate gifts and leave their guess. Free & ad-free.",
     teaser: "Baby shower or gender reveal: RSVPs, gift coordination and guesses via one link.",
@@ -594,7 +594,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "christening",
     name: "Christening & communion",
     title: "Create an invitation for a christening, communion or confirmation",
-    metaTitle: "Christening, Communion & Confirmation Invites – GASTZILLA",
+    metaTitle: "Christening, Communion & Confirmation Invites - GASTZILLA",
     description:
       "Christening, first communion, confirmation or bar mitzvah: family and godparents RSVP via a link without an account and add their companions.",
     teaser: "Christening, communion, confirmation or bar mitzvah: who's coming to the service, who to the party?",
@@ -658,7 +658,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "funeral",
     name: "Funeral & memorial",
     title: "Funeral, burial or memorial service: create an invitation online",
-    metaTitle: "Funeral & Memorial Service Invitation Online – GASTZILLA",
+    metaTitle: "Funeral & Memorial Service Invitation Online - GASTZILLA",
     description:
       "Funeral, burial, memorial service or wake: relatives and friends let you know via a link whether they're coming, password-protected if you wish.",
     teaser: "Funeral, burial or the gathering afterwards: know calmly who's coming.",
@@ -720,7 +720,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "company-party",
     name: "Office party",
     title: "Create an office party invitation online",
-    metaTitle: "Office Party Invitations Online – GASTZILLA",
+    metaTitle: "Office Party Invitations Online - GASTZILLA",
     description:
       "Invite to the office Christmas party or summer party by link: colleagues RSVP without an account, and you see every reply at a glance. Ad-free, data in the EU.",
     teaser: "Christmas party, summer party or team event: colleagues' RSVPs without survey chaos.",
@@ -784,7 +784,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "barbecue",
     name: "BBQ & garden party",
     title: "Create a BBQ party invitation online",
-    metaTitle: "BBQ Party Invitations Online – GASTZILLA",
+    metaTitle: "BBQ Party Invitations Online - GASTZILLA",
     description:
       "Plan a BBQ or garden party by link: guests RSVP without an account and note what they're bringing: salad, meat or drinks. Free & ad-free.",
     teaser: "Guests note what they're bringing: salad, food for the grill or drinks.",
@@ -843,7 +843,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "carnival-party",
     name: "Carnival",
     title: "Carnival party or carnival session: create an invitation online",
-    metaTitle: "Carnival Party Invitations Online – GASTZILLA",
+    metaTitle: "Carnival Party Invitations Online - GASTZILLA",
     description:
       "Carnival party, carnival session or 11 November: guests RSVP via a link without an account, reveal their costume and note what they're bringing.",
     teaser: "Party, carnival session, 11 November or Rose Monday: RSVPs, costumes and food via one link.",
@@ -901,7 +901,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "oktoberfest",
     name: "Oktoberfest",
     title: "Oktoberfest party or trip to the Wiesn: create an invitation online",
-    metaTitle: "Oktoberfest Party & Wiesn Trip Invitations – GASTZILLA",
+    metaTitle: "Oktoberfest Party & Wiesn Trip Invitations - GASTZILLA",
     description:
       "Oktoberfest party at home or a trip to the Wiesn: guests RSVP via a link without an account, and you know how many to book the beer tent for.",
     teaser: "An Oktoberfest party at home or a trip to the Wiesn: RSVPs, pretzels and meeting point via one link.",
@@ -961,7 +961,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "halloween-party",
     name: "Halloween party",
     title: "Create a Halloween party invitation online",
-    metaTitle: "Halloween Party Invitations Online – GASTZILLA",
+    metaTitle: "Halloween Party Invitations Online - GASTZILLA",
     description:
       "Organise a Halloween party by link: guests RSVP without an account, reveal their costume and note which snacks they're bringing. Free & ad-free.",
     teaser: "RSVPs, costume reveals and spooky snacks: all via one link.",
@@ -1020,7 +1020,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "advent-party",
     name: "Advent & Christmas market",
     title: "Advent gathering, mulled wine evening or Christmas market: invite by link",
-    metaTitle: "Advent Party & Christmas Market Trip – GASTZILLA",
+    metaTitle: "Advent Party & Christmas Market Trip - GASTZILLA",
     description:
       "Advent gathering, mulled wine evening or Christmas market trip: guests RSVP via a link without an account and say when they're coming. Free & ad-free.",
     teaser: "Advent coffee, mulled wine by the fire or the Christmas market: who's coming when and who's bringing what?",
@@ -1078,7 +1078,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "family-celebration",
     name: "Family & holiday gatherings",
     title: "Family gathering or holiday celebration: create an invitation online",
-    metaTitle: "Family Gatherings & Holiday Celebrations – GASTZILLA",
+    metaTitle: "Family Gatherings & Holiday Celebrations - GASTZILLA",
     description:
       "Christmas, Easter, Iftar, Eid, Hanukkah or Thanksgiving: family and friends RSVP via a link without an account and note what they're bringing.",
     teaser: "Christmas, Easter, Iftar, Hanukkah, Thanksgiving & more: who's coming and who's bringing which dish?",
@@ -1142,7 +1142,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "new-years-eve",
     name: "New Year's Eve",
     title: "Create a New Year's Eve party invitation online",
-    metaTitle: "New Year's Eve Party Invitations Online – GASTZILLA",
+    metaTitle: "New Year's Eve Party Invitations Online - GASTZILLA",
     description:
       "Plan a New Year's Eve party by link: guests RSVP without an account, say when they're arriving, how long they're staying and what they're bringing.",
     teaser: "Who's celebrating with you, who's bringing the raclette cheese and who's staying for New Year's breakfast?",
@@ -1202,7 +1202,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "theme-party",
     name: "Theme party",
     title: "Create a theme party invitation online",
-    metaTitle: "Theme Party Invitations Online – GASTZILLA",
+    metaTitle: "Theme Party Invitations Online - GASTZILLA",
     description:
       "Organise a theme party by link: guests RSVP without an account, reveal their outfit in a message and note what they're bringing. Free & ad-free.",
     teaser: "80s, bad taste or Hawaiian: RSVPs, outfit reveals and food via one link.",
@@ -1256,7 +1256,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "group-travel",
     name: "Group trip",
     title: "Organise a group trip or club outing: sign-ups by link",
-    metaTitle: "Organise a Group Trip or Club Outing – GASTZILLA",
+    metaTitle: "Organise a Group Trip or Club Outing - GASTZILLA",
     description:
       "Coach trip to Paris or Amsterdam, weekend away or club outing: participants sign up via a link without an account, with companions. Free & ad-free.",
     teaser: "Coach trip to Paris, weekend away or club outing: sign-ups with companions in one list.",
@@ -1319,7 +1319,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "culture-outing",
     name: "Cinema, theatre & museum",
     title: "Cinema, theatre, opera or museum: plan a group visit by link",
-    metaTitle: "Group Visits to Theatre, Cinema & Museum – GASTZILLA",
+    metaTitle: "Group Visits to Theatre, Cinema & Museum - GASTZILLA",
     description:
       "Cinema, theatre, opera, museum, concert or stadium: invite by link, everyone RSVPs without an account, and you know how many tickets you need. Free.",
     teaser: "Cinema, theatre, opera, museum or concert: see who's coming and how many tickets you need.",
@@ -1379,7 +1379,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "rehearsal",
     name: "Rehearsals & gigs",
     title: "Band rehearsal, choir practice or gig: collect replies by link",
-    metaTitle: "Band Rehearsals, Choir Practice & Gigs – GASTZILLA",
+    metaTitle: "Band Rehearsals, Choir Practice & Gigs - GASTZILLA",
     description:
       "Band rehearsal, orchestra or choir practice, rehearsal weekend or gig: musicians reply via a link without an account, and you see who's in. Free.",
     teaser: "Band, orchestra or choir rehearsal, rehearsal weekend or gig: who's in and who's bringing what?",
@@ -1438,7 +1438,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "going-out",
     name: "Night out",
     title: "Restaurant, bar, club or escape room: plan a night out by link",
-    metaTitle: "Plan a Group Dinner, Night Out or Escape Room – GASTZILLA",
+    metaTitle: "Plan a Group Dinner, Night Out or Escape Room - GASTZILLA",
     description:
       "Restaurant, bar, club, bowling or escape room: invite by link, everyone RSVPs without an account, and you know how many people to book for. Free.",
     teaser: "Restaurant, cocktail bar, local pub, club, bowling or escape room: see who's in.",
@@ -1498,7 +1498,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "sports-together",
     name: "Sport together",
     title: "Play sport together: running, climbing, football and more by link",
-    metaTitle: "Organise Group Sports: Running, Football & More – GASTZILLA",
+    metaTitle: "Organise Group Sports: Running, Football & More - GASTZILLA",
     description:
       "Running group, climbing, five-a-side, hockey or a ski trip: invite by link, everyone replies without an account, and you see if enough people are in.",
     teaser: "Running group, climbing, five-a-side, hockey or off to the mountains: see whether enough people are coming.",
@@ -1560,7 +1560,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "tabletop-night",
     name: "Board games & tabletop",
     title: "Organise a board game or tabletop night by link",
-    metaTitle: "Organise a Board Game or Tabletop Night – GASTZILLA",
+    metaTitle: "Organise a Board Game or Tabletop Night - GASTZILLA",
     description:
       "Board game night, tabletop RPG or wargaming session: players RSVP via a link without an account and note which games they're bringing. Free & ad-free.",
     teaser: "Board games, tabletop RPGs or miniatures: who's playing and who's bringing which game?",
@@ -1624,7 +1624,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "gaming-night",
     name: "Gaming & LAN party",
     title: "Organise a gaming night or LAN party by link",
-    metaTitle: "Organise a Gaming Night or LAN Party – GASTZILLA",
+    metaTitle: "Organise a Gaming Night or LAN Party - GASTZILLA",
     description:
       "Console night or LAN party: players RSVP via a link without an account and note who's bringing the console, controllers or snacks. Free & ad-free.",
     teaser: "Console night or LAN party: who's playing and who's bringing controllers and cables?",
@@ -1688,7 +1688,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     id: "date-poll",
     name: "Find a date",
     title: "Find a date and invite: date poll by link",
-    metaTitle: "Date Poll & Invitation in One Link – GASTZILLA",
+    metaTitle: "Date Poll & Invitation in One Link - GASTZILLA",
     description:
       "Find a date together: up to 4 options, guests vote via a link without an account. Fix the date and tell everyone via WhatsApp & co.",
     teaser: "No date yet? Guests vote via the link on which date works; then they RSVP straight away.",

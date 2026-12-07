@@ -24,10 +24,10 @@ function vote(overrides: Partial<PollVote>): PollVote {
 
 describe("labels and dates", () => {
   it("formats a proposal compactly", () => {
-    expect(formatPollOptionLabel(optionA, "de")).toBe("Sa. 11.07. · 15:00–18:00");
+    expect(formatPollOptionLabel(optionA, "de")).toBe("Sa. 11.07. · 15:00-18:00");
     expect(formatPollOptionLabel({ ...optionA, endTime: null }, "de")).toBe("Sa. 11.07. · ab 15:00");
     expect(formatPollOptionLabel({ ...optionA, startTime: null, endTime: null }, "de")).toBe("Sa. 11.07.");
-    expect(formatPollOptionLabel(optionA, "en")).toBe("Sat 11/07 · 15:00–18:00");
+    expect(formatPollOptionLabel(optionA, "en")).toBe("Sat 11/07 · 15:00-18:00");
     expect(formatPollOptionLabel({ ...optionA, endTime: null }, "en")).toBe("Sat 11/07 · from 15:00");
   });
 
@@ -47,7 +47,7 @@ describe("labels and dates", () => {
 
   it("describes a choice for the owner's e-mail", () => {
     expect(describeChoice(vote({ optionIds: ["a", "b"] }), [optionA, optionB], "de")).toBe(
-      "Sa. 11.07. · 15:00–18:00, So. 12.07. · 20:00–01:00",
+      "Sa. 11.07. · 15:00-18:00, So. 12.07. · 20:00-01:00",
     );
     expect(describeChoice(vote({ noneFit: true }), [optionA], "de")).toBe("Nichts davon passt");
     expect(describeChoice(vote({ noneFit: true }), [optionA], "en")).toBe("None of these work");

@@ -51,7 +51,7 @@ export function AccountDialog({ email, name, methods, onCloseAction }: AccountDi
           <div className="overflow-hidden rounded-2xl border border-leaf/20 bg-field">
             <Row
               label={t("anzeigename")}
-              value={name ?? "–"}
+              value={name ?? "-"}
               onClick={methods.hasGoogle ? undefined : () => show("name")}
             />
             <Row label={t("email")} value={email} />

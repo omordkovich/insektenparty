@@ -45,7 +45,7 @@ function update(body: Record<string, unknown>) {
   return updateEventForOwner("event-id", "owner-id", body);
 }
 
-describe("updateEventForOwner – event over", () => {
+describe("updateEventForOwner - event over", () => {
   it("refuses every change with 409 and writes nothing", async () => {
     vi.mocked(denyIfOver).mockResolvedValueOnce({ ok: false, status: 409, error: err("eventOver") });
     vi.mocked(updateEvent).mockClear();
@@ -54,7 +54,7 @@ describe("updateEventForOwner – event over", () => {
   });
 });
 
-describe("updateEventForOwner – date and time", () => {
+describe("updateEventForOwner - date and time", () => {
   beforeEach(() => {
     vi.mocked(updateEvent).mockClear();
     Object.assign(stored, {
@@ -69,7 +69,7 @@ describe("updateEventForOwner – date and time", () => {
     const result = await update({ eventDate: "2026-09-04", eventEndDate: "2026-09-06" });
     expect(result).toMatchObject({
       ok: true,
-      data: { eventEndDate: "2026-09-06", dateLabel: "Fr. 4. – So. 6. September 2026", timeLabel: "17:00 - 20:00 Uhr" },
+      data: { eventEndDate: "2026-09-06", dateLabel: "Fr. 4. - So. 6. September 2026", timeLabel: "17:00 - 20:00 Uhr" },
     });
   });
 
@@ -137,7 +137,7 @@ function uniqueViolation() {
   });
 }
 
-describe("createEventForOwner – event address", () => {
+describe("createEventForOwner - event address", () => {
   beforeEach(() => {
     vi.mocked(createEvent).mockReset();
     vi.mocked(getUserEntitlements).mockResolvedValue({
@@ -199,7 +199,7 @@ describe("createEventForOwner – event address", () => {
   });
 });
 
-describe("updateEventForOwner – renaming", () => {
+describe("updateEventForOwner - renaming", () => {
   beforeEach(() => {
     vi.mocked(updateEvent).mockClear();
     vi.mocked(getEventAddress).mockClear();
@@ -290,7 +290,7 @@ describe("event password", () => {
   });
 });
 
-describe("createEventForOwner – date mode", () => {
+describe("createEventForOwner - date mode", () => {
   beforeEach(async () => {
     vi.mocked(createEvent).mockReset();
     vi.mocked(createEvent).mockImplementation(async (input) => ({ id: "event-id", slug: input.slug }));
@@ -329,7 +329,7 @@ describe("createEventForOwner – date mode", () => {
   });
 });
 
-describe("updateEventForOwner – date only when fixed", () => {
+describe("updateEventForOwner - date only when fixed", () => {
   it("rejects inline date changes while the date is open", async () => {
     const { getEventDateMode } = await import("@/repositories/date-poll-repository");
     vi.mocked(getEventDateMode).mockResolvedValueOnce("poll");
@@ -349,7 +349,7 @@ describe("updateEventForOwner – date only when fixed", () => {
   });
 });
 
-describe("updateEventForOwner – plan rules", () => {
+describe("updateEventForOwner - plan rules", () => {
   const planInfo = (plan: "free" | "paid") =>
     vi.mocked(getEventPlanInfo).mockResolvedValue({ ownerId: "owner-id", plan, createdOn: "2026-07-01" });
   const entitlements = () =>
@@ -443,7 +443,7 @@ describe("seat limit in the settings", () => {
   });
 });
 
-describe("createEventForOwner – plan and quota", () => {
+describe("createEventForOwner - plan and quota", () => {
   const POLL = {
     mode: "poll",
     proposals: [
@@ -530,7 +530,7 @@ describe("createEventForOwner – plan and quota", () => {
   });
 });
 
-describe("createEventForOwner – language", () => {
+describe("createEventForOwner - language", () => {
   beforeEach(() => {
     vi.mocked(createEvent).mockReset();
     vi.mocked(createEvent).mockImplementation(async (input) => ({ id: "event-id", slug: input.slug }));
@@ -558,7 +558,7 @@ describe("createEventForOwner – language", () => {
   });
 });
 
-describe("updateEventForOwner – language", () => {
+describe("updateEventForOwner - language", () => {
   beforeEach(() => {
     vi.mocked(updateEvent).mockClear();
   });

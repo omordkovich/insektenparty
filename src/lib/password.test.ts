@@ -42,7 +42,7 @@ describe("validateNewPassword", () => {
     }
   });
 
-  it("checks letters like Supabase does (A–Z only, umlauts allowed but not counted)", () => {
+  it("checks letters like Supabase does (A-Z only, umlauts allowed but not counted)", () => {
     expect(validateNewPassword("Größenwahn2026!")).toBeNull();
     // Only uppercase letter is an umlaut - Supabase would reject it.
     expect(validateNewPassword("größenwahn2026Ä!")).toEqual(err("passwordNeedsUpper"));

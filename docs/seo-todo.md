@@ -33,6 +33,8 @@ Stand: 2026-11-14
 
 - [x] KI-Agenten-Katalog (ARD): `/.well-known/ard.json` + `/.well-known/ai-catalog.json` mit `llms.txt` als Eintrag, auch im Wartungsmodus erreichbar (PageSpeed „Auffindbarkeit von KI-Agenten“) – weitere Einträge, sobald es WebMCP-/MCP-Werkzeuge gibt
 
+- [x] Alles übersetzt (2026-12-07): „Über uns“ und der Vergleich `/vergleich` gibt es in jeder Sprache (hreflang, Sitemap, AboutPage-/WebPage-/FAQPage-Schema in der Sprache, llms.txt); der Hinweis „nur auf Deutsch“ ist entfernt. FAQ des Vergleichs aus echten Suchanfragen je Sprache (en: „how to do date poll on whatsapp“, „what is a free doodle alternative“, „how to rsvp via whatsapp“; ru: „можно ли сделать опрос в ватсапе“, „можно ли редактировать опрос в ватсапе“). Lange Gedankenstriche in allen Texten durch „-“ ersetzt (`src/no-long-dash.test.ts`).
+
 ## Du selbst (Dashboards & Konten)
 
 - [x] **Datenbank-Migration Event-Adressen, Schritt 1** – eingespielt am 2026-10-07
@@ -73,6 +75,6 @@ KI-Assistenten empfehlen vor allem, was anderswo erwähnt wird.
 
 ## Russisch (2026-11-14)
 
-- [ ] Russische Texte von einer Muttersprachlerin / einem Muttersprachler gegenlesen lassen: `messages/ru.json`, `src/lib/occasions-ru.ts`, `src/components/legal/*Ru.tsx` (Rechtstexte: Übersetzung, verbindlich bleibt Deutsch).
+- [ ] Russische Texte von einer Muttersprachlerin / einem Muttersprachler gegenlesen lassen: `messages/ru.json`, `src/lib/occasions-ru.ts`, `src/components/legal/*Ru.tsx` (Rechtstexte: Übersetzung, verbindlich bleibt Deutsch), dazu „Über uns“ (`aboutPage` in `messages/ru.json`) und der Vergleich (`src/lib/comparison-ru.ts`).
 - [ ] Dünne Suchdaten (Google-Vorschläge hl=ru, gl=ru und gl=de lieferten dasselbe): Halloween, Spielverabredung, Gruppenreise, Kultur, Proben, Ausgehen, Sport, Brettspiele, Gaming, Terminabstimmung – FAQ dort aus allgemeinen Planungsfragen. Später mit Yandex Wordstat / Yandex-Suggest nachschärfen.
 - [ ] Slugs sind lateinisch transkribiert (`/ru/priglasheniya/svadba`). Nach dem Livegang nicht mehr ändern.

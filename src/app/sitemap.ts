@@ -3,7 +3,7 @@ import { LOCALES } from "@/i18n/config";
 import { languageAlternates, localizedPath } from "@/lib/page-metadata";
 import { LEGAL_DOCUMENTS, type LegalDocument } from "@/lib/legal-documents";
 import { PRIVACY_VERSION, TERMS_VERSION, WITHDRAWAL_VERSION } from "@/lib/legal-info";
-import { COMPARISON } from "@/lib/comparison";
+import { COMPARISON_PATH, comparisonFor } from "@/lib/comparison";
 import { ABOUT_UPDATED, HELP_PATH, HELP_UPDATED, SITE_URL } from "@/lib/site";
 import { latestOccasionUpdate, occasionAlternates, occasionPath, occasionsFor, occasionsPath } from "@/lib/occasions";
 import { OCCASION_SECTION } from "@/lib/occasion-slugs";
@@ -51,8 +51,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
       alternates: { languages: absolute(languageAlternates("/")) },
     })),
-    { url: `${SITE_URL}/about`, lastModified: ABOUT_UPDATED, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}${COMPARISON.path}`, lastModified: COMPARISON.updated, changeFrequency: "monthly", priority: 0.8 },
+    ...LOCALES.map((locale) => ({
+      url: `${SITE_URL}${localizedPath("/about", locale)}`,
+      lastModified: ABOUT_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: { languages: absolute(languageAlternates("/about")) },
+    })),
+    ...LOCALES.map((locale) => ({
+      url: `${SITE_URL}${localizedPath(COMPARISON_PATH, locale)}`,
+      lastModified: comparisonFor(locale).updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: { languages: absolute(languageAlternates(COMPARISON_PATH)) },
+    })),
     ...LOCALES.map((locale) => ({
       url: `${SITE_URL}${localizedPath(HELP_PATH, locale)}`,
       lastModified: HELP_UPDATED,

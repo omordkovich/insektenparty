@@ -87,7 +87,7 @@ export function TermsEn() {
         </p>
         <p>
           The contract is concluded when we unlock the extension in your
-          account or send you an order confirmation by email – whichever
+          account or send you an order confirmation by email - whichever
           happens first.
         </p>
         <p>
@@ -148,7 +148,7 @@ export function TermsEn() {
         </List>
         <p>
           Event pages and guest lists are visible to everyone who has the
-          invitation link – for password-protected events, to everyone who
+          invitation link - for password-protected events, to everyone who
           also knows the password. As the host, you decide who gets the link
           and the password, and you make sure you are allowed to use other
           people’s data that you enter.

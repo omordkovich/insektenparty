@@ -37,10 +37,10 @@ export function PrivacyDe() {
         </p>
         <p>Wir stützen uns dabei auf folgende Rechtsgrundlagen der DSGVO:</p>
         <List>
-          <li>Art. 6 Abs. 1 lit. a – Einwilligung</li>
-          <li>Art. 6 Abs. 1 lit. b – Vertrag bzw. vorvertragliche Maßnahmen (Nutzung von GASTZILLA)</li>
-          <li>Art. 6 Abs. 1 lit. c – rechtliche Verpflichtung (z. B. steuerliche Aufbewahrungspflichten)</li>
-          <li>Art. 6 Abs. 1 lit. f – berechtigte Interessen (z. B. sicherer und stabiler Betrieb)</li>
+          <li>Art. 6 Abs. 1 lit. a - Einwilligung</li>
+          <li>Art. 6 Abs. 1 lit. b - Vertrag bzw. vorvertragliche Maßnahmen (Nutzung von GASTZILLA)</li>
+          <li>Art. 6 Abs. 1 lit. c - rechtliche Verpflichtung (z. B. steuerliche Aufbewahrungspflichten)</li>
+          <li>Art. 6 Abs. 1 lit. f - berechtigte Interessen (z. B. sicherer und stabiler Betrieb)</li>
         </List>
         <p>
           Das Speichern von Informationen auf deinem Endgerät bzw. der Zugriff
@@ -91,8 +91,8 @@ export function PrivacyDe() {
       <Section title="5. Cookies und lokale Speicherung">
         <p>
           Wir verwenden ausschließlich Cookies und lokale Speichertechniken, die
-          für den Betrieb erforderlich sind, sowie – nur mit deiner Einwilligung
-          – Google reCAPTCHA. Analyse-, Tracking- oder Werbe-Cookies setzen wir
+          für den Betrieb erforderlich sind, sowie - nur mit deiner Einwilligung
+          - Google reCAPTCHA. Analyse-, Tracking- oder Werbe-Cookies setzen wir
           nicht ein.
         </p>
         <SubHeading>Technisch notwendig</SubHeading>
@@ -128,7 +128,7 @@ export function PrivacyDe() {
         <SubHeading>Nur mit Einwilligung</SubHeading>
         <List>
           <li>
-            <strong>Google reCAPTCHA</strong> – siehe Abschnitt 12.
+            <strong>Google reCAPTCHA</strong> - siehe Abschnitt 12.
           </li>
         </List>
         <p>
@@ -179,7 +179,7 @@ export function PrivacyDe() {
           Datenschutzerklärung sowie die Altersbestätigung, um den
           Vertragsschluss nachweisen zu können. Ein Geburtsdatum oder
           Ausweisdokument erheben wir nicht. Die Bestätigung ist keine Einwilligung in die
-          Datenverarbeitung – die Verarbeitung deiner Kontodaten beruht auf
+          Datenverarbeitung - die Verarbeitung deiner Kontodaten beruht auf
           dem Nutzungsvertrag.
         </p>
         <p>
@@ -206,7 +206,7 @@ export function PrivacyDe() {
         <p>
           <strong>Wichtig:</strong> Die Event-Seite ist für alle Personen
           abrufbar, die den Einladungslink kennen. Die dort angezeigten
-          Kontaktangaben sind damit für alle Eingeladenen sichtbar – und für
+          Kontaktangaben sind damit für alle Eingeladenen sichtbar - und für
           jeden, an den der Link weitergegeben wird. Bitte gib nur Daten an, die
           du auf diese Weise teilen möchtest.
         </p>
@@ -240,7 +240,7 @@ export function PrivacyDe() {
         </List>
         <p>
           <strong>Wichtig:</strong> Die Gästeliste ist auf der Event-Seite für
-          alle sichtbar, die den Einladungslink kennen – bei einem
+          alle sichtbar, die den Einladungslink kennen - bei einem
           passwortgeschützten Event für alle, die zusätzlich das Passwort
           kennen. Bitte gib keine
           sensiblen Informationen an (z. B. Gesundheitsdaten wie Allergien in
@@ -313,14 +313,14 @@ export function PrivacyDe() {
           von GASTZILLA. Rechtsgrundlage ist unser berechtigtes Interesse,
           unseren Dienst zu verbessern und mit echten Stimmen vorzustellen
           (Art. 6 Abs. 1 lit. f DSGVO; § 7 Abs. 3 UWG). Du kannst dem jederzeit
-          widersprechen – über den Link „Keine Feedback-Mails mehr“ in jeder
+          widersprechen - über den Link „Keine Feedback-Mails mehr“ in jeder
           dieser E-Mails oder per E-Mail an <EmailLink />. Dafür entstehen dir
           keine anderen als die Übermittlungskosten nach den Basistarifen.
         </p>
         <p>Wenn du das Feedback-Formular abschickst, speichern wir:</p>
         <List>
           <li>deine Sterne-Bewertung (1 bis 5) und deinen Text,</li>
-          <li>deinen Vornamen – nur, wenn du ihn ausdrücklich angibst,</li>
+          <li>deinen Vornamen - nur, wenn du ihn ausdrücklich angibst,</li>
           <li>die Sprache des Formulars und die Zeitpunkte von Eingang und Freigabe.</li>
         </List>
         <p>
@@ -330,9 +330,9 @@ export function PrivacyDe() {
         </p>
         <p>
           Jede Bewertung lesen wir, bevor sie erscheint. Freigegebene
-          Bewertungen zeigen wir auf gastzilla.de – auf der Startseite und auf
+          Bewertungen zeigen wir auf gastzilla.de - auf der Startseite und auf
           der Seite „Bewertungen“, in allen Sprachversionen der Website und
-          immer in der Sprache, in der du sie geschrieben hast –, mit deinem
+          immer in der Sprache, in der du sie geschrieben hast -, mit deinem
           Vornamen oder ohne Namen. Rechtsgrundlage für die Veröffentlichung ist
           deine Einwilligung im Formular (Art. 6 Abs. 1 lit. a DSGVO). Du kannst
           sie jederzeit per E-Mail an <EmailLink /> widerrufen; nenn uns dazu den
@@ -390,7 +390,7 @@ export function PrivacyDe() {
       <Section title="12. Google reCAPTCHA">
         <p>
           Zum Schutz unserer Formulare (Registrierung, Login, Gästeliste) vor
-          Spam und Missbrauch nutzen wir – nur nach deiner Einwilligung – Google
+          Spam und Missbrauch nutzen wir - nur nach deiner Einwilligung - Google
           reCAPTCHA. Anbieter ist die Google Ireland Limited, Gordon House,
           Barrow Street, Dublin 4, Irland.
         </p>
@@ -456,8 +456,8 @@ export function PrivacyDe() {
         <p>
           Wenn du unser Profil besuchst oder mit uns interagierst (z. B.
           folgen, liken, kommentieren, Direktnachrichten), verarbeitet Meta
-          personenbezogene Daten – u. a. IP-Adresse, Geräte- und
-          Browserinformationen sowie dein Nutzungsverhalten – und setzt dazu
+          personenbezogene Daten - u. a. IP-Adresse, Geräte- und
+          Browserinformationen sowie dein Nutzungsverhalten - und setzt dazu
           Cookies oder ähnliche Technologien ein, teilweise auch dann, wenn du
           kein Instagram-Konto hast oder nicht eingeloggt bist. Eine
           Übermittlung in die USA an die Meta Platforms, Inc. ist möglich; Meta
@@ -476,8 +476,8 @@ export function PrivacyDe() {
           Zugriff.
         </p>
         <p>
-          Inhalte, die du uns selbst schickst – etwa Kommentare oder
-          Direktnachrichten –, verarbeiten wir, um dir zu antworten.
+          Inhalte, die du uns selbst schickst - etwa Kommentare oder
+          Direktnachrichten -, verarbeiten wir, um dir zu antworten.
         </p>
         <p>
           Rechtsgrundlage ist unser berechtigtes Interesse, GASTZILLA bekannt

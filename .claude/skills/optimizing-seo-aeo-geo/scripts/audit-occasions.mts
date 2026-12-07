@@ -5,8 +5,7 @@
 // IDE can't resolve the "@/" alias here.
 // noinspection ES6PreferShortImport
 import { occasionsFor } from "../../../../src/lib/occasions";
-// noinspection ES6PreferShortImport
-import { OCCASION_ICON_VERSIONS } from "../../../../src/lib/occasion-icons";
+import { existsSync } from "node:fs";
 // noinspection ES6PreferShortImport
 import { LOCALES } from "../../../../src/i18n/config";
 
@@ -33,9 +32,9 @@ for (const locale of LOCALES) {
   for (const o of OCCASIONS) {
     if (o.description.length > 160) problems.push(`${tag(o.id)}: Beschreibung ${o.description.length} > 160 Zeichen`);
     if (o.metaTitle.length > 65) problems.push(`${tag(o.id)}: metaTitle ${o.metaTitle.length} Zeichen (wird abgeschnitten)`);
-    if (!OCCASION_ICON_VERSIONS[o.id]) problems.push(`${tag(o.id)}: keine Icon-Version in occasion-icons.ts`);
+    if (!existsSync(`public/icons/occasions/${o.id}.svg`)) problems.push(`${tag(o.id)}: kein Icon public/icons/occasions/${o.id}.svg`);
   }
 }
 
-console.log(problems.length ? problems.join("\n") : `OK – ${occasionsFor("de").length} Anlässe je Sprache (${LOCALES.join(", ")}), keine Doppelungen`);
+console.log(problems.length ? problems.join("\n") : `OK - ${occasionsFor("de").length} Anlässe je Sprache (${LOCALES.join(", ")}), keine Doppelungen`);
 process.exitCode = problems.length ? 1 : 0;

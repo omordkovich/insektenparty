@@ -20,7 +20,7 @@ Where things live and the verified feature list: `project-map.md` (read it befor
 3. **Write answer-first copy (AEO/GEO)** - first sentence of every answer answers the question; then one sentence linking to the GASTZILLA feature. Concrete nouns (Schultüte, Wiesn-Tisch), no fluff. Hedge rules of thumb ("üblich", "meist", "Faustregel") - no invented statistics.
 4. **Truth check** - every feature claim must be in the verified list in `project-map.md`. Not available (tickets, payment, reservations, seat plans, recurring events, guest reminders, occasion-specific designs) → say so honestly in an FAQ instead of hinting.
 5. **Tone** - "du" everywhere; formal "Sie" + no emoji + no party wording for mourning (Trauerfeier) and similar sensitive occasions.
-6. **Icon** (occasions) - monoline style, see `project-map.md` → Icons. Add the Cloudinary version to `src/lib/occasion-icons.ts`.
+6. **Icon** (occasions) - monoline style, see `project-map.md` → Icons. Save it as `public/icons/occasions/<occasion id>.svg` (see `src/lib/occasion-icons.ts`).
 7. **Audit + verify**:
    `npx tsx .claude/skills/optimizing-seo-aeo-geo/scripts/audit-occasions.mts` (must print OK)
    then `npx tsc --noEmit`, `npx eslint src`, `npm test`; load the page on the dev server (title, canonical, one H1, JSON-LD types, mobile 375 px). Retry once if a brand-new `/einladung/<slug>` 404s on the dev server (static params cache).
@@ -30,10 +30,11 @@ Where things live and the verified feature list: `project-map.md` (read it befor
 
 | Rule | Value |
 |---|---|
+| dashes | never long dashes (en/em dash) in any text - always `-` (guarded by `src/no-long-dash.test.ts`) |
 | meta description | ≤ 160 chars, unique |
-| metaTitle | ends with `– GASTZILLA`, ≈ ≤ 60 chars |
+| metaTitle | ends with `- GASTZILLA`, ≈ ≤ 60 chars |
 | H1 | exactly one, contains the main search term |
-| benefits / FAQ per occasion | 3–4 each, titles and questions unique across ALL occasions |
+| benefits / FAQ per occasion | 3-4 each, titles and questions unique across ALL occasions |
 | event pages `/event/*` | always `noindex`, never in sitemap, never disallowed in robots.txt |
 | AI crawlers | never block (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) |
 | new public page | `pageMetadata()`, sitemap entry + date, llms.txt link, JSON-LD, footer/hub link |

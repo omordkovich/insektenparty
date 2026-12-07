@@ -309,7 +309,7 @@ function AnswerMark({ answer }: { answer: VoteAnswer | undefined }) {
   }
   return (
     <span className="text-muted/50" role="img" aria-label={t("passtNicht")}>
-      –
+      -
     </span>
   );
 }

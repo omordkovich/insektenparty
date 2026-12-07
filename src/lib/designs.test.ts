@@ -97,7 +97,7 @@ describe("designsHub", () => {
   for (const locale of LOCALES) {
     it(`fits search result limits (${locale})`, () => {
       const hub = designsHub(locale);
-      expect(hub.metaTitle.endsWith("– GASTZILLA")).toBe(true);
+      expect(hub.metaTitle.endsWith("- GASTZILLA")).toBe(true);
       expect(hub.metaTitle.length).toBeLessThanOrEqual(60);
       expect(hub.description.length).toBeLessThanOrEqual(160);
       expect(hub.title.length).toBeGreaterThan(0);
@@ -129,7 +129,7 @@ for (const locale of LOCALES) {
 
     it("fits search result limits", () => {
       for (const design of designs) {
-        expect(design.metaTitle.endsWith("– GASTZILLA"), design.theme).toBe(true);
+        expect(design.metaTitle.endsWith("- GASTZILLA"), design.theme).toBe(true);
         expect(design.metaTitle.length, design.theme).toBeLessThanOrEqual(60);
         expect(design.metaDescription.length, design.theme).toBeLessThanOrEqual(160);
         expect(design.metaDescription.length, design.theme).toBeGreaterThanOrEqual(70);

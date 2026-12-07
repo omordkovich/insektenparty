@@ -77,7 +77,7 @@ export function buildFeedbackAdminMail(input: {
   const date = input.createdAt.toLocaleString("de-DE", { timeZone: "Europe/Berlin" });
   const meta = [`Name: ${name}`, `Sprache: ${input.language}`, `Eingegangen: ${date}`];
   const text = [
-    "Neue Bewertung – erscheint erst nach Freigabe auf der Startseite.",
+    "Neue Bewertung - erscheint erst nach Freigabe auf der Startseite.",
     "",
     stars(input.rating),
     input.text,
@@ -88,12 +88,12 @@ export function buildFeedbackAdminMail(input: {
     `Löschen: ${input.deleteLink}`,
   ].join("\n");
   const html = layout(
-    paragraph("Neue Bewertung – erscheint erst nach Freigabe auf der Startseite.", "font-weight:bold") +
+    paragraph("Neue Bewertung - erscheint erst nach Freigabe auf der Startseite.", "font-weight:bold") +
       paragraph(stars(input.rating), `font-size:22px;color:${AMBER}`) +
       `<blockquote lang="${input.language}" style="margin:0 0 16px;padding:12px 16px;border-left:4px solid ${GREEN};background:#f4f8f5;line-height:1.5">${escapeHtml(input.text)}</blockquote>` +
       meta.map((line) => paragraph(line, "margin:0 0 4px;font-size:14px;color:#52525b")).join("") +
       `<p style="margin:24px 0 0">${button(input.approveLink, "Posten", GREEN)}${button(input.deleteLink, "Löschen", AMBER)}</p>`,
     "de",
   );
-  return { subject: `Neue Bewertung (★${input.rating}) – bitte prüfen`, text, html };
+  return { subject: `Neue Bewertung (★${input.rating}) - bitte prüfen`, text, html };
 }

@@ -50,7 +50,7 @@ export type Breadcrumb = { name: string; path: string };
 
 const OCCASIONS_HUB_DE: OccasionsHub = {
   title: "Online-Einladungen für jeden Anlass",
-  metaTitle: "Online-Einladungen für jeden Anlass – GASTZILLA",
+  metaTitle: "Online-Einladungen für jeden Anlass - GASTZILLA",
   description:
     "Ob Kindergeburtstag, Hochzeit oder Grillabend: Erstelle kostenlos eine digitale Einladung, teile den Link und sammle alle Zu- und Absagen in einer Gästeliste.",
   intro:
@@ -62,7 +62,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "kids-birthday",
     name: "Kindergeburtstag",
     title: "Einladung zum Kindergeburtstag online erstellen",
-    metaTitle: "Einladung zum Kindergeburtstag online erstellen – GASTZILLA",
+    metaTitle: "Einladung zum Kindergeburtstag online erstellen - GASTZILLA",
     description:
       "Kindergeburtstag-Einladung per Link: Eltern sagen ohne Konto zu, du siehst Bring- und Abholzeiten und Mitbringsel auf einen Blick. Kostenlos & werbefrei.",
     teaser: "Eltern sagen per Link zu, mit Bring- und Abholzeit, Geschwistern und Mitbringseln.",
@@ -126,7 +126,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "kids-playdate",
     name: "Spielverabredung",
     title: "Spielverabredung für Kinder per Link organisieren",
-    metaTitle: "Spielverabredung für Kinder organisieren – GASTZILLA",
+    metaTitle: "Spielverabredung für Kinder organisieren - GASTZILLA",
     description:
       "Spielenachmittag für mehrere Kinder planen: Eltern sagen per Link ohne Konto zu und geben an, wann sie ihr Kind bringen und abholen. Kostenlos & werbefrei.",
     teaser: "Mehrere Kinder, ein Nachmittag: Eltern tragen Bring- und Abholzeit selbst ein.",
@@ -190,7 +190,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "school-start",
     name: "Einschulung & Schulstart",
     title: "Einladung zur Einschulung online erstellen",
-    metaTitle: "Einladung zur Einschulung online erstellen – GASTZILLA",
+    metaTitle: "Einladung zur Einschulung online erstellen - GASTZILLA",
     description:
       "Einschulungsfeier oder Treffen zum neuen Schuljahr: Familie und Freunde sagen per Link ohne Konto zu und tragen ein, was sie mitbringen. Kostenlos & werbefrei.",
     teaser: "Einschulungsfeier oder Treffen zum Schuljahresstart: wer kommt zur Feier nach der Schule?",
@@ -254,7 +254,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "school-events",
     name: "Kita- & Schulfeste",
     title: "Kita- und Schulfeste organisieren: Anmeldung per Link",
-    metaTitle: "Kita- & Schulfeste organisieren – GASTZILLA",
+    metaTitle: "Kita- & Schulfeste organisieren - GASTZILLA",
     description:
       "Abschiedsfeier, Sommerfest, Laternenfest oder Tag der offenen Tür: Familien melden sich per Link ohne Konto an und tragen ein, was sie mitbringen.",
     teaser: "Abschiedsfeier, Sommerfest, Laternenfest oder Tag der offenen Tür: Anmeldungen und Kuchenbuffet über einen Link.",
@@ -318,7 +318,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "graduation",
     name: "Abifeier & Abiball",
     title: "Abifeier, Abiball oder Abigag: gemeinsam planen per Link",
-    metaTitle: "Abifeier, Abiball & Abigag planen – GASTZILLA",
+    metaTitle: "Abifeier, Abiball & Abigag planen - GASTZILLA",
     description:
       "Abiball, Abifeier, Abigag oder Abschlussfeier: Mitschüler, Familien und Lehrkräfte sagen per Link ohne Konto zu und tragen ihre Gäste mit ein. Kostenlos.",
     teaser: "Abiball, Abigag oder Abschlussfeier: wer kommt, mit wie vielen Gästen, und wer hilft mit?",
@@ -382,7 +382,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "birthday",
     name: "Geburtstag",
     title: "Geburtstagseinladung online erstellen",
-    metaTitle: "Geburtstagseinladung online erstellen – GASTZILLA",
+    metaTitle: "Geburtstagseinladung online erstellen - GASTZILLA",
     description:
       "Geburtstagseinladung per Link zum 18., 30. oder 50.: Gäste sagen ohne Konto zu, bringen Begleitung mit und schreiben dir eine Nachricht. Kostenlos & werbefrei.",
     teaser: "Ob 18., 30. oder 60. Geburtstag: Zusagen, Begleitung und Glückwünsche in einer Liste.",
@@ -446,7 +446,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "wedding",
     name: "Hochzeit",
     title: "Hochzeitseinladung mit Gästeliste online erstellen",
-    metaTitle: "Hochzeitseinladung online erstellen – GASTZILLA",
+    metaTitle: "Hochzeitseinladung online erstellen - GASTZILLA",
     description:
       "Digitale Hochzeitseinladung mit Gästeliste: Gäste sagen per Link zu, tragen Begleitung mit Namen ein und schreiben dir eine Nachricht. Kostenlos & werbefrei.",
     teaser: "Zusagen mit Begleitung, Namen und persönlicher Nachricht, alles in einer Liste.",
@@ -510,7 +510,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "bachelor-party",
     name: "Junggesellenabschied",
     title: "Junggesellenabschied planen: Einladung per Link",
-    metaTitle: "Junggesellenabschied planen: Einladung per Link – GASTZILLA",
+    metaTitle: "Junggesellenabschied planen: Einladung per Link - GASTZILLA",
     description:
       "Junggesellen- oder Junggesellinnenabschied planen: Freunde sagen per Link ohne Konto zu, für den JGA-Abend oder das ganze Wochenende. Kostenlos & werbefrei.",
     teaser: "JGA-Abend oder -Wochenende: wer ist dabei, wer kümmert sich um Shirts, Spiele und Bollerwagen?",
@@ -574,7 +574,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "baby-shower",
     name: "Babyparty & Gender Reveal",
     title: "Babyparty oder Gender Reveal Party: Einladung online erstellen",
-    metaTitle: "Babyparty & Gender Reveal planen – GASTZILLA",
+    metaTitle: "Babyparty & Gender Reveal planen - GASTZILLA",
     description:
       "Babyparty, Baby Shower oder Gender Reveal: Gäste sagen per Link ohne Konto zu, stimmen Geschenke ab und geben ihren Tipp ab. Kostenlos & werbefrei.",
     teaser: "Baby Shower oder Gender Reveal: Zusagen, Geschenke abstimmen und Tipps sammeln über einen Link.",
@@ -634,7 +634,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "christening",
     name: "Taufe & Kommunion",
     title: "Taufe, Kommunion oder Konfirmation: Einladung online erstellen",
-    metaTitle: "Taufe, Kommunion & Konfirmation planen – GASTZILLA",
+    metaTitle: "Taufe, Kommunion & Konfirmation planen - GASTZILLA",
     description:
       "Taufe, Kommunion, Konfirmation, Firmung oder Jugendweihe: Familie und Paten sagen per Link ohne Konto zu und tragen Begleitung mit ein. Kostenlos & werbefrei.",
     teaser: "Taufe, Kommunion, Konfirmation oder Jugendweihe: wer kommt zum Gottesdienst, wer zur Feier?",
@@ -698,7 +698,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "funeral",
     name: "Trauerfeier & Beerdigung",
     title: "Trauerfeier, Beerdigung oder Gedenkfeier: Einladung online erstellen",
-    metaTitle: "Einladung zur Trauerfeier & Beerdigung online – GASTZILLA",
+    metaTitle: "Einladung zur Trauerfeier & Beerdigung online - GASTZILLA",
     description:
       "Trauerfeier, Beerdigung, Urnenbeisetzung oder Trauerkaffee: Angehörige und Freunde geben per Link Bescheid, ob sie kommen, auf Wunsch mit Passwort geschützt.",
     teaser: "Trauerfeier, Beisetzung oder Trauerkaffee: in Ruhe wissen, wer kommt.",
@@ -760,7 +760,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "company-party",
     name: "Firmenfeier",
     title: "Einladung zur Firmenfeier online erstellen",
-    metaTitle: "Einladung zur Firmenfeier online erstellen – GASTZILLA",
+    metaTitle: "Einladung zur Firmenfeier online erstellen - GASTZILLA",
     description:
       "Einladung zur Weihnachtsfeier oder zum Sommerfest per Link: Kollegen sagen ohne Konto zu, du siehst alle Zusagen auf einen Blick. Werbefrei, Daten in der EU.",
     teaser: "Weihnachtsfeier, Sommerfest oder Teamevent: Zusagen der Kollegen ohne Umfrage-Chaos.",
@@ -824,7 +824,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "barbecue",
     name: "Grillparty & Gartenfest",
     title: "Einladung zur Grillparty online erstellen",
-    metaTitle: "Einladung zur Grillparty online erstellen – GASTZILLA",
+    metaTitle: "Einladung zur Grillparty online erstellen - GASTZILLA",
     description:
       "Grillparty oder Gartenfest per Link planen: Gäste sagen ohne Konto zu und tragen ein, was sie mitbringen: Salat, Fleisch oder Getränke. Kostenlos & werbefrei.",
     teaser: "Gäste tragen ein, was sie mitbringen: Salat, Grillgut oder Getränke.",
@@ -883,7 +883,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "carnival-party",
     name: "Karneval",
     title: "Karnevalsparty oder Karnevalssitzung: Einladung online erstellen",
-    metaTitle: "Karnevalsparty & Karnevalssitzung planen – GASTZILLA",
+    metaTitle: "Karnevalsparty & Karnevalssitzung planen - GASTZILLA",
     description:
       "Karnevalsparty, Sitzung, Weiberfastnacht oder Elfter im Elften: Gäste sagen per Link ohne Konto zu, verraten ihr Kostüm und tragen ein, was sie mitbringen.",
     teaser: "Party, Sitzung, Elfter im Elften oder Rosenmontag: Zusagen, Kostüme und Mitbringsel über einen Link.",
@@ -941,7 +941,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "oktoberfest",
     name: "Oktoberfest",
     title: "Oktoberfest-Party oder Wiesn-Besuch: Einladung online erstellen",
-    metaTitle: "Oktoberfest-Party & Wiesn-Besuch planen – GASTZILLA",
+    metaTitle: "Oktoberfest-Party & Wiesn-Besuch planen - GASTZILLA",
     description:
       "Oktoberfest-Party zu Hause oder gemeinsam auf die Wiesn: Gäste sagen per Link ohne Konto zu, und du weißt, für wie viele du im Festzelt reservieren musst.",
     teaser: "Oktoberfest-Party zu Hause oder gemeinsam auf die Wiesn: Zusagen, Brezn und Treffpunkt über einen Link.",
@@ -1001,7 +1001,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "halloween-party",
     name: "Halloweenparty",
     title: "Einladung zur Halloweenparty online erstellen",
-    metaTitle: "Einladung zur Halloweenparty online erstellen – GASTZILLA",
+    metaTitle: "Einladung zur Halloweenparty online erstellen - GASTZILLA",
     description:
       "Halloweenparty per Link organisieren: Gäste sagen ohne Konto zu, verraten ihr Kostüm und tragen ein, welche Snacks sie mitbringen. Kostenlos & werbefrei.",
     teaser: "Zusagen, Kostüm-Verrat und Grusel-Snacks: alles über einen Link.",
@@ -1060,7 +1060,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "advent-party",
     name: "Advent & Weihnachtsmarkt",
     title: "Adventsfeier, Glühweinabend oder Weihnachtsmarkt: per Link einladen",
-    metaTitle: "Adventsfeier & Weihnachtsmarkt gemeinsam planen – GASTZILLA",
+    metaTitle: "Adventsfeier & Weihnachtsmarkt gemeinsam planen - GASTZILLA",
     description:
       "Adventsfeier, Glühweinabend oder gemeinsam auf den Weihnachtsmarkt: Gäste sagen per Link ohne Konto zu und geben an, wann sie kommen. Kostenlos & werbefrei.",
     teaser: "Adventskaffee, Glühwein am Feuer oder Weihnachtsmarkt: wer kommt wann und wer bringt was mit?",
@@ -1119,7 +1119,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "family-celebration",
     name: "Familienfest & Feiertage",
     title: "Familienfest oder Feiertag: Einladung online erstellen",
-    metaTitle: "Familienfest & Feiertage gemeinsam planen – GASTZILLA",
+    metaTitle: "Familienfest & Feiertage gemeinsam planen - GASTZILLA",
     description:
       "Weihnachten, Ostern, Iftar, Zuckerfest, Chanukka oder Thanksgiving: Familie und Freunde sagen per Link ohne Konto zu und tragen ein, was sie mitbringen.",
     teaser: "Weihnachten, Ostern, Iftar, Chanukka, Thanksgiving & Co.: wer kommt und wer bringt welches Gericht mit?",
@@ -1183,7 +1183,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "new-years-eve",
     name: "Silvester",
     title: "Einladung zur Silvesterparty online erstellen",
-    metaTitle: "Einladung zur Silvesterparty online erstellen – GASTZILLA",
+    metaTitle: "Einladung zur Silvesterparty online erstellen - GASTZILLA",
     description:
       "Silvesterparty per Link planen: Gäste sagen ohne Konto zu, geben an, wann sie kommen und bis wann sie bleiben, und was sie mitbringen. Kostenlos & werbefrei.",
     teaser: "Wer feiert mit, wer bringt Raclette-Käse und wer bleibt bis zum Neujahrsfrühstück?",
@@ -1243,7 +1243,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "theme-party",
     name: "Mottoparty",
     title: "Einladung zur Mottoparty online erstellen",
-    metaTitle: "Einladung zur Mottoparty online erstellen – GASTZILLA",
+    metaTitle: "Einladung zur Mottoparty online erstellen - GASTZILLA",
     description:
       "Mottoparty per Link organisieren: Gäste sagen ohne Konto zu, verraten ihr Outfit per Nachricht und tragen ein, was sie mitbringen. Kostenlos & werbefrei.",
     teaser: "80er, Bad Taste oder Hawaii: Zusagen, Outfit-Verrat und Mitbringsel über einen Link.",
@@ -1298,7 +1298,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "group-travel",
     name: "Gruppenreise & Vereinsfahrt",
     title: "Gruppenreise oder Vereinsfahrt organisieren: Anmeldung per Link",
-    metaTitle: "Gruppenreise & Vereinsfahrt organisieren – GASTZILLA",
+    metaTitle: "Gruppenreise & Vereinsfahrt organisieren - GASTZILLA",
     description:
       "Mit dem Bus nach Paris oder Amsterdam, Wochenendtour oder Vereinsfahrt: Teilnehmer melden sich per Link ohne Konto an, mit Begleitung. Kostenlos & werbefrei.",
     teaser: "Busfahrt nach Paris, Wochenendtour oder Vereinsfahrt: Anmeldungen mit Begleitung in einer Liste.",
@@ -1362,7 +1362,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "culture-outing",
     name: "Kultur",
     title: "Kino, Theater, Oper oder Museum: gemeinsamen Besuch per Link planen",
-    metaTitle: "Kino, Theater, Oper & Museum gemeinsam planen – GASTZILLA",
+    metaTitle: "Kino, Theater, Oper & Museum gemeinsam planen - GASTZILLA",
     description:
       "Kino, Theater, Oper, Museum, Konzert oder Stadion: Lade per Link ein, alle sagen ohne Konto zu, und du weißt, wie viele Karten du brauchst. Kostenlos.",
     teaser: "Kino, Theater, Oper, Museum oder Konzert: sehen, wer mitkommt und wie viele Karten nötig sind.",
@@ -1422,7 +1422,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "rehearsal",
     name: "Proben & Auftritte",
     title: "Bandprobe, Chorprobe oder Auftritt: Zusagen per Link sammeln",
-    metaTitle: "Bandprobe, Chorprobe & Auftritt planen – GASTZILLA",
+    metaTitle: "Bandprobe, Chorprobe & Auftritt planen - GASTZILLA",
     description:
       "Bandprobe, Orchester- oder Chorprobe, Probenwochenende oder Auftritt: Musiker sagen per Link ohne Konto zu, und du siehst, wer dabei ist. Kostenlos.",
     teaser: "Band-, Orchester- oder Chorprobe, Probenwochenende oder Auftritt: wer ist dabei, wer bringt was mit?",
@@ -1481,7 +1481,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "going-out",
     name: "Ausgehen",
     title: "Restaurant, Bar, Club oder Escape Room: gemeinsam ausgehen per Link planen",
-    metaTitle: "Restaurant, Bar, Club & Escape Room planen – GASTZILLA",
+    metaTitle: "Restaurant, Bar, Club & Escape Room planen - GASTZILLA",
     description:
       "Restaurant, Bar, Club, Bowling oder Escape Room: Lade per Link ein, alle sagen ohne Konto zu, und du weißt, für wie viele du reservieren oder buchen musst.",
     teaser: "Restaurant, Cocktailbar, Stammkneipe, Club, Bowling oder Escape Room: sehen, wer dabei ist.",
@@ -1541,7 +1541,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "sports-together",
     name: "Sport zusammen",
     title: "Gemeinsam Sport machen: Laufen, Klettern, Fußball & Co. per Link organisieren",
-    metaTitle: "Gemeinsam Sport machen: Laufen, Klettern & Co. – GASTZILLA",
+    metaTitle: "Gemeinsam Sport machen: Laufen, Klettern & Co. - GASTZILLA",
     description:
       "Lauftreff, Klettern, Fußball, Hockey oder Snowboardtour: Lade per Link ein, alle sagen ohne Konto zu, und du siehst sofort, ob genug zusammenkommen.",
     teaser: "Lauftreff, Klettern, Fußball, Hockey oder ab in die Berge: sehen, ob genug Leute zusammenkommen.",
@@ -1604,7 +1604,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "tabletop-night",
     name: "Tabletop & Brettspiele",
     title: "Tabletop- und Brettspielabend per Link organisieren",
-    metaTitle: "Tabletop- und Brettspielabend organisieren – GASTZILLA",
+    metaTitle: "Tabletop- und Brettspielabend organisieren - GASTZILLA",
     description:
       "Brettspielabend, Pen & Paper oder Tabletop-Runde: Mitspieler sagen per Link ohne Konto zu und tragen ein, welche Spiele sie mitbringen. Kostenlos & werbefrei.",
     teaser: "Brettspiele, Pen & Paper oder Tabletop: wer spielt mit und wer bringt welches Spiel mit?",
@@ -1668,7 +1668,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "gaming-night",
     name: "Gaming & LAN-Party",
     title: "Gamingabend oder LAN-Party per Link organisieren",
-    metaTitle: "Gamingabend oder LAN-Party organisieren – GASTZILLA",
+    metaTitle: "Gamingabend oder LAN-Party organisieren - GASTZILLA",
     description:
       "Konsolenabend oder LAN-Party: Mitspieler sagen per Link ohne Konto zu und tragen ein, wer Konsole, Controller oder Snacks mitbringt. Kostenlos & werbefrei.",
     teaser: "Konsolenabend oder LAN-Party: wer zockt mit und wer bringt Controller und Kabel?",
@@ -1732,7 +1732,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     id: "date-poll",
     name: "Termin abstimmen",
     title: "Termin abstimmen und einladen: Terminumfrage per Link",
-    metaTitle: "Termin abstimmen: Terminumfrage & Einladung per Link – GASTZILLA",
+    metaTitle: "Termin abstimmen: Terminumfrage & Einladung per Link - GASTZILLA",
     description:
       "Gemeinsamen Termin finden: bis zu 4 Vorschläge, Gäste stimmen per Link ohne Konto ab. Termin festlegen und allen per WhatsApp & Co. mitteilen.",
     teaser: "Noch kein Datum? Gäste stimmen per Link ab, welcher Termin passt, danach sagen sie direkt zu.",

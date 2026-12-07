@@ -135,7 +135,7 @@ function dateParts(date: string, locale: Locale) {
 
 // Label for the event's date: a single day as before ("Freitag, 4. September
 // 2026"); a range compactly, naming month/year only where they differ:
-// "Fr. 4. – So. 6. September 2026", "Fri 30 October – Sun 1 November 2026".
+// "Fr. 4. - So. 6. September 2026", "Fri 30 October - Sun 1 November 2026".
 export function formatDateRangeLabel(start: string | null, end: string | null, locale: Locale): string {
   if (!start) return "";
   if (!end || end === start) return formatDateLabel(start, locale);
@@ -144,9 +144,9 @@ export function formatDateRangeLabel(start: string | null, end: string | null, l
   const b = dateParts(end, locale);
   const endText = `${b.weekday} ${b.day} ${b.month} ${b.year}`;
 
-  if (a.year !== b.year) return `${a.weekday} ${a.day} ${a.month} ${a.year} – ${endText}`;
-  if (a.month !== b.month) return `${a.weekday} ${a.day} ${a.month} – ${endText}`;
-  return `${a.weekday} ${a.day} – ${endText}`;
+  if (a.year !== b.year) return `${a.weekday} ${a.day} ${a.month} ${a.year} - ${endText}`;
+  if (a.month !== b.month) return `${a.weekday} ${a.day} ${a.month} - ${endText}`;
+  return `${a.weekday} ${a.day} - ${endText}`;
 }
 
 const createdDateFormatter = formatterCache({
@@ -166,12 +166,12 @@ export function formatCreatedDate(date: Date, locale: Locale): string {
 
 const TIME_LABEL: Record<Locale, { range: (start: string, end: string) => string; from: (start: string) => string }> = {
   de: { range: (start, end) => `${start} - ${end} Uhr`, from: (start) => `ab ${start} Uhr` },
-  en: { range: (start, end) => `${start} – ${end}`, from: (start) => `from ${start}` },
-  ru: { range: (start, end) => `${start}–${end}`, from: (start) => `с ${start}` },
+  en: { range: (start, end) => `${start} - ${end}`, from: (start) => `from ${start}` },
+  ru: { range: (start, end) => `${start}-${end}`, from: (start) => `с ${start}` },
 };
 
 // Formats the event's start/end times into the human-readable label shown
-// on the event page, e.g. "09:30 - 12:00 Uhr" / "09:30 – 12:00", or "ab
+// on the event page, e.g. "09:30 - 12:00 Uhr" / "09:30 - 12:00", or "ab
 // 09:30 Uhr" / "from 09:30" when no end time is set.
 export function formatTimeLabel(startTime: string | null, endTime: string | null, locale: Locale): string {
   if (!startTime) return "";

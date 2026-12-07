@@ -123,7 +123,7 @@ export function Hero({ config, eventId, isOwner, dateSettings, announcement, unl
           <div>
             <dt className="text-xs font-bold uppercase tracking-wide text-leaf">{t("uhrzeit")}</dt>
             <dd className="mt-1 font-semibold">
-              {dateFixed ? config.timeLabel : <span className="text-muted">–</span>}
+              {dateFixed ? config.timeLabel : <span className="text-muted">-</span>}
             </dd>
           </div>
           <div>

@@ -10,7 +10,7 @@ const UPDATED = "2026-11-20";
 export const DESIGNS_DE: DesignContent[] = [
   {
     theme: "weiss",
-    metaTitle: "Einladung im weißen Design, kostenlos – GASTZILLA",
+    metaTitle: "Einladung im weißen Design, kostenlos - GASTZILLA",
     metaDescription:
       "Schlichtes Weiß mit hellgrauem Verlauf und dunkler Schrift: das kostenlose Farbdesign für Hochzeit, Taufe, Trauerfeier und Familienfest.",
     title: "Weiß: schlichtes, kostenloses Design für deine Einladung",
@@ -22,7 +22,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "schwarz",
-    metaTitle: "Einladung im schwarzen Design, kostenlos – GASTZILLA",
+    metaTitle: "Einladung im schwarzen Design, kostenlos - GASTZILLA",
     metaDescription:
       "Tiefes Schwarz mit heller Schrift: das kostenlose Farbdesign für Trauerfeier, Silvester, Halloween und die elegante Firmenfeier.",
     title: "Schwarz: elegantes, kostenloses Design für deine Einladung",
@@ -34,7 +34,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "gruen",
-    metaTitle: "Einladung im grünen Design, kostenlos – GASTZILLA",
+    metaTitle: "Einladung im grünen Design, kostenlos - GASTZILLA",
     metaDescription:
       "Tiefes Waldgrün mit mintfarbenen Akzenten: das kostenlose Farbdesign für Grillparty, Sport, Gruppenreise und Familienfest im Grünen.",
     title: "Grün: frisches, kostenloses Design für deine Einladung",
@@ -46,7 +46,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "blau",
-    metaTitle: "Einladung im blauen Design, kostenlos – GASTZILLA",
+    metaTitle: "Einladung im blauen Design, kostenlos - GASTZILLA",
     metaDescription:
       "Nachtblau mit hellblauen Akzenten: das kostenlose Farbdesign für Oktoberfest, Gruppenreise, Kulturabend und Proben.",
     title: "Blau: ruhiges, kostenloses Design für deine Einladung",
@@ -58,7 +58,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "rot",
-    metaTitle: "Einladung im roten Design, kostenlos – GASTZILLA",
+    metaTitle: "Einladung im roten Design, kostenlos - GASTZILLA",
     metaDescription:
       "Dunkles Weinrot mit korallroten Akzenten: das kostenlose Farbdesign für Adventsfeier, Karneval, Ausgehabend und Geburtstag.",
     title: "Rot: kräftiges, kostenloses Design für deine Einladung",
@@ -70,7 +70,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "pink",
-    metaTitle: "Einladung im pinken Design, kostenlos – GASTZILLA",
+    metaTitle: "Einladung im pinken Design, kostenlos - GASTZILLA",
     metaDescription:
       "Zartrosa bis Knallpink mit dunkler Schrift: das kostenlose Farbdesign für Babyparty, Junggesellinnenabschied und Geburtstag.",
     title: "Pink: fröhliches, kostenloses Design für deine Einladung",
@@ -82,7 +82,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "orange",
-    metaTitle: "Einladung im orangen Design, kostenlos – GASTZILLA",
+    metaTitle: "Einladung im orangen Design, kostenlos - GASTZILLA",
     metaDescription:
       "Leuchtendes Orange bis Rostbraun mit heller Schrift: das kostenlose Farbdesign für Halloween, Grillparty, Schulfest und Spielverabredung.",
     title: "Orange: leuchtendes, kostenloses Design für deine Einladung",
@@ -94,7 +94,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "gelb",
-    metaTitle: "Einladung im gelben Design, kostenlos – GASTZILLA",
+    metaTitle: "Einladung im gelben Design, kostenlos - GASTZILLA",
     metaDescription:
       "Sonnengelb bis Goldgelb mit dunkelbrauner Schrift: das kostenlose Farbdesign für Kindergeburtstag, Einschulung, Spielverabredung und Grillfest.",
     title: "Gelb: sonniges, kostenloses Design für deine Einladung",
@@ -106,7 +106,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "ballons",
-    metaTitle: "Einladung im Ballon-Design – GASTZILLA",
+    metaTitle: "Einladung im Ballon-Design - GASTZILLA",
     metaDescription:
       "Online-Einladung mit Ballongirlanden in Gold, Schwarz und Weiß, elegant für runde Geburtstage, Silvester und Firmenfeiern. Gäste sagen per Link zu.",
     title: "Ballons: elegantes Design für deine Geburtstagseinladung",
@@ -118,7 +118,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "foam",
-    metaTitle: "Einladung im Schaumparty-Design – GASTZILLA",
+    metaTitle: "Einladung im Schaumparty-Design - GASTZILLA",
     metaDescription:
       "Gummiente, weiße Schaumberge und Seifenblasen: das Schaumparty-Design für Kindergeburtstag, Poolparty oder Mottoparty. Gäste sagen per Link zu.",
     title: "Schaumparty: fröhliches Design für deine Party-Einladung",
@@ -130,7 +130,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "halloweenclay",
-    metaTitle: "Halloween-Einladung im Knete-Look – GASTZILLA",
+    metaTitle: "Halloween-Einladung im Knete-Look - GASTZILLA",
     metaDescription:
       "Kürbis, Geister und Spukbäume wie aus Knete: das Design für eine lustig-gruselige Halloween-Einladung, für Kinder und Erwachsene.",
     title: "Halloween-Knete: lustiges Design für deine Halloween-Einladung",
@@ -142,7 +142,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "halloweengraveyard",
-    metaTitle: "Halloween-Einladung im Friedhof-Design – GASTZILLA",
+    metaTitle: "Halloween-Einladung im Friedhof-Design - GASTZILLA",
     metaDescription:
       "Glühender Kürbis, Ruinen, Laterne und Fledermäuse: das düstere Friedhof-Design für deine Halloween-Party-Einladung für Erwachsene.",
     title: "Halloween-Friedhof: düsteres Design für deine Halloween-Einladung",
@@ -154,7 +154,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "halloweenkids",
-    metaTitle: "Halloween-Einladung für Kinder – GASTZILLA",
+    metaTitle: "Halloween-Einladung für Kinder - GASTZILLA",
     metaDescription:
       "Süße Aquarell-Geister mit Hexenhut und Laterne, Kürbis und Hexenhaus: das Design für die Halloween-Einladung zum Kindergeburtstag.",
     title: "Halloween für Kinder: niedliches Design für die Kinder-Halloweenparty",
@@ -166,7 +166,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "christmaskids",
-    metaTitle: "Weihnachtseinladung für Kinder mit Engeln – GASTZILLA",
+    metaTitle: "Weihnachtseinladung für Kinder mit Engeln - GASTZILLA",
     metaDescription:
       "Stern von Bethlehem, Krippe im Schnee und musizierende Engel in Aquarell: das Design für Krippenspiel, Weihnachtsfeier und Adventstreffen.",
     title: "Weihnachten für Kinder: Design mit Krippe und Engeln",
@@ -178,7 +178,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "christmassnow",
-    metaTitle: "Weihnachtseinladung im Schnee-Design – GASTZILLA",
+    metaTitle: "Weihnachtseinladung im Schnee-Design - GASTZILLA",
     metaDescription:
       "Schneekugel, verschneite Häuser, Tannenbaum und Schneeflocken: das winterliche Design für Weihnachtsfeier, Glühweinabend und Adventsfest.",
     title: "Weihnachtsschnee: winterliches Design für deine Weihnachtseinladung",
@@ -190,7 +190,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "artdeco",
-    metaTitle: "Einladung 20er Jahre im Art-déco-Design – GASTZILLA",
+    metaTitle: "Einladung 20er Jahre im Art-déco-Design - GASTZILLA",
     metaDescription:
       "Schwarz, Gold und Smaragdgrün im Stil der 20er Jahre: Pfauenfeder, Muschelfächer, Sektschale. Für Gatsby-Party, Silvester und Hochzeit.",
     title: "Art déco: Design für deine Einladung zur 20er-Jahre-Party",
@@ -202,7 +202,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "disco",
-    metaTitle: "Einladung zur Disco-Party im 80er-Look – GASTZILLA",
+    metaTitle: "Einladung zur Disco-Party im 80er-Look - GASTZILLA",
     metaDescription:
       "Discokugel, Kassette, Neon-Sonnenbrille und Rollschuhe: das bunte Retro-Design für deine 80er- oder 90er-Party, Geburtstag oder Abifeier.",
     title: "Disco: Neon-Design für deine 80er- und 90er-Party-Einladung",
@@ -214,7 +214,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "hippie",
-    metaTitle: "Einladung zur Hippie-Party im 70er-Stil – GASTZILLA",
+    metaTitle: "Einladung zur Hippie-Party im 70er-Stil - GASTZILLA",
     metaDescription:
       "Peace-Zeichen aus Blumen, VW-Bus, Gitarre, Blumen und Schmetterling in warmen 70er-Farben: das Design für Hippie-Party und Flower-Power-Geburtstag.",
     title: "Hippie: Flower-Power-Design für deine Mottoparty-Einladung",
@@ -226,7 +226,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "newyear",
-    metaTitle: "Silvester-Einladung mit Feuerwerk – GASTZILLA",
+    metaTitle: "Silvester-Einladung mit Feuerwerk - GASTZILLA",
     metaDescription:
       "Goldenes Feuerwerk, Sektflaschen im Kühler und knallende Korken: das Design für deine Silvesterparty-Einladung. Gäste sagen per Link zu.",
     title: "Silvester: Design mit Feuerwerk für deine Silvesterparty-Einladung",
@@ -238,7 +238,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "birthdaypresents",
-    metaTitle: "Geburtstagseinladung mit Torte und Geschenken – GASTZILLA",
+    metaTitle: "Geburtstagseinladung mit Torte und Geschenken - GASTZILLA",
     metaDescription:
       "Bunte Torte mit Kerzen, Geschenkberge und Luftschlangen: das fröhliche Design für deine Geburtstagseinladung, für Kinder und Erwachsene.",
     title: "Geburtstagsgeschenke: buntes Design für deine Geburtstagseinladung",
@@ -250,7 +250,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "birthdayprincess",
-    metaTitle: "Prinzessin-Einladung zum Kindergeburtstag – GASTZILLA",
+    metaTitle: "Prinzessin-Einladung zum Kindergeburtstag - GASTZILLA",
     metaDescription:
       "Rosa Torte, Ballons, Geschenke in Rosa und Flieder und eine goldene Krone: das Prinzessinnen-Design für die Einladung zum Kindergeburtstag.",
     title: "Prinzessin: Design für die Einladung zum Prinzessinnen-Geburtstag",
@@ -262,7 +262,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "penandpaper",
-    metaTitle: "Einladung zum Rollenspielabend – GASTZILLA",
+    metaTitle: "Einladung zum Rollenspielabend - GASTZILLA",
     metaDescription:
       "Leuchtendes Zauberbuch, Burgruine, Drache und rote W20-Würfel: das Fantasy-Design für deine Pen-&-Paper-Runde oder den Spieleabend.",
     title: "Rollenspiel: Fantasy-Design für deine Pen-&-Paper-Einladung",
@@ -274,7 +274,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "magic",
-    metaTitle: "Einladung zur Zauberparty – GASTZILLA",
+    metaTitle: "Einladung zur Zauberparty - GASTZILLA",
     metaDescription:
       "Brodelnder Zauberkessel, Zauberschloss mit Eule und fliegende Besen: das Design für Zauberer-Kindergeburtstag und magische Mottoparty.",
     title: "Zauberei: Design für deine Einladung zur Zaubererparty",
@@ -286,7 +286,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "pirates",
-    metaTitle: "Einladung zur Piratenparty – GASTZILLA",
+    metaTitle: "Einladung zur Piratenparty - GASTZILLA",
     metaDescription:
       "Totenkopf mit Augenklappe, Piratenschiff, Schatzinsel und Papageien: das abenteuerliche Design für Piratenparty, Geburtstag und JGA.",
     title: "Piraten: abenteuerliches Design für deine Piratenparty-Einladung",
@@ -298,7 +298,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "pirateskids",
-    metaTitle: "Piraten-Einladung zum Kindergeburtstag – GASTZILLA",
+    metaTitle: "Piraten-Einladung zum Kindergeburtstag - GASTZILLA",
     metaDescription:
       "Piratenhut, Schatzinsel, Fernrohr und Flaschenpost in Aquarell: das freundliche Piraten-Design für die Einladung zum Kindergeburtstag.",
     title: "Piraten für Kinder: Design für den Piraten-Kindergeburtstag",
@@ -310,7 +310,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "teddy",
-    metaTitle: "Einladung im Teddybär-Design – GASTZILLA",
+    metaTitle: "Einladung im Teddybär-Design - GASTZILLA",
     metaDescription:
       "Teddy mit Schleife, Kuscheltiere, Stern- und Mondkissen: das sanfte Design für Babyparty, Taufe und den ersten Kindergeburtstag.",
     title: "Teddybär: kuscheliges Design für Babyparty und Kindergeburtstag",
@@ -322,7 +322,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "cinema",
-    metaTitle: "Einladung zum Filmabend im Kino-Design – GASTZILLA",
+    metaTitle: "Einladung zum Filmabend im Kino-Design - GASTZILLA",
     metaDescription:
       "Filmrolle, Projektor, rote Kinosessel und Popcorn: das Kino-Design für Filmabend, Kinobesuch mit Freunden, Geburtstag oder Oscar-Party.",
     title: "Kino: Design für deine Einladung zum Filmabend",
@@ -334,7 +334,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "tarot",
-    metaTitle: "Einladung im Tarot-Design mit Kristallkugel – GASTZILLA",
+    metaTitle: "Einladung im Tarot-Design mit Kristallkugel - GASTZILLA",
     metaDescription:
       "Kristallkugel, Wahrsagertisch mit Kerzen und Tarotkarten in Nachtblau und Gold: das mystische Design für Mottoparty, Halloween und JGA.",
     title: "Tarot: mystisches Design für deine Mottoparty-Einladung",
@@ -346,7 +346,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "karnaval",
-    metaTitle: "Karneval-Einladung im Narren-Design – GASTZILLA",
+    metaTitle: "Karneval-Einladung im Narren-Design - GASTZILLA",
     metaDescription:
       "Narrenkappe, bunter Karnevalsumzug, Luftschlangen und Kamelle: das Design für Karnevalsparty, Faschingsfeier und Kita-Fasching.",
     title: "Karneval: buntes Design für deine Einladung zur Karnevalsparty",
@@ -358,7 +358,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "pride",
-    metaTitle: "Einladung im Regenbogen-Design – GASTZILLA",
+    metaTitle: "Einladung im Regenbogen-Design - GASTZILLA",
     metaDescription:
       "Regenbogen-Button, wehende Regenbogenfahnen und Herzen: das Pride-Design für CSD-Party, Pride-Treffen und bunte Geburtstagsfeiern.",
     title: "Pride: Regenbogen-Design für deine Party-Einladung",
@@ -370,7 +370,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "dinosaurier",
-    metaTitle: "Dino-Einladung zum Kindergeburtstag – GASTZILLA",
+    metaTitle: "Dino-Einladung zum Kindergeburtstag - GASTZILLA",
     metaDescription:
       "Dino-Fußspur im Stein, T-Rex im Dschungel, Langhälse am Vulkan und Flugsaurier: das Dinosaurier-Design für den Kindergeburtstag.",
     title: "Dinosaurier: Design für die Einladung zum Dino-Geburtstag",
@@ -382,7 +382,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "weltall",
-    metaTitle: "Weltall-Einladung zum Kindergeburtstag – GASTZILLA",
+    metaTitle: "Weltall-Einladung zum Kindergeburtstag - GASTZILLA",
     metaDescription:
       "Spaceshuttle, Raketenstart, Mond und schwebende Astronauten in Aquarell: das Weltraum-Design für Kindergeburtstag und Mottoparty.",
     title: "Weltall: Design für deine Einladung zur Weltraumparty",
@@ -394,7 +394,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "einschulung",
-    metaTitle: "Einladung zur Einschulung mit Schultüte – GASTZILLA",
+    metaTitle: "Einladung zur Einschulung mit Schultüte - GASTZILLA",
     metaDescription:
       "Schultüte mit Schleife, Waldtiere mit Schulsachen und Vögel in Aquarell: das Design für die Einladung zur Einschulungsfeier.",
     title: "Einschulung: Design für die Einladung zur Einschulungsfeier",
@@ -406,7 +406,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "ninja",
-    metaTitle: "Ninja-Einladung zum Kindergeburtstag – GASTZILLA",
+    metaTitle: "Ninja-Einladung zum Kindergeburtstag - GASTZILLA",
     metaDescription:
       "Yin-Yang, Pagoden unter Kirschblüten und Wurfsterne: das Ninja-Design für den Kindergeburtstag, die Spielverabredung oder das Kampfsport-Treffen.",
     title: "Ninja: Design für die Einladung zum Ninja-Geburtstag",
@@ -418,7 +418,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "fussball",
-    metaTitle: "Fußball-Einladung zum Geburtstag – GASTZILLA",
+    metaTitle: "Fußball-Einladung zum Geburtstag - GASTZILLA",
     metaDescription:
       "Fußball, Spieler und Torwart, Pokal und Fußballschuhe: das Design für Fußball-Kindergeburtstag, Mannschaftsfeier und Public Viewing.",
     title: "Fußball: Design für deine Einladung zum Fußball-Geburtstag",
@@ -430,7 +430,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "toycars",
-    metaTitle: "Einladung im Spielzeugauto-Design – GASTZILLA",
+    metaTitle: "Einladung im Spielzeugauto-Design - GASTZILLA",
     metaDescription:
       "Rotes Rennauto in Flammen, bunte Rennbahnen mit Loopings und brennende Reifen: das Design für den Auto-Kindergeburtstag.",
     title: "Spielzeugautos: Design für die Einladung zum Rennauto-Geburtstag",
@@ -442,7 +442,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "hochzeit",
-    metaTitle: "Hochzeitseinladung mit Brautpaar und Tauben – GASTZILLA",
+    metaTitle: "Hochzeitseinladung mit Brautpaar und Tauben - GASTZILLA",
     metaDescription:
       "Brautpaar auf der Torte, Pfingstrosen, Blumenarrangements und weiße Tauben: das romantische Design für Hochzeit, Polterabend und JGA.",
     title: "Hochzeit: romantisches Design für deine Hochzeitseinladung",
@@ -454,7 +454,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "brettspiele",
-    metaTitle: "Einladung zum Spieleabend im Brettspiel-Design – GASTZILLA",
+    metaTitle: "Einladung zum Spieleabend im Brettspiel-Design - GASTZILLA",
     metaDescription:
       "Spielfiguren in Rot und Blau, Türme aus Brettspielen und Würfel: das Design für Spieleabend, Brettspiel-Treffen und Familienspielenachmittag.",
     title: "Brettspiele: Design für deine Einladung zum Spieleabend",
@@ -466,7 +466,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "bowling",
-    metaTitle: "Einladung zum Bowling im Bowling-Design – GASTZILLA",
+    metaTitle: "Einladung zum Bowling im Bowling-Design - GASTZILLA",
     metaDescription:
       "Schwarze Bowlingkugel, Kugelrücklauf, Bahn und Pins: das Design für Bowlingabend, Firmenevent, Vereinsausflug und Kindergeburtstag.",
     title: "Bowling: Design für deine Einladung zum Bowlingabend",
@@ -478,7 +478,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "hawaii",
-    metaTitle: "Einladung zur Hawaii-Party – GASTZILLA",
+    metaTitle: "Einladung zur Hawaii-Party - GASTZILLA",
     metaDescription:
       "Kokosnuss-Cocktail, Strand mit Palmen und Hula-Tänzerinnen, Frangipani und Hibiskus: das Design für Hawaii-Party, Sommerfest und Grillparty.",
     title: "Hawaii: Sommer-Design für deine Einladung zur Hawaii-Party",
@@ -490,7 +490,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "gaming",
-    metaTitle: "Einladung zum Gaming-Abend im Gaming-Design – GASTZILLA",
+    metaTitle: "Einladung zum Gaming-Abend im Gaming-Design - GASTZILLA",
     metaDescription:
       "Joystick, Arcade-Automat und Controller in Neonlicht: das Gaming-Design für Gaming-Abend, Zocker-Geburtstag und Mottoparty. Gäste sagen per Link zu.",
     title: "Gaming: Design für deine Einladung zum Gaming-Abend",
@@ -502,7 +502,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "kerzenweiss",
-    metaTitle: "Trauerfeier-Einladung: Blumen und Kerzen, Weiß – GASTZILLA",
+    metaTitle: "Trauerfeier-Einladung: Blumen und Kerzen, Weiß - GASTZILLA",
     metaDescription:
       "Ein Kranz aus weißen Rosen, Laternen mit Kerzen, Lilien und Calla: das helle Design für die Einladung zur Trauerfeier und zur Beerdigung.",
     title: "Blumen und Kerzen (Weiß): helles Design für die Einladung zur Trauerfeier",
@@ -514,7 +514,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "kerzenschwarz",
-    metaTitle: "Trauerfeier-Einladung: Rose und Kerzen, Schwarz – GASTZILLA",
+    metaTitle: "Trauerfeier-Einladung: Rose und Kerzen, Schwarz - GASTZILLA",
     metaDescription:
       "Eine schwarze Rose, dunkle Blütenblätter und brennende Kerzen: das dunkle Design für die Einladung zur Trauerfeier und zur Beerdigung.",
     title: "Blumen und Kerzen (Schwarz): dunkles Design für die Einladung zur Trauerfeier",
@@ -526,7 +526,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "pferde",
-    metaTitle: "Einladung zur Reiter-Party im Pferde-Design – GASTZILLA",
+    metaTitle: "Einladung zur Reiter-Party im Pferde-Design - GASTZILLA",
     metaDescription:
       "Reiterhelm, Springreiterin über dem Hindernis, Pferde auf der Weide und Hufeisen: das Pferde-Design für Reiterfest, Geburtstag und Turnier.",
     title: "Pferde: Design für deine Einladung zum Reiterfest",
@@ -538,7 +538,7 @@ export const DESIGNS_DE: DesignContent[] = [
   },
   {
     theme: "natur",
-    metaTitle: "Einladung im Natur-Design mit Pilzen und Farn – GASTZILLA",
+    metaTitle: "Einladung im Natur-Design mit Pilzen und Farn - GASTZILLA",
     metaDescription:
       "Pilze im Moos, Farn und Grün, eine Biene und ein Schmetterling in Aquarell: das Natur-Design für Gartenparty, Grillfest, Hochzeit und Familienfest.",
     title: "Natur: Design für deine Einladung zur Gartenparty",

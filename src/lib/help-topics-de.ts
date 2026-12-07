@@ -9,12 +9,12 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "sign-up",
     question: "Wie registriere ich mich?",
     answer:
-      "Klicke oben auf „Registrieren“. Du kannst dich mit E-Mail-Adresse und Passwort registrieren oder mit „Mit Google fortfahren“. Das Passwort braucht mindestens 10 Zeichen mit Groß- und Kleinbuchstaben, einer Ziffer und einem Sonderzeichen. Bei der Registrierung mit E-Mail bekommst du eine Mail mit einem Bestätigungslink – erst danach ist dein Konto aktiv.",
+      "Klicke oben auf „Registrieren“. Du kannst dich mit E-Mail-Adresse und Passwort registrieren oder mit „Mit Google fortfahren“. Das Passwort braucht mindestens 10 Zeichen mit Groß- und Kleinbuchstaben, einer Ziffer und einem Sonderzeichen. Bei der Registrierung mit E-Mail bekommst du eine Mail mit einem Bestätigungslink - erst danach ist dein Konto aktiv.",
     inCatalog: false,
   },
   {
     id: "sign-in-problems",
-    question: "Ich kann mich nicht anmelden – was tun?",
+    question: "Ich kann mich nicht anmelden - was tun?",
     answer:
       "Prüfe zuerst, ob du deine E-Mail-Adresse über den Link in der Bestätigungsmail bestätigt hast. Der Link ist 1 Stunde gültig; danach wird eine unbestätigte Registrierung automatisch gelöscht, und du registrierst dich einfach neu. Hast du dein Passwort vergessen, klicke beim Login auf „Passwort vergessen?“. Hast du dich mit Google registriert, melde dich mit „Mit Google fortfahren“ an.",
     inCatalog: true,
@@ -44,21 +44,21 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "edit-event",
     question: "Wie bearbeite ich mein Event?",
     answer:
-      "Öffne deine Event-Seite – du findest sie auf der Startseite unter „Meine Events“. Überschrift, Begrüßungstext, Ort, Termin und Kontaktangaben bearbeitest du direkt auf der Seite über den Stift. Design, Passwort und Teilnehmerzahl änderst du in den Event-Einstellungen über das Zahnrad am Logo.",
+      "Öffne deine Event-Seite - du findest sie auf der Startseite unter „Meine Events“. Überschrift, Begrüßungstext, Ort, Termin und Kontaktangaben bearbeitest du direkt auf der Seite über den Stift. Design, Passwort und Teilnehmerzahl änderst du in den Event-Einstellungen über das Zahnrad am Logo.",
     inCatalog: true,
   },
   {
     id: "delete-event",
     question: "Wie lösche ich ein Event?",
     answer:
-      "Auf der Startseite findest du unter „Meine Events“ bei jedem Event einen Button zum Löschen. Nach der Bestätigung werden das Event und die komplette Gästeliste gelöscht – das lässt sich nicht rückgängig machen. Löschst du dein kostenloses Event, gibt es kein neues kostenloses.",
+      "Auf der Startseite findest du unter „Meine Events“ bei jedem Event einen Button zum Löschen. Nach der Bestätigung werden das Event und die komplette Gästeliste gelöscht - das lässt sich nicht rückgängig machen. Löschst du dein kostenloses Event, gibt es kein neues kostenloses.",
     inCatalog: false,
   },
   {
     id: "add-guests",
     question: "Wie kommen Gäste auf die Gästeliste?",
     answer:
-      "Deine Gäste tragen sich selbst ein: Sie öffnen den Einladungslink und sagen zu oder ab, ganz ohne Konto. Begleitpersonen geben sie mit Namen an, sie zählen mit. Du kannst Gäste auch selbst eintragen – über „+ Gast hinzufügen“ in der Gästeliste deiner Event-Seite.",
+      "Deine Gäste tragen sich selbst ein: Sie öffnen den Einladungslink und sagen zu oder ab, ganz ohne Konto. Begleitpersonen geben sie mit Namen an, sie zählen mit. Du kannst Gäste auch selbst eintragen - über „+ Gast hinzufügen“ in der Gästeliste deiner Event-Seite.",
     inCatalog: true,
   },
   {
@@ -72,7 +72,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "share-link",
     question: "Wie teile ich die Einladung?",
     answer:
-      "Tippe unten auf deiner Event-Seite auf das Teilen-Symbol. Auf dem Handy öffnet sich die Teilen-Auswahl deines Geräts, z. B. für WhatsApp, Signal oder Telegram; sonst wählst du aus einer Liste oder kopierst den Link. Einen fertigen Einladungstext mit Titel, Datum, Ort und Link bekommst du über „Einladungstext erstellen“ – Anrede und Gruß passt du an.",
+      "Tippe unten auf deiner Event-Seite auf das Teilen-Symbol. Auf dem Handy öffnet sich die Teilen-Auswahl deines Geräts, z. B. für WhatsApp, Signal oder Telegram; sonst wählst du aus einer Liste oder kopierst den Link. Einen fertigen Einladungstext mit Titel, Datum, Ort und Link bekommst du über „Einladungstext erstellen“ - Anrede und Gruß passt du an.",
     inCatalog: true,
   },
   {
@@ -93,7 +93,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "buy-extras",
     question: "Was kosten die Extras und wie bezahle ich?",
     answer: (locale) =>
-      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} – mit allen Designs, Terminabstimmung, Termin offen lassen und Termin bis 12 Monate im Voraus. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne GASTZILLA-Hinweis ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Die Bezahlung ist noch im Aufbau – bald kannst du die Extras direkt hier kaufen.`,
+      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen und Termin bis 12 Monate im Voraus. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne GASTZILLA-Hinweis ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Die Bezahlung ist noch im Aufbau - bald kannst du die Extras direkt hier kaufen.`,
     inCatalog: true,
   },
   {
@@ -107,7 +107,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "language",
     question: "Wie ändere ich die Sprache?",
     answer:
-      "Die Sprache der Website wählst du oben über „Sprache“: Deutsch, English oder Русский. Die Sprache deiner Event-Seite stellst du beim Erstellen oder in den Event-Einstellungen unter „Sprache des Events“ ein – deine Gäste sehen die Seite dann in dieser Sprache. Was du selbst schreibst, wird nicht übersetzt.",
+      "Die Sprache der Website wählst du oben über „Sprache“: Deutsch, English oder Русский. Die Sprache deiner Event-Seite stellst du beim Erstellen oder in den Event-Einstellungen unter „Sprache des Events“ ein - deine Gäste sehen die Seite dann in dieser Sprache. Was du selbst schreibst, wird nicht übersetzt.",
     inCatalog: false,
   },
   {
@@ -127,7 +127,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
   {
     id: "contact",
     question: "Wie erreiche ich euch?",
-    answer: "Schreib uns eine E-Mail an info@gastzilla.de – wir helfen dir gern weiter.",
+    answer: "Schreib uns eine E-Mail an info@gastzilla.de - wir helfen dir gern weiter.",
     inCatalog: false,
   },
 ];

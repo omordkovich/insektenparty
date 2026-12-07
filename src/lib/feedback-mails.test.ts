@@ -45,7 +45,7 @@ describe("buildFeedbackAdminMail", () => {
 
   it("shows stars, name, language and both links", () => {
     const mail = buildFeedbackAdminMail(base);
-    expect(mail.subject).toBe("Neue Bewertung (★4) – bitte prüfen");
+    expect(mail.subject).toBe("Neue Bewertung (★4) - bitte prüfen");
     expect(mail.text).toContain("★★★★☆");
     expect(mail.text).toContain("Anna");
     expect(mail.text).toContain("Sprache: de");

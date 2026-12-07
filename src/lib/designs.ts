@@ -14,7 +14,7 @@ import { isPremiumTheme, THEME_LABELS, themeLabel, type ThemeKey } from "@/lib/t
 
 export type DesignContent = {
   theme: ThemeKey;
-  /** <title>, ends with "– GASTZILLA", <= 60 characters. */
+  /** <title>, ends with "- GASTZILLA", <= 60 characters. */
   metaTitle: string;
   /** Meta description, 70-160 characters. */
   metaDescription: string;
@@ -95,7 +95,7 @@ const eventPrice = formatPrice(PRODUCTS.paid_event.priceCents, "de");
 
 const DESIGNS_HUB_DE: DesignsHub = {
   title: "Designs für deine Online-Einladung",
-  metaTitle: "Einladungs-Designs für jeden Anlass – GASTZILLA",
+  metaTitle: "Einladungs-Designs für jeden Anlass - GASTZILLA",
   description: `Kostenlose Farbdesigns und Premium-Designs für deine Online-Einladung: Halloween, Kindergeburtstag, Hochzeit und mehr, Premium-Designs je ${themePrice}.`,
   intro: `Farbdesigns sind in jedem Event kostenlos. Ein Premium-Design schaltest du einzeln für ${themePrice} frei, oder du schaltest für ${eventPrice} ein ganzes Event frei, dann sind alle Designs dabei.`,
 };

@@ -9,7 +9,7 @@ const eventPrice = formatPrice(PRODUCTS.paid_event.priceCents, "en");
 
 export const DESIGNS_HUB_EN: DesignsHub = {
   title: "Designs for your online invitation",
-  metaTitle: "Invitation designs for every occasion – GASTZILLA",
+  metaTitle: "Invitation designs for every occasion - GASTZILLA",
   description: `Free colour designs and premium designs for your online invitation: Halloween, kids' parties, weddings and more; premium ones ${themePrice} each.`,
   intro: `Colour designs are free in every event. Unlock a premium design on its own for ${themePrice}, or unlock a whole event for ${eventPrice} and get every design with it.`,
 };
@@ -19,7 +19,7 @@ const UPDATED = "2026-11-20";
 export const DESIGNS_EN: DesignContent[] = [
   {
     theme: "weiss",
-    metaTitle: "White invitation design, free – GASTZILLA",
+    metaTitle: "White invitation design, free - GASTZILLA",
     metaDescription:
       "Plain white with a soft grey gradient and dark text: the free colour design for weddings, christenings, funerals and family gatherings.",
     title: "White: a simple, free design for your invitation",
@@ -31,7 +31,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "schwarz",
-    metaTitle: "Black invitation design, free – GASTZILLA",
+    metaTitle: "Black invitation design, free - GASTZILLA",
     metaDescription:
       "Deep black with light text: the free colour design for funerals, New Year’s Eve, Halloween and an elegant office party.",
     title: "Black: an elegant, free design for your invitation",
@@ -43,7 +43,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "gruen",
-    metaTitle: "Green invitation design, free – GASTZILLA",
+    metaTitle: "Green invitation design, free - GASTZILLA",
     metaDescription:
       "Deep forest green with mint accents: the free colour design for barbecues, group sports, group trips and family gatherings outdoors.",
     title: "Green: a fresh, free design for your invitation",
@@ -55,7 +55,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "blau",
-    metaTitle: "Blue invitation design, free – GASTZILLA",
+    metaTitle: "Blue invitation design, free - GASTZILLA",
     metaDescription:
       "Midnight blue with light blue accents: the free colour design for Oktoberfest, group trips, cultural outings and rehearsals.",
     title: "Blue: a calm, free design for your invitation",
@@ -67,7 +67,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "rot",
-    metaTitle: "Red invitation design, free – GASTZILLA",
+    metaTitle: "Red invitation design, free - GASTZILLA",
     metaDescription:
       "Dark wine red with coral accents: the free colour design for Advent and Christmas parties, carnival, nights out and birthdays.",
     title: "Red: a bold, free design for your invitation",
@@ -79,7 +79,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "pink",
-    metaTitle: "Pink invitation design, free – GASTZILLA",
+    metaTitle: "Pink invitation design, free - GASTZILLA",
     metaDescription:
       "Blush to hot pink with dark text: the free colour design for baby showers, hen dos, kids’ parties and birthdays.",
     title: "Pink: a cheerful, free design for your invitation",
@@ -91,7 +91,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "orange",
-    metaTitle: "Orange invitation design, free – GASTZILLA",
+    metaTitle: "Orange invitation design, free - GASTZILLA",
     metaDescription:
       "Bright orange to rust with light text: the free colour design for Halloween, barbecues, school fairs and playdates.",
     title: "Orange: a bright, free design for your invitation",
@@ -103,7 +103,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "gelb",
-    metaTitle: "Yellow invitation design, free – GASTZILLA",
+    metaTitle: "Yellow invitation design, free - GASTZILLA",
     metaDescription:
       "Sunny yellow to gold with dark brown text: the free colour design for kids’ parties, the first day of school, playdates and barbecues.",
     title: "Yellow: a sunny, free design for your invitation",
@@ -115,7 +115,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "ballons",
-    metaTitle: "Balloon invitation design – GASTZILLA",
+    metaTitle: "Balloon invitation design - GASTZILLA",
     metaDescription:
       "An online invitation framed by gold, black and white balloon garlands, stylish for milestone birthdays, New Year’s Eve and office parties.",
     title: "Balloons: an elegant design for your birthday invitation",
@@ -127,7 +127,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "foam",
-    metaTitle: "Foam party invitation design – GASTZILLA",
+    metaTitle: "Foam party invitation design - GASTZILLA",
     metaDescription:
       "A rubber duck, white foam and soap bubbles: the foam party design for kids’ birthdays, pool parties and theme parties. Guests reply via one link.",
     title: "Foam Party: a bubbly design for your party invitation",
@@ -139,7 +139,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "halloweenclay",
-    metaTitle: "Halloween invitation in a clay look – GASTZILLA",
+    metaTitle: "Halloween invitation in a clay look - GASTZILLA",
     metaDescription:
       "A grinning pumpkin, mint-green ghosts and twisted trees that look like modelling clay: a fun, not-too-scary Halloween invitation design.",
     title: "Halloween Clay: a fun design for your Halloween invitation",
@@ -151,7 +151,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "halloweengraveyard",
-    metaTitle: "Halloween graveyard invitation design – GASTZILLA",
+    metaTitle: "Halloween graveyard invitation design - GASTZILLA",
     metaDescription:
       "A glowing pumpkin, crumbling ruins, a lantern and bats: the dark graveyard design for your Halloween party invitation for adults.",
     title: "Halloween Graveyard: a dark design for your Halloween invitation",
@@ -163,7 +163,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "halloweenkids",
-    metaTitle: "Halloween invitation design for kids – GASTZILLA",
+    metaTitle: "Halloween invitation design for kids - GASTZILLA",
     metaDescription:
       "Cute watercolour ghosts with a witch’s hat and lantern, a pumpkin and a witch’s house: the design for a children’s Halloween party invitation.",
     title: "Halloween Kids: a cute design for a children’s Halloween party",
@@ -175,7 +175,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "christmaskids",
-    metaTitle: "Kids’ Christmas invitation with angels – GASTZILLA",
+    metaTitle: "Kids’ Christmas invitation with angels - GASTZILLA",
     metaDescription:
       "The Star of Bethlehem, a nativity in the snow and little angels in watercolour: the design for nativity plays, school Christmas parties and Advent.",
     title: "Christmas Kids: a design with the nativity and angels",
@@ -187,7 +187,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "christmassnow",
-    metaTitle: "Snowy Christmas invitation design – GASTZILLA",
+    metaTitle: "Snowy Christmas invitation design - GASTZILLA",
     metaDescription:
       "A snow globe, snowy houses, a Christmas tree and snowflakes: the wintry design for office Christmas parties, mulled wine evenings and Advent.",
     title: "Christmas Snow: a wintry design for your Christmas invitation",
@@ -199,7 +199,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "artdeco",
-    metaTitle: "1920s Art Deco invitation design – GASTZILLA",
+    metaTitle: "1920s Art Deco invitation design - GASTZILLA",
     metaDescription:
       "Black, gold and emerald in 1920s style: a peacock feather, a shell fan and a champagne coupe. For Gatsby parties, New Year’s Eve and weddings.",
     title: "Art Deco: a design for your 1920s party invitation",
@@ -211,7 +211,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "disco",
-    metaTitle: "Retro disco party invitation design – GASTZILLA",
+    metaTitle: "Retro disco party invitation design - GASTZILLA",
     metaDescription:
       "A mirror ball, a cassette, neon sunglasses and roller skates: the colourful retro design for your 80s or 90s party, birthday or graduation.",
     title: "Disco: a neon design for your 80s and 90s party invitation",
@@ -223,7 +223,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "hippie",
-    metaTitle: "Hippie party invitation in 70s style – GASTZILLA",
+    metaTitle: "Hippie party invitation in 70s style - GASTZILLA",
     metaDescription:
       "A peace sign made of flowers, a camper van, a guitar and a butterfly in warm 70s colours: the design for hippie parties and flower-power birthdays.",
     title: "Hippie: a flower-power design for your theme party invitation",
@@ -235,7 +235,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "newyear",
-    metaTitle: "New Year’s Eve invitation with fireworks – GASTZILLA",
+    metaTitle: "New Year’s Eve invitation with fireworks - GASTZILLA",
     metaDescription:
       "Gold fireworks, champagne on ice and popping corks: the design for your New Year’s Eve party invitation. Guests reply via one link.",
     title: "New Year: a fireworks design for your New Year’s Eve invitation",
@@ -247,7 +247,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "birthdaypresents",
-    metaTitle: "Birthday invitation with cake and presents – GASTZILLA",
+    metaTitle: "Birthday invitation with cake and presents - GASTZILLA",
     metaDescription:
       "A colourful cake with candles, piles of presents and streamers: the cheerful design for your birthday invitation, for kids and adults.",
     title: "Birthday Presents: a colourful design for your birthday invitation",
@@ -259,7 +259,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "birthdayprincess",
-    metaTitle: "Princess invitation for a kids’ party – GASTZILLA",
+    metaTitle: "Princess invitation for a kids’ party - GASTZILLA",
     metaDescription:
       "A pink cake, balloons, presents in pink and lilac and a gold crown: the princess design for your child’s birthday party invitation.",
     title: "Birthday Princess: a design for a princess birthday invitation",
@@ -271,7 +271,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "penandpaper",
-    metaTitle: "Pen & paper RPG night invitation – GASTZILLA",
+    metaTitle: "Pen & paper RPG night invitation - GASTZILLA",
     metaDescription:
       "A glowing spellbook, castle ruins, a dragon and red d20 dice: the fantasy design for your tabletop RPG session or game night.",
     title: "Pen & Paper: a fantasy design for your RPG night invitation",
@@ -283,7 +283,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "magic",
-    metaTitle: "Wizard party invitation design – GASTZILLA",
+    metaTitle: "Wizard party invitation design - GASTZILLA",
     metaDescription:
       "A bubbling cauldron, a wizard castle with an owl and flying broomsticks: the design for a wizard-themed kids’ birthday or magical theme party.",
     title: "Magic: a design for your wizard party invitation",
@@ -295,7 +295,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "pirates",
-    metaTitle: "Pirate party invitation design – GASTZILLA",
+    metaTitle: "Pirate party invitation design - GASTZILLA",
     metaDescription:
       "A skull with an eye patch, a pirate ship, a treasure island and parrots: the adventurous design for pirate parties, birthdays and stag dos.",
     title: "Pirates: an adventurous design for your pirate party invitation",
@@ -307,7 +307,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "pirateskids",
-    metaTitle: "Pirate invitation for a kids’ party – GASTZILLA",
+    metaTitle: "Pirate invitation for a kids’ party - GASTZILLA",
     metaDescription:
       "A pirate hat, a treasure island, a spyglass and a message in a bottle in watercolour: the friendly pirate design for a kids’ birthday invitation.",
     title: "Pirates Kids: a design for a pirate kids’ birthday party",
@@ -319,7 +319,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "teddy",
-    metaTitle: "Teddy bear invitation design – GASTZILLA",
+    metaTitle: "Teddy bear invitation design - GASTZILLA",
     metaDescription:
       "A teddy with a bow, cuddly toys and star and moon cushions: the gentle design for baby showers, christenings and a first birthday party.",
     title: "Teddy: a cosy design for baby showers and kids’ parties",
@@ -331,7 +331,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "cinema",
-    metaTitle: "Movie night invitation in a cinema design – GASTZILLA",
+    metaTitle: "Movie night invitation in a cinema design - GASTZILLA",
     metaDescription:
       "A film reel, a projector, red cinema seats and popcorn: the cinema design for movie nights, trips to the cinema, birthdays and Oscars parties.",
     title: "Cinema: a design for your movie night invitation",
@@ -343,7 +343,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "tarot",
-    metaTitle: "Tarot invitation design with a crystal ball – GASTZILLA",
+    metaTitle: "Tarot invitation design with a crystal ball - GASTZILLA",
     metaDescription:
       "A crystal ball, a fortune teller’s table with candles and tarot cards in midnight blue and gold: the mystical design for theme parties and Halloween.",
     title: "Tarot: a mystical design for your theme party invitation",
@@ -355,7 +355,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "karnaval",
-    metaTitle: "Carnival party invitation design – GASTZILLA",
+    metaTitle: "Carnival party invitation design - GASTZILLA",
     metaDescription:
       "A jester’s hat, a colourful carnival parade, streamers and sweets: the design for carnival and fancy dress parties at home, nursery or school.",
     title: "Carnival: a colourful design for your carnival party invitation",
@@ -367,7 +367,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "pride",
-    metaTitle: "Rainbow invitation design for Pride – GASTZILLA",
+    metaTitle: "Rainbow invitation design for Pride - GASTZILLA",
     metaDescription:
       "A rainbow button, waving rainbow flags and hearts: the Pride design for Pride parties, meet-ups before the parade and colourful birthdays.",
     title: "Pride: a rainbow design for your party invitation",
@@ -379,7 +379,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "dinosaurier",
-    metaTitle: "Dinosaur invitation for a kids’ party – GASTZILLA",
+    metaTitle: "Dinosaur invitation for a kids’ party - GASTZILLA",
     metaDescription:
       "A dinosaur footprint in stone, a T. rex in the jungle, long-necks by a volcano and pterosaurs: the dinosaur design for a kids’ birthday party.",
     title: "Dinosaurs: a design for your dinosaur birthday invitation",
@@ -391,7 +391,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "weltall",
-    metaTitle: "Space party invitation for kids – GASTZILLA",
+    metaTitle: "Space party invitation for kids - GASTZILLA",
     metaDescription:
       "A space shuttle, a rocket launch, the moon and floating astronauts in watercolour: the space design for kids’ birthdays and theme parties.",
     title: "Space: a design for your space party invitation",
@@ -403,7 +403,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "einschulung",
-    metaTitle: "First day of school party invitation – GASTZILLA",
+    metaTitle: "First day of school party invitation - GASTZILLA",
     metaDescription:
       "A school cone with a bow, woodland animals with school things and birds in watercolour: the design for a first day of school celebration.",
     title: "First Day of School: a design for the start of school celebration",
@@ -415,7 +415,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "ninja",
-    metaTitle: "Ninja invitation for a kids’ party – GASTZILLA",
+    metaTitle: "Ninja invitation for a kids’ party - GASTZILLA",
     metaDescription:
       "Yin and yang, pagodas under cherry blossom and throwing stars: the ninja design for a kids’ birthday, a playdate or a martial arts meet-up.",
     title: "Ninja: a design for your ninja birthday party invitation",
@@ -427,7 +427,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "fussball",
-    metaTitle: "Football party invitation design – GASTZILLA",
+    metaTitle: "Football party invitation design - GASTZILLA",
     metaDescription:
       "A football, players and a keeper, a trophy and boots: the design for a football birthday party, a team celebration or watching the match.",
     title: "Football: a design for your football birthday invitation",
@@ -439,7 +439,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "toycars",
-    metaTitle: "Toy car invitation for a kids’ party – GASTZILLA",
+    metaTitle: "Toy car invitation for a kids’ party - GASTZILLA",
     metaDescription:
       "A red racing car in flames, colourful race tracks with loops and blazing tyres: the design for a racing car kids’ birthday party.",
     title: "Toy Cars: a design for your racing car birthday invitation",
@@ -451,7 +451,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "hochzeit",
-    metaTitle: "Wedding invitation with doves – GASTZILLA",
+    metaTitle: "Wedding invitation with doves - GASTZILLA",
     metaDescription:
       "A bride and groom cake topper, peonies, floral arrangements and white doves: the romantic design for weddings, hen and stag dos.",
     title: "Wedding: a romantic design for your wedding invitation",
@@ -463,7 +463,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "brettspiele",
-    metaTitle: "Board game night invitation design – GASTZILLA",
+    metaTitle: "Board game night invitation design - GASTZILLA",
     metaDescription:
       "Red and blue game pieces, towers of board games and dice: the design for game nights, regular board game meet-ups and family games afternoons.",
     title: "Board Games: a design for your game night invitation",
@@ -475,7 +475,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "bowling",
-    metaTitle: "Bowling night invitation design – GASTZILLA",
+    metaTitle: "Bowling night invitation design - GASTZILLA",
     metaDescription:
       "A black bowling ball, the ball return, a lane and pins: the design for bowling nights, team events, club outings and kids’ bowling parties.",
     title: "Bowling: a design for your bowling night invitation",
@@ -487,7 +487,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "hawaii",
-    metaTitle: "Hawaiian party invitation design – GASTZILLA",
+    metaTitle: "Hawaiian party invitation design - GASTZILLA",
     metaDescription:
       "A coconut cocktail, a beach with palms and hula dancers, frangipani and hibiscus: the design for luau parties, summer parties and barbecues.",
     title: "Hawaii: a summery design for your Hawaiian party invitation",
@@ -499,7 +499,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "gaming",
-    metaTitle: "Gaming night invitation design – GASTZILLA",
+    metaTitle: "Gaming night invitation design - GASTZILLA",
     metaDescription:
       "A joystick, an arcade cabinet and controllers in neon light: the design for gaming nights, gamers’ birthdays and retro theme parties.",
     title: "Gaming: a design for your gaming night invitation",
@@ -511,7 +511,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "kerzenweiss",
-    metaTitle: "Funeral invitation: flowers and candles, white – GASTZILLA",
+    metaTitle: "Funeral invitation: flowers and candles, white - GASTZILLA",
     metaDescription:
       "A wreath of white roses, lanterns with candles, lilies and calla lilies: the light design for a funeral or memorial service invitation.",
     title: "Flowers and candles (white): a light design for a funeral invitation",
@@ -523,7 +523,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "kerzenschwarz",
-    metaTitle: "Funeral invitation: flowers and candles, black – GASTZILLA",
+    metaTitle: "Funeral invitation: flowers and candles, black - GASTZILLA",
     metaDescription:
       "A black rose, dark petals and burning candles: the dark design for a funeral or memorial service invitation.",
     title: "Flowers and candles (black): a dark design for a funeral invitation",
@@ -535,7 +535,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "pferde",
-    metaTitle: "Horse riding party invitation design – GASTZILLA",
+    metaTitle: "Horse riding party invitation design - GASTZILLA",
     metaDescription:
       "A riding helmet, a showjumper clearing a fence, horses in a meadow and horseshoes: the design for a riding party, birthday or horse show.",
     title: "Horses: a design for your riding party invitation",
@@ -547,7 +547,7 @@ export const DESIGNS_EN: DesignContent[] = [
   },
   {
     theme: "natur",
-    metaTitle: "Nature invitation design with mushrooms – GASTZILLA",
+    metaTitle: "Nature invitation design with mushrooms - GASTZILLA",
     metaDescription:
       "Mushrooms in moss, ferns, a bee and a butterfly in watercolour: the nature design for garden parties, barbecues, weddings and family gatherings.",
     title: "Nature: a design for your garden party invitation",

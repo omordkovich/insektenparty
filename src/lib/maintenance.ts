@@ -66,7 +66,7 @@ export function maintenanceHtml(): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>GASTZILLA – bald wieder da</title>
+<title>GASTZILLA - bald wieder da</title>
 <style>
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
          padding: 24px; box-sizing: border-box; background: #f4f4f5; color: #243528; text-align: center;
@@ -81,7 +81,7 @@ export function maintenanceHtml(): string {
 <body>
   ${logoSvg("#000000").replace("<svg ", '<svg role="img" aria-label="GASTZILLA" ')}
   <h1>Hier wird gerade gebaut</h1>
-  <p>GASTZILLA ist bald wieder für dich da – digitale Einladungen &amp; Gästelisten für jedes Event.</p>
+  <p>GASTZILLA ist bald wieder für dich da - digitale Einladungen &amp; Gästelisten für jedes Event.</p>
   <nav><a href="${INSTAGRAM_URL}" rel="me noopener noreferrer">Instagram</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav>
 </body>
 </html>`;

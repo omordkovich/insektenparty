@@ -12,7 +12,7 @@ describe("translateError", () => {
   });
 });
 
-describe("translateError – values", () => {
+describe("translateError - values", () => {
   it("fills in ICU values and plurals", () => {
     expect(translateError("en", err("signInRequired"))).toBe("Please sign in.");
     expect(translateError("de", err("nameTooShort", { min: 2 }))).toBe("Name muss mindestens 2 Zeichen lang sein.");

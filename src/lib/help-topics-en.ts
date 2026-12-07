@@ -8,12 +8,12 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "sign-up",
     question: "How do I sign up?",
     answer:
-      "Click “Sign up” at the top. You can register with your email address and a password, or with “Continue with Google”. The password needs at least 10 characters with upper- and lower-case letters, a digit and a special character. If you sign up by email, you'll get an email with a confirmation link – your account is active once you've clicked it.",
+      "Click “Sign up” at the top. You can register with your email address and a password, or with “Continue with Google”. The password needs at least 10 characters with upper- and lower-case letters, a digit and a special character. If you sign up by email, you'll get an email with a confirmation link - your account is active once you've clicked it.",
     inCatalog: false,
   },
   {
     id: "sign-in-problems",
-    question: "I can't log in – what can I do?",
+    question: "I can't log in - what can I do?",
     answer:
       "First check that you've confirmed your email address with the link in the confirmation email. The link is valid for 1 hour; after that an unconfirmed registration is deleted automatically and you simply sign up again. If you've forgotten your password, click “Forgot your password?” when logging in. If you signed up with Google, log in with “Continue with Google”.",
     inCatalog: true,
@@ -43,14 +43,14 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "edit-event",
     question: "How do I edit my event?",
     answer:
-      "Open your event page – you'll find it on the start page under “My events”. You edit the heading, welcome text, location, date and contact details right on the page with the pencil. You change the design, password and number of participants in the event settings via the gear at the logo.",
+      "Open your event page - you'll find it on the start page under “My events”. You edit the heading, welcome text, location, date and contact details right on the page with the pencil. You change the design, password and number of participants in the event settings via the gear at the logo.",
     inCatalog: true,
   },
   {
     id: "delete-event",
     question: "How do I delete an event?",
     answer:
-      "On the start page, under “My events”, every event has a delete button. Once you confirm, the event and its whole guest list are deleted – this can't be undone. If you delete your free event, you don't get a new free one.",
+      "On the start page, under “My events”, every event has a delete button. Once you confirm, the event and its whole guest list are deleted - this can't be undone. If you delete your free event, you don't get a new free one.",
     inCatalog: false,
   },
   {
@@ -71,7 +71,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "share-link",
     question: "How do I share the invitation?",
     answer:
-      "Tap the share icon at the bottom of your event page. On a phone your device's share menu opens, e.g. for WhatsApp, Signal or Telegram; otherwise you pick from a list or copy the link. You get a ready-made invitation text with title, date, location and link via “Create invitation text” – you adjust the greeting and sign-off.",
+      "Tap the share icon at the bottom of your event page. On a phone your device's share menu opens, e.g. for WhatsApp, Signal or Telegram; otherwise you pick from a list or copy the link. You get a ready-made invitation text with title, date, location and link via “Create invitation text” - you adjust the greeting and sign-off.",
     inCatalog: true,
   },
   {
@@ -92,7 +92,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "buy-extras",
     question: "What do the extras cost and how do I pay?",
     answer: (locale) =>
-      `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} – with all designs, date polls, leaving the date open and dates up to 12 months ahead. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, an event page without the GASTZILLA note ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Payment is still being set up – soon you'll be able to buy the extras right here.`,
+      `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - with all designs, date polls, leaving the date open and dates up to 12 months ahead. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, an event page without the GASTZILLA note ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Payment is still being set up - soon you'll be able to buy the extras right here.`,
     inCatalog: true,
   },
   {
@@ -106,7 +106,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "language",
     question: "How do I change the language?",
     answer:
-      "You choose the website's language at the top under “Language”: Deutsch, English or Русский. You set your event page's language when creating the event or in the event settings under “Event language” – your guests then see the page in that language. What you write yourself isn't translated.",
+      "You choose the website's language at the top under “Language”: Deutsch, English or Русский. You set your event page's language when creating the event or in the event settings under “Event language” - your guests then see the page in that language. What you write yourself isn't translated.",
     inCatalog: false,
   },
   {
@@ -126,7 +126,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
   {
     id: "contact",
     question: "How can I reach you?",
-    answer: "Email us at info@gastzilla.de – we're happy to help.",
+    answer: "Email us at info@gastzilla.de - we're happy to help.",
     inCatalog: false,
   },
 ];
