@@ -26,10 +26,6 @@ export type EventConfig = {
   };
   assets: {
     logo: string;
-    /** Thumbnail when the logo alone doesn't work small or on a plain
-     *  background (colour designs: the logo on a coloured disc). Read it
-     *  via themeBadge(). */
-    badge?: string;
     // Optional: themes without decorative side/floating graphics (e.g. the
     // minimal "schwarz" theme) omit these entirely rather than pointing at
     // an empty image.

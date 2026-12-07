@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { EventConfig } from "@/lib/event-config";
+import { SPINNER_G, SPINNER_SPIKES } from "@/lib/logo-spinner";
 
 export type ThemeKey =
   | "natur"
@@ -197,6 +198,26 @@ export function themeLabel(theme: ThemeKey, locale: Locale): string {
   return THEME_LABELS_BY_LOCALE[locale][theme] ?? THEME_LABELS[theme];
 }
 
+// Soft hyphens for the long compound words in design names, on the design
+// cards of the event dialog only: the browser's hyphenation isn't
+// available everywhere, and the global overflow-wrap: anywhere would
+// otherwise break mid-syllable ("Geburtstagsgesche-nke").
+const CARD_WORD_BREAKS: Record<string, string> = {
+  Geburtstagsgeschenke: "Geburtstags\u00ADgeschenke",
+  Weihnachtsschnee: "Weihnachts\u00ADschnee",
+  Schaumparty: "Schaum\u00ADparty",
+  Spielzeugautos: "Spielzeug\u00ADautos",
+  Рождественский: "Рождест\u00ADвенский",
+};
+
+/** Design name for the narrow design cards, with soft hyphens. */
+export function themeCardLabel(theme: ThemeKey, locale: Locale): string {
+  return themeLabel(theme, locale)
+    .split(" ")
+    .map((word) => CARD_WORD_BREAKS[word] ?? word)
+    .join(" ");
+}
+
 
 // Maps to the CSS theme classes defined in globals.css.
 export const THEME_CLASS_NAMES: Record<ThemeKey, string> = {
@@ -247,48 +268,55 @@ export const THEME_CLASS_NAMES: Record<ThemeKey, string> = {
   natur: "event-theme",
 };
 
-// Logos of the colour designs (weiss ... gelb): one half-transparent,
-// embossed "G" (logo_simple, Insektenparty_gfx; outline smoothed via a
-// potrace silhouette) that shows the page colour through - on the event
-// page it sits right on the background. The dark designs use
-// logo_simple_dark: the same G, only a darker print (opacity x1.3, colour x0.75)
-// - the original almost vanishes there. Thumbnails (theme picker,
-// event list, design cards, link previews) get the G on a disc in the
-// design's colour (`badge`), cut out round by Cloudinary - the bare G would
-// vanish on the page background there. A new colour design only needs a
-// disc colour and light/dark.
-const SIMPLE_LOGO = {
-  light: "v1796636626/logo_simple.webp",
-  dark: "v1796641872/logo_simple_dark.webp",
-} as const;
-const CLOUDINARY_UPLOAD = "https://res.cloudinary.com/d6sufegz/image/upload";
+// Logos of the colour designs (weiss ... gelb): the logo's G with its four
+// spikes (the same shapes as the loading spinner, cut out of the real logo
+// path) as an SVG in the design's --leaf-dark - the colour of "Made with
+// GASTZILLA" on its event page. A data URL, so it works wherever a logo
+// URL goes (next/image passes data: through, next/og draws SVG). The
+// viewBox is square around the G, so it sits centred in square slots.
+// On neutral pages the light G's would vanish - there the G sits on a
+// tile in the design's colours (ThemeLogo, themeOgImage).
+// A new colour design only needs its two colours here.
+type ColorDesign = "weiss" | "schwarz" | "gruen" | "blau" | "rot" | "pink" | "orange" | "gelb";
 
-/** disc: hex without "#"; border: hex of a thin ring (white disc only). */
-function colorDesignAssets(
-  disc: string,
-  tone: "light" | "dark",
-  border?: string,
-): EventConfig["assets"] {
-  const image = SIMPLE_LOGO[tone];
-  // Padding 1024 -> 1840: the G spans its whole canvas, on the disc it
-  // keeps a wide rim (about 56% of the diameter).
-  const discStep = `c_pad,w_1840,h_1840,b_rgb:${disc}`;
-  const roundStep = border ? `r_max,bo_24px_solid_rgb:${border}` : "r_max";
-  return {
-    logo: `${CLOUDINARY_UPLOAD}/${image}`,
-    badge: `${CLOUDINARY_UPLOAD}/${discStep}/${roundStep}/${image}`,
-  };
+/** [--leaf-dark, --bg-top] of .event-theme-<key> in globals.css. */
+const COLOR_DESIGN_COLORS: Record<ColorDesign, readonly [string, string]> = {
+  weiss: ["#1c1c1e", "#ffffff"],
+  schwarz: ["#e5e5ea", "#1c1c1e"],
+  gruen: ["#a7f3d0", "#0f3a26"],
+  blau: ["#bfdbfe", "#0d2a5c"],
+  rot: ["#fecaca", "#4a0e0e"],
+  pink: ["#831843", "#fff0f7"],
+  orange: ["#fed7aa", "#ea580c"],
+  gelb: ["#422006", "#fde047"],
+};
+
+const G_LOGO_VIEWBOX = "-53 20 359 359";
+// Tile version: the same G with a margin on a rounded square.
+const G_TILE_VIEWBOX = "-107 -34 467 467";
+const G_LOGO_PATHS = [SPINNER_G, ...SPINNER_SPIKES].map((d) => `<path d="${d}"/>`).join("");
+
+function gLogo(color: string, tile?: string): string {
+  const background = tile ? `<rect x="-107" y="-34" width="467" height="467" rx="90" fill="${tile}"/>` : "";
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${tile ? G_TILE_VIEWBOX : G_LOGO_VIEWBOX}" width="512" height="512">` +
+    `${background}<g fill="${color}">${G_LOGO_PATHS}</g></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+function isColorDesign(theme: ThemeKey): theme is ColorDesign {
+  return theme in COLOR_DESIGN_COLORS;
 }
 
 export const THEME_ASSETS: Record<ThemeKey, EventConfig["assets"]> = {
-  weiss: colorDesignAssets("ffffff", "light", "d1d1d6"),
-  schwarz: colorDesignAssets("2c2c2e", "dark"),
-  gruen: colorDesignAssets("134b31", "dark"),
-  blau: colorDesignAssets("133671", "dark"),
-  rot: colorDesignAssets("670909", "dark"),
-  pink: colorDesignAssets("fdcce4", "light"),
-  orange: colorDesignAssets("ca4c10", "light"),
-  gelb: colorDesignAssets("f5d314", "light"),
+  weiss: { logo: gLogo(COLOR_DESIGN_COLORS.weiss[0]) },
+  schwarz: { logo: gLogo(COLOR_DESIGN_COLORS.schwarz[0]) },
+  gruen: { logo: gLogo(COLOR_DESIGN_COLORS.gruen[0]) },
+  blau: { logo: gLogo(COLOR_DESIGN_COLORS.blau[0]) },
+  rot: { logo: gLogo(COLOR_DESIGN_COLORS.rot[0]) },
+  pink: { logo: gLogo(COLOR_DESIGN_COLORS.pink[0]) },
+  orange: { logo: gLogo(COLOR_DESIGN_COLORS.orange[0]) },
+  gelb: { logo: gLogo(COLOR_DESIGN_COLORS.gelb[0]) },
   ballons: {
     logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790013301/logo_ballons.webp",
     plantsLeft: "https://res.cloudinary.com/d6sufegz/image/upload/v1793820223/baloons-left.webp",
@@ -565,9 +593,16 @@ const ALL_THEME_KEYS = Object.keys(THEME_LABELS) as ThemeKey[];
 export const PREMIUM_THEMES: readonly ThemeKey[] = ALL_THEME_KEYS.filter(isPremiumTheme);
 export const FREE_THEMES: readonly ThemeKey[] = ALL_THEME_KEYS.filter((theme) => !isPremiumTheme(theme));
 
-/** Small picture of a design (picker, lists, cards, link previews): the
- *  colour designs' disc, otherwise the design's logo itself. */
-export function themeBadge(theme: ThemeKey): string {
-  const assets = THEME_ASSETS[theme];
-  return assets.badge ?? assets.logo;
+/** The colour designs' G is light on dark designs: on neutral pages it
+ *  needs a tile in the design's colours (see ThemeLogo). */
+export function needsLogoTile(theme: ThemeKey): boolean {
+  return isColorDesign(theme);
+}
+
+/** Picture for link previews (next/og, light background): the colour
+ *  designs' G on its tile, otherwise the design's logo. */
+export function themeOgImage(theme: ThemeKey): string {
+  if (!isColorDesign(theme)) return THEME_ASSETS[theme].logo;
+  const [color, tile] = COLOR_DESIGN_COLORS[theme];
+  return gLogo(color, tile);
 }

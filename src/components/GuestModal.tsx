@@ -261,7 +261,7 @@ export function GuestModal({
             type="submit"
             disabled={saving || (!isOwner && !recaptchaToken)}
           >
-            {saving ? t("saving") : t("bestatigen")}
+            {saving ? t("saving") : t("confirm")}
           </Button>
         </>
       }

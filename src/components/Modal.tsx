@@ -16,6 +16,9 @@ type ModalProps = {
    *  to the bottom on small screens and centers it from sm upwards (the
    *  cookie settings). */
   placement?: "default" | "bottom" | "sheet";
+  /** "wide" grows the dialog on large screens (the event dialog: three
+   *  design cards side by side). */
+  size?: "default" | "wide";
   children: ReactNode;
 };
 
@@ -27,6 +30,7 @@ export function Modal({
   initialFocusRef,
   showCloseButton = true,
   placement = "default",
+  size = "default",
   children,
 }: ModalProps) {
   const tCommon = useTranslations("common");
@@ -37,7 +41,8 @@ export function Modal({
       : placement === "sheet"
         ? "items-end sm:items-center"
         : "items-center";
-  const widthClass = placement === "bottom" ? "max-w-xl" : "max-w-md";
+  const widthClass =
+    placement === "bottom" ? "max-w-xl" : size === "wide" ? "max-w-md sm:max-w-2xl lg:max-w-4xl" : "max-w-md";
 
   return (
     <div className={`fixed inset-0 z-50 flex justify-center p-3 sm:p-6 ${alignClass}`}>

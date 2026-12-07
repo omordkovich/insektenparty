@@ -2758,4 +2758,61 @@ html [data-theme-root] .site-logo path {
 .event-theme-rot,
 .event-theme-orange {
   color-scheme: dark;
+  /* Design cards in the event dialog: only the upper part of the
+     gradient (top -> mid) - the dark bottom would make the small card
+     muddy. Read by .theme-card-bg; see :where(.theme-card) for why
+     cards of light themes don't inherit it. */
+  --card-bg-mid: color-mix(in srgb, var(--bg-top) 50%, var(--bg-mid));
+  --card-bg-end: var(--bg-mid);
+}
+
+/* Design cards in the event dialog's picker: a theme class on a small
+   layer - without the full-page height every theme class sets. Doubled
+   class so it beats the theme rules regardless of their order. */
+.theme-card.theme-card {
+  min-height: 0;
+}
+
+/* The card's own gradient from its theme's colours. Not .parallax-background:
+   those rules are descendant selectors (.event-theme-x .parallax-background),
+   so inside an event page the page theme's rule would match the cards too
+   and, depending on rule order, win over the card's own. */
+.theme-card-bg {
+  background: linear-gradient(
+    180deg,
+    var(--bg-top),
+    var(--card-bg-mid, var(--bg-mid)) 50%,
+    var(--card-bg-end, var(--bg-bottom))
+  );
+}
+
+/* Cards of light themes must not inherit the dark themes' --card-bg-*
+   from the page (event page with a dark theme): reset them on every card.
+   Zero specificity, so a dark theme's own class on the card still wins. */
+:where(.theme-card) {
+  --card-bg-mid: initial;
+  --card-bg-end: initial;
+}
+
+/* Schwarz and Rot: their gradient darkens too much for a small card -
+   flat in their top colour. */
+.theme-card:is(.event-theme-schwarz, .event-theme-rot) {
+  --card-bg-mid: var(--bg-top);
+  --card-bg-end: var(--bg-top);
+}
+
+/* Natur's class (.event-theme) sets no colours of its own - it relies on
+   :root / [data-theme-root]. On its card the inherited ones would be the
+   site's dark mode or the current event's theme, so they are repeated
+   here (values as in :root). Not via data-theme-root on the card: portalled
+   dialogs look up the first [data-theme-root] (themePortalTarget). */
+.theme-card.event-theme {
+  color-scheme: only light;
+  --bg-top: #e8f6df;
+  --bg-mid: #fff8e7;
+  --bg-bottom: #d9f0ff;
+  --ink: #243528;
+  --leaf: #2f7d4a;
+  --leaf-dark: #1f5a34;
+  --muted: #4d6354;
 }

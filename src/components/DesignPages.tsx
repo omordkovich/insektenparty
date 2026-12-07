@@ -26,7 +26,8 @@ import { getOccasion, occasionPath } from "@/lib/occasions";
 import { localizedPath, pageMetadata } from "@/lib/page-metadata";
 import { isDummyPaymentEnabled } from "@/lib/payments";
 import { designsHubStructuredData, designStructuredData } from "@/lib/structured-data";
-import { THEME_ASSETS, THEME_CLASS_NAMES, themeBadge } from "@/lib/theme-presets";
+import { THEME_ASSETS, THEME_CLASS_NAMES } from "@/lib/theme-presets";
+import { ThemeLogo } from "./ThemeLogo";
 
 // The design pages in every language (/designs, /en/designs, /ru/dizajny;
 // see design-slugs.ts). The route files (src/app/[locale]/[section]) only
@@ -134,12 +135,10 @@ function DesignCard({ design, cta, badge }: { design: Design; cta: string; badge
   return (
     <li>
       <Link href={designPath(design)} className={`${cardClass} group block h-full transition hover:border-leaf/50`}>
-        <Image
-          src={themeBadge(design.theme)}
-          alt=""
-          width={96}
-          height={96}
-          className="mx-auto h-24 w-24 object-contain transition group-hover:scale-105"
+        <ThemeLogo
+          theme={design.theme}
+          size={96}
+          className="mx-auto h-24 w-24 transition group-hover:scale-105"
         />
         <h3 className="mt-3 text-center font-display text-xl text-leaf-dark hyphens-auto">{design.name}</h3>
         {badge ? (

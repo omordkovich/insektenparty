@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -30,7 +29,7 @@ import {
 } from "@/lib/occasions";
 import { localizedPath, pageMetadata } from "@/lib/page-metadata";
 import { occasionStructuredData, occasionsHubStructuredData } from "@/lib/structured-data";
-import { themeBadge } from "@/lib/theme-presets";
+import { ThemeLogo } from "./ThemeLogo";
 
 // The occasion pages in every language: German under /einladung, English
 // under /en/invitations (see occasion-slugs.ts). The route files
@@ -114,13 +113,7 @@ export function OccasionPageView({ occasion }: { occasion: Occasion }) {
                         href={designPath(design)}
                         className="flex w-24 flex-col items-center gap-1 rounded-2xl border border-leaf/20 p-2 text-center transition hover:border-leaf/50 hover:bg-leaf/5"
                       >
-                        <Image
-                          src={themeBadge(design.theme)}
-                          alt=""
-                          width={56}
-                          height={56}
-                          className="h-14 w-14 object-contain"
-                        />
+                        <ThemeLogo theme={design.theme} size={56} className="h-14 w-14" />
                         <span className="text-xs leading-tight text-muted hyphens-auto">{design.name}</span>
                         {design.free ? (
                           <span className="rounded-full bg-leaf/10 px-2 text-[10px] font-bold text-leaf-dark">

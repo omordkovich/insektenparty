@@ -10,7 +10,7 @@ import type { LifecycleStage } from "@/lib/event-lifecycle";
 import { canCreateEvent, type UserEntitlements } from "@/lib/features";
 import { buildEventShareUrl } from "@/lib/share";
 import type { StartIntent } from "@/lib/start-intent";
-import { themeBadge, type ThemeKey } from "@/lib/theme-presets";
+import { THEME_ASSETS, THEME_CLASS_NAMES, type ThemeKey } from "@/lib/theme-presets";
 import { Button } from "./Button";
 import { CreateEventButton } from "./CreateEventButton";
 import { DeleteEventDialog } from "./DeleteEventDialog";
@@ -79,22 +79,30 @@ export function EventList({ initialEvents, entitlements, dummyPayments, startInt
                 {eventList.map((event) => (
                   <li
                     key={event.id}
-                    className="flex items-center gap-3 rounded-2xl border border-leaf/15 bg-field/80 px-4 py-3 shadow-(--shadow) backdrop-blur-sm transition-all duration-500 ease-in-out hover:scale-[1.03] hover:border-leaf/30 hover:bg-field hover:shadow-lg hover:brightness-105 active:scale-[0.97] active:brightness-90 active:duration-150"
+                    className="relative isolate flex items-center gap-3 overflow-hidden rounded-2xl border border-leaf/15 px-4 py-3 shadow-(--shadow) transition-all duration-150 ease-out hover:scale-[1.01] hover:border-leaf/30 hover:shadow-lg hover:brightness-105 active:scale-[0.99] active:brightness-95 active:duration-75"
                   >
+                    {/* In the event's design, like the design cards in the
+                        event dialog (gradient, colours - no side graphic).
+                        The theme class sits on the background and the link
+                        only, so share/delete keep the site's colours. */}
+                    <span
+                      className={`${THEME_CLASS_NAMES[event.theme]} theme-card theme-card-bg absolute inset-0 -z-10`}
+                      aria-hidden="true"
+                    />
                     <Link
                       href={`/event/${event.slug}`}
-                      className="flex min-w-0 flex-1 items-center gap-3"
+                      className={`${THEME_CLASS_NAMES[event.theme]} theme-card flex min-w-0 flex-1 items-center gap-3 bg-transparent!`}
                     >
                       <Image
-                        src={themeBadge(event.theme)}
+                        src={THEME_ASSETS[event.theme].logo}
                         alt=""
                         width={40}
                         height={40}
-                        className="h-10 w-10 shrink-0 rounded-full object-contain"
+                        className="h-10 w-10 shrink-0 object-contain"
                       />
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-2">
-                          <span className="min-w-0 truncate text-base font-bold text-leaf-dark">
+                      <span className="min-w-0 flex-1 text-center">
+                        <span className="flex items-center justify-center gap-2">
+                          <span className="min-w-0 truncate font-display text-base font-semibold text-leaf-dark">
                             {event.title || t("untitledEvent")}
                           </span>
                           {event.plan === "free" ? (

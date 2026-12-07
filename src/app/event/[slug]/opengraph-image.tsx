@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { eventLocale } from "@/i18n/request-locale";
 import { formatDateRangeLabel } from "@/lib/calendar";
 import { cloudinaryPng, OG_SIZE, renderOgCard, renderSiteOgImage } from "@/lib/og-image";
-import { themeBadge, type ThemeKey } from "@/lib/theme-presets";
+import { themeOgImage, type ThemeKey } from "@/lib/theme-presets";
 import { getEventByAddress } from "@/repositories/event-repository";
 import { getEventLifecycle } from "@/services/event-lifecycle-service";
 
@@ -37,7 +37,7 @@ export default async function EventOpengraphImage({
   }
 
   return renderOgCard({
-    imageSrc: cloudinaryPng(themeBadge(event.theme as ThemeKey)),
+    imageSrc: cloudinaryPng(themeOgImage(event.theme as ThemeKey)),
     imageWidth: 300,
     imageHeight: 300,
     kicker: t("ogKicker"),
