@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { designSlugPath } from "@/lib/design-slugs";
 import { localizedPath } from "@/lib/page-metadata";
 import { PAID_EVENT_FEATURE_KEYS, PRODUCTS, formatPrice } from "@/lib/products";
-import { THEME_ASSETS, themeLabel, type ThemeKey } from "@/lib/theme-presets";
+import { themeBadge, themeLabel, type ThemeKey } from "@/lib/theme-presets";
 import { Button, buttonClassName } from "./Button";
 import { Modal } from "./Modal";
 import { themePortalTarget } from "./themePortalTarget";
@@ -194,7 +194,7 @@ export function UnlockDialog(props: UnlockDialogProps) {
         <>
           <div className="mt-4 flex items-center gap-3 rounded-2xl border border-leaf/20 bg-leaf/5 p-3">
             <Image
-              src={THEME_ASSETS[props.theme].logo}
+              src={themeBadge(props.theme)}
               alt=""
               width={64}
               height={64}

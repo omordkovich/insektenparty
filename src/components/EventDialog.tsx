@@ -10,7 +10,7 @@ import { buildDateModeRequest, dateWindowOf, initialDateDraft, type DateDraft } 
 import { dateWindowError, latestAllowedDate, type EventPlan } from "@/lib/event-plan";
 import { isThemeSelectable, unlockedThemesFor } from "@/lib/features";
 import type { UnlockContext } from "@/lib/products";
-import { THEME_ASSETS, THEME_LABELS, themeLabel, type ThemeKey } from "@/lib/theme-presets";
+import { THEME_LABELS, themeBadge, themeLabel, type ThemeKey } from "@/lib/theme-presets";
 import { MAX_GUEST_CAPACITY } from "@/lib/guest-capacity";
 import {
   EVENT_TEXT_MAX_LENGTH,
@@ -339,7 +339,7 @@ export function EventDialog(props: EventDialogProps) {
                 </span>
               )}
               <Image
-                src={THEME_ASSETS[key].logo}
+                src={themeBadge(key)}
                 alt=""
                 width={48}
                 height={48}

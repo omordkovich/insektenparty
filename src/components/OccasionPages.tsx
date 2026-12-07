@@ -30,7 +30,7 @@ import {
 } from "@/lib/occasions";
 import { localizedPath, pageMetadata } from "@/lib/page-metadata";
 import { occasionStructuredData, occasionsHubStructuredData } from "@/lib/structured-data";
-import { THEME_ASSETS } from "@/lib/theme-presets";
+import { themeBadge } from "@/lib/theme-presets";
 
 // The occasion pages in every language: German under /einladung, English
 // under /en/invitations (see occasion-slugs.ts). The route files
@@ -115,7 +115,7 @@ export function OccasionPageView({ occasion }: { occasion: Occasion }) {
                         className="flex w-24 flex-col items-center gap-1 rounded-2xl border border-leaf/20 p-2 text-center transition hover:border-leaf/50 hover:bg-leaf/5"
                       >
                         <Image
-                          src={THEME_ASSETS[design.theme].logo}
+                          src={themeBadge(design.theme)}
                           alt=""
                           width={56}
                           height={56}

@@ -247,57 +247,48 @@ export const THEME_CLASS_NAMES: Record<ThemeKey, string> = {
   natur: "event-theme",
 };
 
-// Logos of the colour designs (weiss ... gelb): one embossed disc - the
-// white design's logo - coloured by Cloudinary on the fly instead of one
-// hand-made image per colour. The white logo is very light, so its tones
-// are first stretched (auto contrast + gamma), then mapped onto three
-// colours: shadow (0%), base colour (50%), light (100%) - like a gradient
-// map. Base colour: one step lighter than the content card under the logo
-// on the design's page, so disc and card belong together (yellow keeps the
-// former hand-made tone). A new colour design only needs three hex values.
-const COLOR_LOGO_VERSION = "v1796389956/logo_white.webp";
-const COLOR_LOGO_BASE = `https://res.cloudinary.com/d6sufegz/image/upload/${COLOR_LOGO_VERSION}`;
-const COLOR_LOGO_PREP = "e_grayscale/e_auto_contrast/e_gamma:-60";
+// Logos of the colour designs (weiss ... gelb): one half-transparent,
+// embossed "G" (logo_simple, Insektenparty_gfx; outline smoothed via a
+// potrace silhouette) that shows the page colour through - on the event
+// page it sits right on the background. The dark designs use
+// logo_simple_dark: the same G, only a darker print (opacity x1.3, colour x0.75)
+// - the original almost vanishes there. Thumbnails (theme picker,
+// event list, design cards, link previews) get the G on a disc in the
+// design's colour (`badge`), cut out round by Cloudinary - the bare G would
+// vanish on the page background there. A new colour design only needs a
+// disc colour and light/dark.
+const SIMPLE_LOGO = {
+  light: "v1796636626/logo_simple.webp",
+  dark: "v1796641872/logo_simple_dark.webp",
+} as const;
+const CLOUDINARY_UPLOAD = "https://res.cloudinary.com/d6sufegz/image/upload";
 
-function colorLogo(effects: string): string {
-  return COLOR_LOGO_BASE.replace(COLOR_LOGO_VERSION, `${COLOR_LOGO_PREP}/${effects}/${COLOR_LOGO_VERSION}`);
-}
-
-/** Colour version: hex values without "#" for shadow, base colour, light. */
-function tintedLogo(shadow: string, base: string, light: string): string {
-  return colorLogo(`e_tint:100:${shadow}:0p:${base}:50p:${light}:100p`);
-}
-
-/** Neutral dark version (schwarz): the stretched grey, only darkened. */
-function darkenedLogo(brightness: number): string {
-  return colorLogo(`e_brightness:${brightness}`);
+/** disc: hex without "#"; border: hex of a thin ring (white disc only). */
+function colorDesignAssets(
+  disc: string,
+  tone: "light" | "dark",
+  border?: string,
+): EventConfig["assets"] {
+  const image = SIMPLE_LOGO[tone];
+  // Padding 1024 -> 1840: the G spans its whole canvas, on the disc it
+  // keeps a wide rim (about 56% of the diameter).
+  const discStep = `c_pad,w_1840,h_1840,b_rgb:${disc}`;
+  const roundStep = border ? `r_max,bo_24px_solid_rgb:${border}` : "r_max";
+  return {
+    logo: `${CLOUDINARY_UPLOAD}/${image}`,
+    badge: `${CLOUDINARY_UPLOAD}/${discStep}/${roundStep}/${image}`,
+  };
 }
 
 export const THEME_ASSETS: Record<ThemeKey, EventConfig["assets"]> = {
-  weiss: {
-    logo: COLOR_LOGO_BASE,
-  },
-  schwarz: {
-    logo: darkenedLogo(-70),
-  },
-  gruen: {
-    logo: tintedLogo("071d13", "134b31", "366650"),
-  },
-  blau: {
-    logo: tintedLogo("07152b", "133671", "365486"),
-  },
-  rot: {
-    logo: tintedLogo("270303", "670909", "7e2e2e"),
-  },
-  pink: {
-    logo: tintedLogo("604e57", "fdcce4", "fdd4e8"),
-  },
-  orange: {
-    logo: tintedLogo("4d1d06", "ca4c10", "d26734"),
-  },
-  gelb: {
-    logo: tintedLogo("5d5008", "f5d314", "f7dc43"),
-  },
+  weiss: colorDesignAssets("ffffff", "light", "d1d1d6"),
+  schwarz: colorDesignAssets("2c2c2e", "dark"),
+  gruen: colorDesignAssets("134b31", "dark"),
+  blau: colorDesignAssets("133671", "dark"),
+  rot: colorDesignAssets("670909", "dark"),
+  pink: colorDesignAssets("fdcce4", "light"),
+  orange: colorDesignAssets("ca4c10", "light"),
+  gelb: colorDesignAssets("f5d314", "light"),
   ballons: {
     logo: "https://res.cloudinary.com/d6sufegz/image/upload/v1790013301/logo_ballons.webp",
     plantsLeft: "https://res.cloudinary.com/d6sufegz/image/upload/v1793820223/baloons-left.webp",
@@ -573,3 +564,10 @@ const ALL_THEME_KEYS = Object.keys(THEME_LABELS) as ThemeKey[];
 // Both in picker order (THEME_LABELS).
 export const PREMIUM_THEMES: readonly ThemeKey[] = ALL_THEME_KEYS.filter(isPremiumTheme);
 export const FREE_THEMES: readonly ThemeKey[] = ALL_THEME_KEYS.filter((theme) => !isPremiumTheme(theme));
+
+/** Small picture of a design (picker, lists, cards, link previews): the
+ *  colour designs' disc, otherwise the design's logo itself. */
+export function themeBadge(theme: ThemeKey): string {
+  const assets = THEME_ASSETS[theme];
+  return assets.badge ?? assets.logo;
+}

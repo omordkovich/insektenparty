@@ -10,7 +10,7 @@ import type { LifecycleStage } from "@/lib/event-lifecycle";
 import { canCreateEvent, type UserEntitlements } from "@/lib/features";
 import { buildEventShareUrl } from "@/lib/share";
 import type { StartIntent } from "@/lib/start-intent";
-import { THEME_ASSETS, type ThemeKey } from "@/lib/theme-presets";
+import { themeBadge, type ThemeKey } from "@/lib/theme-presets";
 import { Button } from "./Button";
 import { CreateEventButton } from "./CreateEventButton";
 import { DeleteEventDialog } from "./DeleteEventDialog";
@@ -86,7 +86,7 @@ export function EventList({ initialEvents, entitlements, dummyPayments, startInt
                       className="flex min-w-0 flex-1 items-center gap-3"
                     >
                       <Image
-                        src={THEME_ASSETS[event.theme].logo}
+                        src={themeBadge(event.theme)}
                         alt=""
                         width={40}
                         height={40}
