@@ -33,13 +33,13 @@ export function stars(rating: number): string {
   return "★".repeat(rating) + "☆".repeat(5 - rating);
 }
 
-// To the host, the day after the event (lifecycle job).
+// To a new account, the day after sign-up (lifecycle job).
 export function buildFeedbackRequestMail(
-  input: { title: string; feedbackLink: string; unsubscribeLink: string },
+  input: { feedbackLink: string; unsubscribeLink: string },
   locale: Locale,
 ): { subject: string; text: string; html: string } {
   const t = serverTranslator(locale, "mail");
-  const greeting = t("feedbackGreeting", { title: input.title });
+  const greeting = t("feedbackGreeting");
   const ask = t("feedbackAsk");
   const why = t("feedbackWhy");
   const text = [
@@ -60,7 +60,7 @@ export function buildFeedbackRequestMail(
       `<p style="margin:0;font-size:13px"><a href="${escapeHtml(input.unsubscribeLink)}" style="color:#71717a">${escapeHtml(t("feedbackUnsubscribe"))}</a></p>`,
     locale,
   );
-  return { subject: t("feedbackSubject", { title: input.title }), text, html };
+  return { subject: t("feedbackSubject"), text, html };
 }
 
 // To info@gastzilla.de (German only): review + "Posten" / "Löschen".

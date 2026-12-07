@@ -120,27 +120,23 @@ export async function sendLifecycleMail(
   return true;
 }
 
-// "Wie war dein Event?" - once, the day after the event (lifecycle job).
-// False when nothing was sent: no FEEDBACK_SECRET, no owner/e-mail, or the
-// owner unsubscribed from feedback mails.
-export async function sendFeedbackRequestMail(
-  event: { id: string; ownerId: string | null; title: string },
-  today: string,
-): Promise<boolean> {
+// "Wie gefällt dir GASTZILLA?" - once per account, the day after sign-up
+// (lifecycle job). False when nothing was sent: no FEEDBACK_SECRET, no
+// e-mail address, or the account unsubscribed from feedback mails.
+export async function sendFeedbackRequestMail(userId: string, today: string): Promise<boolean> {
   const secret = getFeedbackSecret();
-  if (!secret || !event.ownerId) return false;
-  const owner = await getUserContact(event.ownerId);
+  if (!secret) return false;
+  const owner = await getUserContact(userId);
   if (!owner?.email || !owner.feedbackMails) return false;
 
   const feedback = signFeedbackToken(
-    { kind: "feedback", id: event.id, exp: addDays(today, FEEDBACK_LINK_VALID_DAYS) },
+    { kind: "feedback", id: userId, exp: addDays(today, FEEDBACK_LINK_VALID_DAYS) },
     secret,
   );
-  const unsubscribe = signFeedbackToken({ kind: "unsubscribe", id: event.ownerId }, secret);
+  const unsubscribe = signFeedbackToken({ kind: "unsubscribe", id: userId }, secret);
   const base = `${SITE_URL}${localizedPath("/feedback", owner.locale)}`;
   const mail = buildFeedbackRequestMail(
     {
-      title: event.title,
       feedbackLink: `${base}?t=${encodeURIComponent(feedback)}`,
       unsubscribeLink: `${base}/abmelden?t=${encodeURIComponent(unsubscribe)}`,
     },

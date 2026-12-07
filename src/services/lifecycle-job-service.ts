@@ -1,14 +1,10 @@
 import { deletionDate, isDueForDeletion, stichtag } from "@/lib/event-lifecycle";
-import { dueMail, feedbackRequestDue, type LifecycleMail } from "@/lib/lifecycle-mails";
-import {
-  deleteEventById,
-  getAllLifecycleRows,
-  markFeedbackRequestSent,
-  markMailSent,
-} from "@/repositories/event-repository";
+import { dueMail, type LifecycleMail } from "@/lib/lifecycle-mails";
+import { deleteEventById, getAllLifecycleRows, markMailSent } from "@/repositories/event-repository";
 import { addDays } from "@/lib/date-poll";
 import { deleteHelpUsageBefore } from "@/repositories/help-usage-repository";
 import { deletePendingReviewsCreatedBefore } from "@/repositories/review-repository";
+import { getUsersDueForFeedbackRequest, markFeedbackRequestSent } from "@/repositories/user-repository";
 import { sendFeedbackRequestMail, sendLifecycleMail } from "@/services/notification-service";
 
 // Feedback that was never approved is deleted this many days after it came in.
@@ -46,19 +42,8 @@ export async function runLifecycleJob(today: string): Promise<{ mailed: number; 
         console.error(`Lifecycle job: ${kind} mail for event ${row.id} failed:`, error);
       }
     }
-
-    // Own sent mark, so it never competes with the mails above.
-    if (feedbackRequestDue(row, today)) {
-      try {
-        if (await sendFeedbackRequestMail(row, today)) {
-          await markFeedbackRequestSent(row.id);
-          mailed += 1;
-        }
-      } catch (error) {
-        console.error(`Lifecycle job: feedback mail for event ${row.id} failed:`, error);
-      }
-    }
   }
+  mailed += await sendFeedbackRequests(today);
   try {
     await deletePendingReviewsCreatedBefore(addDays(today, -PENDING_REVIEW_MAX_DAYS));
   } catch (error) {
@@ -71,6 +56,31 @@ export async function runLifecycleJob(today: string): Promise<{ mailed: number; 
     console.error("Lifecycle job: deleting help-chat counters failed:", error);
   }
   return { mailed, deleted };
+}
+
+// "Wie gefällt dir GASTZILLA?" - once per account, the day after sign-up.
+// Marked per account after sending; an error on one account is logged and
+// that account is asked again on the next run.
+async function sendFeedbackRequests(today: string): Promise<number> {
+  let accounts: string[];
+  try {
+    accounts = await getUsersDueForFeedbackRequest(today);
+  } catch (error) {
+    console.error("Lifecycle job: loading accounts for the feedback mail failed:", error);
+    return 0;
+  }
+  let mailed = 0;
+  for (const userId of accounts) {
+    try {
+      if (await sendFeedbackRequestMail(userId, today)) {
+        await markFeedbackRequestSent(userId);
+        mailed += 1;
+      }
+    } catch (error) {
+      console.error(`Lifecycle job: feedback mail for account ${userId} failed:`, error);
+    }
+  }
+  return mailed;
 }
 
 // The date a mail talks about.

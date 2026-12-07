@@ -3,14 +3,13 @@ import { err } from "@/i18n/errors";
 import { signFeedbackToken } from "@/lib/feedback-token";
 
 vi.mock("@/repositories/review-repository", () => ({
-  submitReviewForEvent: vi.fn(),
-  getFeedbackEventInfo: vi.fn(),
+  submitReviewForAccount: vi.fn(),
   getReview: vi.fn(),
   approveReview: vi.fn(),
   deleteReview: vi.fn(),
 }));
 vi.mock("@/repositories/user-repository", () => ({
-  getUserContact: vi.fn(),
+  getFeedbackAccount: vi.fn(),
   disableFeedbackMails: vi.fn(async () => {}),
 }));
 vi.mock("@/lib/email", () => ({ sendEmail: vi.fn(async () => {}) }));
@@ -21,12 +20,12 @@ const users = await import("@/repositories/user-repository");
 const { sendEmail } = await import("@/lib/email");
 
 const SECRET = "test-secret";
-const EVENT_ID = "11111111-1111-4111-8111-111111111111";
 const REVIEW_ID = "22222222-2222-4222-8222-222222222222";
 const USER_ID = "33333333-3333-4333-8333-333333333333";
 const TODAY = "2026-11-19";
 
-const feedbackToken = signFeedbackToken({ kind: "feedback", id: EVENT_ID, exp: "2026-12-19" }, SECRET);
+// The feedback link belongs to the account (sent the day after sign-up).
+const feedbackToken = signFeedbackToken({ kind: "feedback", id: USER_ID, exp: "2026-12-19" }, SECRET);
 const moderateToken = signFeedbackToken({ kind: "moderate", id: REVIEW_ID }, SECRET);
 const unsubscribeToken = signFeedbackToken({ kind: "unsubscribe", id: USER_ID }, SECRET);
 
@@ -53,13 +52,12 @@ const review = {
 beforeEach(() => {
   vi.stubEnv("FEEDBACK_SECRET", SECRET);
   vi.stubEnv("FEEDBACK_ADMIN_EMAIL", "");
-  vi.mocked(repo.submitReviewForEvent).mockReset();
-  vi.mocked(repo.submitReviewForEvent).mockResolvedValue({ status: "created", review });
-  vi.mocked(repo.getFeedbackEventInfo).mockReset();
+  vi.mocked(repo.submitReviewForAccount).mockReset();
+  vi.mocked(repo.submitReviewForAccount).mockResolvedValue({ status: "created", review });
   vi.mocked(repo.getReview).mockReset();
   vi.mocked(repo.approveReview).mockReset();
   vi.mocked(repo.deleteReview).mockReset();
-  vi.mocked(users.getUserContact).mockReset();
+  vi.mocked(users.getFeedbackAccount).mockReset();
   vi.mocked(users.disableFeedbackMails).mockClear();
   vi.mocked(sendEmail).mockReset();
   vi.mocked(sendEmail).mockResolvedValue(undefined);
@@ -69,7 +67,7 @@ beforeEach(() => {
 describe("submitFeedback", () => {
   it("stores the review and mails info@gastzilla.de", async () => {
     expect(await service.submitFeedback(body, "en", TODAY)).toEqual({ ok: true });
-    expect(repo.submitReviewForEvent).toHaveBeenCalledWith(EVENT_ID, {
+    expect(repo.submitReviewForAccount).toHaveBeenCalledWith(USER_ID, {
       rating: 5,
       text: body.text,
       displayName: "Anna",
@@ -89,7 +87,7 @@ describe("submitFeedback", () => {
   });
 
   it("refuses a second submission with 409", async () => {
-    vi.mocked(repo.submitReviewForEvent).mockResolvedValue({ status: "already" });
+    vi.mocked(repo.submitReviewForAccount).mockResolvedValue({ status: "already" });
     expect(await service.submitFeedback(body, "de", TODAY)).toEqual({
       ok: false,
       status: 409,
@@ -98,12 +96,12 @@ describe("submitFeedback", () => {
     expect(sendEmail).not.toHaveBeenCalled();
   });
 
-  it("answers 410 when the event is gone", async () => {
-    vi.mocked(repo.submitReviewForEvent).mockResolvedValue({ status: "missing" });
+  it("answers 410 when the account is gone", async () => {
+    vi.mocked(repo.submitReviewForAccount).mockResolvedValue({ status: "missing" });
     expect(await service.submitFeedback(body, "de", TODAY)).toEqual({
       ok: false,
       status: 410,
-      error: err("feedbackEventGone"),
+      error: err("feedbackAccountGone"),
     });
   });
 
@@ -116,7 +114,7 @@ describe("submitFeedback", () => {
       });
     }
     expect(await service.submitFeedback(body, "de", "2026-12-20")).toMatchObject({ ok: false, status: 403 });
-    expect(repo.submitReviewForEvent).not.toHaveBeenCalled();
+    expect(repo.submitReviewForAccount).not.toHaveBeenCalled();
   });
 
   it("refuses everything without FEEDBACK_SECRET", async () => {
@@ -145,20 +143,20 @@ describe("getFeedbackPageState", () => {
     expect(await service.getFeedbackPageState("x.y", TODAY)).toEqual({ kind: "invalid" });
   });
 
-  it("is gone when the event no longer exists", async () => {
-    vi.mocked(repo.getFeedbackEventInfo).mockResolvedValue(undefined);
+  it("is gone when the account no longer exists", async () => {
+    vi.mocked(users.getFeedbackAccount).mockResolvedValue(undefined);
     expect(await service.getFeedbackPageState(feedbackToken, TODAY)).toEqual({ kind: "gone" });
   });
 
   it("is done when feedback was already sent", async () => {
-    vi.mocked(repo.getFeedbackEventInfo).mockResolvedValue({ title: "Fest", ownerId: USER_ID, submitted: true });
+    vi.mocked(users.getFeedbackAccount).mockResolvedValue({ name: "Anna", submitted: true });
     expect(await service.getFeedbackPageState(feedbackToken, TODAY)).toEqual({ kind: "done" });
   });
 
-  it("shows the form with title and the account name", async () => {
-    vi.mocked(repo.getFeedbackEventInfo).mockResolvedValue({ title: "Fest", ownerId: USER_ID, submitted: false });
-    vi.mocked(users.getUserContact).mockResolvedValue({ name: "Anna", email: "a@b.de", locale: "de", feedbackMails: true });
-    expect(await service.getFeedbackPageState(feedbackToken, TODAY)).toEqual({ kind: "form", title: "Fest", ownerName: "Anna" });
+  it("shows the form with the account name", async () => {
+    vi.mocked(users.getFeedbackAccount).mockResolvedValue({ name: "Anna", submitted: false });
+    expect(await service.getFeedbackPageState(feedbackToken, TODAY)).toEqual({ kind: "form", ownerName: "Anna" });
+    expect(users.getFeedbackAccount).toHaveBeenCalledWith(USER_ID);
   });
 });
 

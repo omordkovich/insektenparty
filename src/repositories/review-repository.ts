@@ -1,7 +1,7 @@
-import { and, desc, eq, isNull, lt, max } from "drizzle-orm";
+import { and, desc, eq, lt, max, sql } from "drizzle-orm";
 import type { Locale } from "@/i18n/config";
 import { getDb } from "@/db";
-import { events, reviews, type ReviewRecord } from "@/db/schema";
+import { reviews, type ReviewRecord } from "@/db/schema";
 
 export type NewReview = { rating: number; text: string; displayName: string | null; language: Locale };
 
@@ -9,19 +9,24 @@ export type SubmitReviewResult =
   | { status: "created"; review: ReviewRecord }
   | { status: "already" | "missing" };
 
-// One transaction: marks the event as "feedback submitted" (only if it was
-// not yet) and stores the review. The conditional update is the lock against
-// a second submission (double click, two tabs).
-export async function submitReviewForEvent(eventId: string, review: NewReview): Promise<SubmitReviewResult> {
+// One transaction: marks the account as "feedback submitted" (only if it was
+// not yet; app_metadata, see user-repository) and stores the review - which
+// itself is not linked to the account. The conditional update is the lock
+// against a second submission (double click, two tabs).
+export async function submitReviewForAccount(userId: string, review: NewReview): Promise<SubmitReviewResult> {
   return getDb().transaction(async (tx) => {
-    const marked = await tx
-      .update(events)
-      .set({ feedbackSubmittedAt: new Date() })
-      .where(and(eq(events.id, eventId), isNull(events.feedbackSubmittedAt)))
-      .returning({ id: events.id });
+    const marked = (await tx.execute(
+      sql`update auth.users
+          set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb)
+            || jsonb_build_object('feedback_submitted_at', now())
+          where id = ${userId} and (raw_app_meta_data ->> 'feedback_submitted_at') is null
+          returning id`,
+    )) as unknown as { id: string }[];
     if (marked.length === 0) {
-      const [existing] = await tx.select({ id: events.id }).from(events).where(eq(events.id, eventId));
-      return { status: existing ? "already" : "missing" };
+      const existing = (await tx.execute(sql`select id from auth.users where id = ${userId}`)) as unknown as {
+        id: string;
+      }[];
+      return { status: existing.length > 0 ? "already" : "missing" };
     }
     const [row] = await tx.insert(reviews).values(review).returning();
     return { status: "created", review: row };
@@ -79,15 +84,4 @@ export async function getLatestApproval(): Promise<Date | null> {
     .from(reviews)
     .where(eq(reviews.status, "approved"));
   return row?.latest ?? null;
-}
-
-// What the feedback page needs to know about the event behind a link.
-export async function getFeedbackEventInfo(
-  eventId: string,
-): Promise<{ title: string; ownerId: string | null; submitted: boolean } | undefined> {
-  const [row] = await getDb()
-    .select({ title: events.title, ownerId: events.ownerId, submittedAt: events.feedbackSubmittedAt })
-    .from(events)
-    .where(eq(events.id, eventId));
-  return row ? { title: row.title, ownerId: row.ownerId, submitted: row.submittedAt !== null } : undefined;
 }

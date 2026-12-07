@@ -133,7 +133,7 @@ ${FAQ.map((item) => `### ${item.question}\n\n${item.answer}`).join("\n\n")}
 - [${comparisonFor("de").name}](${SITE_URL}${COMPARISON_PATH}): ${comparisonFor("de").teaser}
 - [Über uns](${SITE_URL}/about): Wer hinter ${SITE_NAME} steht und was uns wichtig ist
 - [Hilfe](${SITE_URL}${HELP_PATH}): Antworten auf häufige Fragen zur Bedienung - Registrierung, Event erstellen, Gäste, Teilen, Konto, Preise - in Deutsch, Englisch und Russisch
-- [Bewertungen](${SITE_URL}${REVIEWS_PAGE_PATH}): Bewertungen von Gastgebern nach ihrem Event, jede vor der Veröffentlichung gesichtet und in ihrer Originalsprache
+- [Bewertungen](${SITE_URL}${REVIEWS_PAGE_PATH}): Bewertungen von Gastgebern, jede vor der Veröffentlichung gesichtet und in ihrer Originalsprache
 ${Object.values(LEGAL_DOCUMENTS)
   .map((doc) => `- [${doc.title.de}](${SITE_URL}${doc.href}): ${doc.description.de}`)
   .join("\n")}

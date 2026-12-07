@@ -8,7 +8,7 @@ import { getFeedbackPageState } from "@/services/feedback-service";
 
 export const dynamic = "force-dynamic";
 
-// Reached from the feedback mail after an event - nothing for search engines.
+// Reached from the feedback mail the day after sign-up - nothing for search engines.
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await pageLocale(params);
   const t = await getTranslations({ locale, namespace: "feedback" });
@@ -47,7 +47,7 @@ export default async function FeedbackPage({ params, searchParams }: FeedbackPag
     case "form":
       return (
         <FeedbackPageShell title={t("title")}>
-          <p className="mb-6 text-center text-muted">{t("intro", { title: state.title })}</p>
+          <p className="mb-6 text-center text-muted">{t("intro")}</p>
           <FeedbackForm token={token ?? ""} defaultName={state.ownerName ?? ""} />
         </FeedbackPageShell>
       );

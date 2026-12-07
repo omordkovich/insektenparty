@@ -308,9 +308,8 @@ export function PrivacyDe() {
 
       <Section title="10. Feedback und Bewertungen">
         <p>
-          Am Tag nach einem Event mit festem Termin und mindestens einer Zusage
-          bitten wir den Veranstalter einmal per E-Mail um eine kurze Bewertung
-          von GASTZILLA. Rechtsgrundlage ist unser berechtigtes Interesse,
+          Am Tag nach deiner Registrierung bitten wir dich einmal per E-Mail um
+          eine kurze Bewertung von GASTZILLA. Rechtsgrundlage ist unser berechtigtes Interesse,
           unseren Dienst zu verbessern und mit echten Stimmen vorzustellen
           (Art. 6 Abs. 1 lit. f DSGVO; § 7 Abs. 3 UWG). Du kannst dem jederzeit
           widersprechen - über den Link „Keine Feedback-Mails mehr“ in jeder
@@ -325,8 +324,9 @@ export function PrivacyDe() {
         </List>
         <p>
           Die Bewertung wird weder mit deinem Konto noch mit deinem Event
-          verknüpft. Beim Event vermerken wir nur, dass schon ein Feedback
-          abgeschickt wurde; dieser Vermerk wird mit dem Event gelöscht.
+          verknüpft. In deinem Konto vermerken wir nur, dass wir dich um eine
+          Bewertung gebeten haben und ob schon ein Feedback abgeschickt wurde;
+          diese Vermerke werden mit deinem Konto gelöscht.
         </p>
         <p>
           Jede Bewertung lesen wir, bevor sie erscheint. Freigegebene

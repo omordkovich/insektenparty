@@ -3,32 +3,27 @@ import type { Locale } from "@/i18n/config";
 // Start page review banner: which cards it shows. Pure helpers (tested).
 
 // `language`: the language the review was written in - it is always shown
-// in that original text, on every language version of the site. Examples
-// have none (they are page copy in the page language).
-export type BannerReview = { rating: number; text: string; name: string; language?: Locale };
+// in that original text, on every language version of the site.
+export type BannerReview = { rating: number; text: string; name: string; language: Locale };
 
 // From this many cards on the strip runs endlessly (see bannerLoops).
 export const BANNER_MIN_CARDS = 6;
 export const BANNER_MAX_REVIEWS = 20;
 
-// Real (approved) reviews in every language; none yet → the labelled examples.
-export function pickBannerReviews(
+// The approved reviews in every language, as banner cards. None yet → no
+// cards: the banner and the reviews page show nothing invented.
+export function bannerReviews(
   approved: { rating: number; text: string; displayName: string | null; language: string }[],
-  examples: BannerReview[],
   // Name for a review without first name - in the review's own language, so
   // it looks the same on every language version of the site.
   fallbackName: (language: Locale) => string,
-): { items: BannerReview[]; examples: boolean } {
-  if (approved.length === 0) return { items: examples, examples: true };
-  return {
-    items: approved.map((review) => ({
-      rating: review.rating,
-      text: review.text,
-      name: review.displayName ?? fallbackName(review.language as Locale),
-      language: review.language as Locale,
-    })),
-    examples: false,
-  };
+): BannerReview[] {
+  return approved.map((review) => ({
+    rating: review.rating,
+    text: review.text,
+    name: review.displayName ?? fallbackName(review.language as Locale),
+    language: review.language as Locale,
+  }));
 }
 
 // The endless strip shows the list twice in a row; with fewer than

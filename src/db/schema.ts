@@ -58,10 +58,6 @@ export const events = pgTable("events", {
   dateReminderSentAt: timestamp("date_reminder_sent_at", {
     withTimezone: true,
   }),
-  // Feedback mail to the owner sent / feedback for this event submitted
-  // (blocks a second submission), see services/feedback-service.ts.
-  feedbackRequestSentAt: timestamp("feedback_request_sent_at", { withTimezone: true }),
-  feedbackSubmittedAt: timestamp("feedback_submitted_at", { withTimezone: true }),
   // "Ohne GASTZILLA-Hinweis" (0,99 € per event): hides the GASTZILLA badge.
   badgeHidden: boolean("badge_hidden").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true })

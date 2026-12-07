@@ -4,21 +4,25 @@ import type { LifecycleMailRow } from "@/lib/lifecycle-mails";
 type Row = LifecycleMailRow & { id: string; ownerId: string | null; title: string; slug: string };
 
 let rows: Row[] = [];
+// Accounts the feedback mail is due for (see getUsersDueForFeedbackRequest).
+let dueAccounts: string[] = [];
 
 vi.mock("@/repositories/event-repository", () => ({
   getAllLifecycleRows: vi.fn(async () => rows),
   deleteEventById: vi.fn(async (id: string) => {
     rows = rows.filter((r) => r.id !== id);
   }),
-  markFeedbackRequestSent: vi.fn(async (id: string) => {
-    const row = rows.find((r) => r.id === id);
-    if (row) row.feedbackRequestSentAt = new Date();
-  }),
   markMailSent: vi.fn(async (id: string, kind: string) => {
     const row = rows.find((r) => r.id === id);
     if (!row) return;
     if (kind === "deletion_notice") row.deletionNoticeSentAt = new Date();
     else row.dateReminderSentAt = new Date();
+  }),
+}));
+vi.mock("@/repositories/user-repository", () => ({
+  getUsersDueForFeedbackRequest: vi.fn(async () => dueAccounts),
+  markFeedbackRequestSent: vi.fn(async (id: string) => {
+    dueAccounts = dueAccounts.filter((account) => account !== id);
   }),
 }));
 vi.mock("@/repositories/review-repository", () => ({
@@ -34,6 +38,7 @@ vi.mock("@/services/notification-service", () => ({
 
 const { runLifecycleJob } = await import("@/services/lifecycle-job-service");
 const repo = await import("@/repositories/event-repository");
+const users = await import("@/repositories/user-repository");
 const { deleteHelpUsageBefore } = await import("@/repositories/help-usage-repository");
 const { sendFeedbackRequestMail, sendLifecycleMail } = await import("@/services/notification-service");
 
@@ -51,9 +56,6 @@ function row(id: string, overrides: Partial<Row> = {}): Row {
     pollStartedOn: null,
     deletionNoticeSentAt: null,
     dateReminderSentAt: null,
-    acceptedGuests: 0,
-    feedbackRequestSentAt: null,
-    feedbackSubmittedAt: null,
     ...overrides,
   };
 }
@@ -67,7 +69,7 @@ describe("runLifecycleJob", () => {
     vi.mocked(sendLifecycleMail).mockResolvedValue(true);
     vi.mocked(sendFeedbackRequestMail).mockReset();
     vi.mocked(sendFeedbackRequestMail).mockResolvedValue(true);
-    vi.mocked(repo.markFeedbackRequestSent).mockClear();
+    vi.mocked(users.markFeedbackRequestSent).mockClear();
     vi.spyOn(console, "error").mockImplementation(() => {}).mockClear();
   });
 
@@ -176,40 +178,53 @@ describe("runLifecycleJob", () => {
 describe("runLifecycleJob - feedback mail", () => {
   beforeEach(() => {
     rows = [];
-    vi.mocked(sendLifecycleMail).mockReset();
-    vi.mocked(sendLifecycleMail).mockResolvedValue(true);
+    dueAccounts = [];
     vi.mocked(sendFeedbackRequestMail).mockReset();
     vi.mocked(sendFeedbackRequestMail).mockResolvedValue(true);
-    vi.mocked(repo.markFeedbackRequestSent).mockClear();
+    vi.mocked(users.getUsersDueForFeedbackRequest).mockClear();
+    vi.mocked(users.markFeedbackRequestSent).mockClear();
     vi.spyOn(console, "error").mockImplementation(() => {}).mockClear();
   });
 
-  it("sends it the day after the event and marks it, once", async () => {
-    rows = [row("a", { acceptedGuests: 2 })];
-    expect(await runLifecycleJob("2026-12-02")).toEqual({ mailed: 1, deleted: 0 });
-    expect(sendFeedbackRequestMail).toHaveBeenCalledWith(expect.objectContaining({ id: "a" }), "2026-12-02");
-    expect(repo.markFeedbackRequestSent).toHaveBeenCalledWith("a");
+  it("asks for accounts registered before today", async () => {
+    await runLifecycleJob("2026-12-02");
+    expect(users.getUsersDueForFeedbackRequest).toHaveBeenCalledWith("2026-12-02");
+  });
+
+  it("mails every due account once and marks it", async () => {
+    dueAccounts = ["u1", "u2"];
+    expect(await runLifecycleJob("2026-12-02")).toEqual({ mailed: 2, deleted: 0 });
+    expect(sendFeedbackRequestMail).toHaveBeenCalledWith("u1", "2026-12-02");
+    expect(users.markFeedbackRequestSent).toHaveBeenCalledWith("u1");
+    expect(users.markFeedbackRequestSent).toHaveBeenCalledWith("u2");
     expect(await runLifecycleJob("2026-12-02")).toEqual({ mailed: 0, deleted: 0 });
-    expect(sendFeedbackRequestMail).toHaveBeenCalledTimes(1);
+    expect(sendFeedbackRequestMail).toHaveBeenCalledTimes(2);
   });
 
   it("does not mark it when nothing was sent", async () => {
     vi.mocked(sendFeedbackRequestMail).mockResolvedValue(false);
-    rows = [row("a", { acceptedGuests: 2 })];
+    dueAccounts = ["u1"];
     expect(await runLifecycleJob("2026-12-02")).toEqual({ mailed: 0, deleted: 0 });
-    expect(repo.markFeedbackRequestSent).not.toHaveBeenCalled();
+    expect(users.markFeedbackRequestSent).not.toHaveBeenCalled();
   });
 
-  it("keeps going after an error on one event", async () => {
+  it("keeps going after an error on one account", async () => {
     vi.mocked(sendFeedbackRequestMail).mockRejectedValueOnce(new Error("smtp"));
-    rows = [row("a", { acceptedGuests: 1 }), row("b", { acceptedGuests: 1 })];
+    dueAccounts = ["u1", "u2"];
     expect(await runLifecycleJob("2026-12-02")).toEqual({ mailed: 1, deleted: 0 });
-    expect(repo.markFeedbackRequestSent).toHaveBeenCalledWith("b");
+    expect(users.markFeedbackRequestSent).toHaveBeenCalledWith("u2");
+    expect(users.markFeedbackRequestSent).not.toHaveBeenCalledWith("u1");
     expect(console.error).toHaveBeenCalled();
   });
 
-  it("skips events without accepted guests", async () => {
-    rows = [row("a", { acceptedGuests: 0 })];
+  it("keeps running when loading the due accounts fails", async () => {
+    vi.mocked(users.getUsersDueForFeedbackRequest).mockRejectedValueOnce(new Error("db"));
+    await expect(runLifecycleJob("2026-12-02")).resolves.toEqual({ mailed: 0, deleted: 0 });
+    expect(console.error).toHaveBeenCalled();
+  });
+
+  it("no longer mails the host after an event", async () => {
+    rows = [row("a")];
     await runLifecycleJob("2026-12-02");
     expect(sendFeedbackRequestMail).not.toHaveBeenCalled();
   });

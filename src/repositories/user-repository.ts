@@ -64,3 +64,47 @@ export async function disableFeedbackMails(userId: string): Promise<void> {
         where id = ${userId}`,
   );
 }
+
+// --- Feedback mail (one per account, the day after sign-up) -------------------
+// Both marks live in app_metadata: unlike user_metadata, users cannot change
+// it themselves (so no second feedback by clearing the mark).
+
+// Accounts the feedback mail is due for on `today` (YYYY-MM-DD, Berlin):
+// e-mail confirmed and AGB accepted before today, not yet asked, no feedback
+// sent and not unsubscribed. No upper bound, so a skipped day is caught up.
+export async function getUsersDueForFeedbackRequest(today: string): Promise<string[]> {
+  const rows = (await getDb().execute(
+    sql`select id from auth.users
+        where email is not null
+          and email_confirmed_at < ((${today}::date)::timestamp at time zone 'Europe/Berlin')
+          and (raw_user_meta_data ->> 'terms_accepted_at') is not null
+          and (raw_user_meta_data ->> 'terms_accepted_at')::timestamptz
+            < ((${today}::date)::timestamp at time zone 'Europe/Berlin')
+          and coalesce(raw_user_meta_data ->> 'feedback_mails', 'true') <> 'false'
+          and (raw_app_meta_data ->> 'feedback_request_sent_at') is null
+          and (raw_app_meta_data ->> 'feedback_submitted_at') is null`,
+  )) as unknown as { id: string }[];
+  return rows.map((row) => row.id);
+}
+
+export async function markFeedbackRequestSent(userId: string): Promise<void> {
+  await getDb().execute(
+    sql`update auth.users
+        set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb)
+          || jsonb_build_object('feedback_request_sent_at', now())
+        where id = ${userId}`,
+  );
+}
+
+// What the feedback page needs to know about the account behind a link;
+// undefined when the account was deleted.
+export async function getFeedbackAccount(
+  userId: string,
+): Promise<{ name: string | null; submitted: boolean } | undefined> {
+  const rows = (await getDb().execute(
+    sql`select ${nameColumn}, (raw_app_meta_data ->> 'feedback_submitted_at') is not null as submitted
+        from auth.users where id = ${userId}`,
+  )) as unknown as { name: string | null; submitted: boolean }[];
+  const row = rows[0];
+  return row ? { name: row.name, submitted: row.submitted } : undefined;
+}

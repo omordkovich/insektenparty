@@ -32,7 +32,6 @@ describe("owner notifications", () => {
 });
 
 describe("sendFeedbackRequestMail", () => {
-  const event = { id: "11111111-1111-4111-8111-111111111111", ownerId: "owner-1", title: "Sommerfest" };
   const owner = { name: "Anna", email: "anna@example.de", locale: "en" as const, feedbackMails: true };
 
   beforeEach(() => {
@@ -42,30 +41,31 @@ describe("sendFeedbackRequestMail", () => {
     vi.mocked(getUserContact).mockResolvedValue(owner);
   });
 
-  it("mails the owner in the account language with feedback and unsubscribe links", async () => {
-    expect(await sendFeedbackRequestMail(event, "2026-11-19")).toBe(true);
+  it("mails the account in its language with feedback and unsubscribe links", async () => {
+    expect(await sendFeedbackRequestMail("owner-1", "2026-11-19")).toBe(true);
     const mail = vi.mocked(sendEmail).mock.calls[0][0];
     expect(mail.to).toBe("anna@example.de");
-    expect(mail.subject).toBe("How was “Sommerfest”?");
+    expect(getUserContact).toHaveBeenCalledWith("owner-1");
+    expect(mail.subject).toBe("How do you like GASTZILLA?");
     expect(mail.text).toMatch(/\/en\/feedback\?t=/);
     expect(mail.text).toMatch(/\/en\/feedback\/abmelden\?t=/);
     expect(mail.html).toBeDefined();
   });
 
-  it("sends nothing to an owner who unsubscribed", async () => {
+  it("sends nothing to an account that unsubscribed", async () => {
     vi.mocked(getUserContact).mockResolvedValue({ ...owner, feedbackMails: false });
-    expect(await sendFeedbackRequestMail(event, "2026-11-19")).toBe(false);
+    expect(await sendFeedbackRequestMail("owner-1", "2026-11-19")).toBe(false);
     expect(sendEmail).not.toHaveBeenCalled();
   });
 
   it("sends nothing without FEEDBACK_SECRET", async () => {
     vi.stubEnv("FEEDBACK_SECRET", "");
-    expect(await sendFeedbackRequestMail(event, "2026-11-19")).toBe(false);
+    expect(await sendFeedbackRequestMail("owner-1", "2026-11-19")).toBe(false);
     expect(sendEmail).not.toHaveBeenCalled();
   });
 
-  it("sends nothing without an owner e-mail", async () => {
+  it("sends nothing without an e-mail address", async () => {
     vi.mocked(getUserContact).mockResolvedValue({ ...owner, email: null });
-    expect(await sendFeedbackRequestMail(event, "2026-11-19")).toBe(false);
+    expect(await sendFeedbackRequestMail("owner-1", "2026-11-19")).toBe(false);
   });
 });

@@ -7,16 +7,10 @@ import { getFeedbackSecret, signFeedbackToken, verifyFeedbackToken, type Feedbac
 import { SITE_URL } from "@/lib/site";
 import { isUuid, validateFeedback } from "@/lib/validation";
 import type { ReviewRecord } from "@/db/schema";
-import {
-  approveReview,
-  deleteReview,
-  getFeedbackEventInfo,
-  getReview,
-  submitReviewForEvent,
-} from "@/repositories/review-repository";
-import { disableFeedbackMails, getUserContact } from "@/repositories/user-repository";
+import { approveReview, deleteReview, getReview, submitReviewForAccount } from "@/repositories/review-repository";
+import { disableFeedbackMails, getFeedbackAccount } from "@/repositories/user-repository";
 
-// Host feedback: the feedback page (link from the mail after the event), the
+// Host feedback: the feedback page (link from the mail the day after sign-up), the
 // moderation by info@gastzilla.de ("Posten" / "Löschen") and the unsubscribe
 // link. Pages only READ (getFeedbackPageState, getModerationState): mail
 // scanners open links, so every change needs the POST from a button.
@@ -44,16 +38,15 @@ export type FeedbackPageState =
   | { kind: "invalid" }
   | { kind: "gone" }
   | { kind: "done" }
-  | { kind: "form"; title: string; ownerName: string | null };
+  | { kind: "form"; ownerName: string | null };
 
 export async function getFeedbackPageState(token: string | undefined, today: string): Promise<FeedbackPageState> {
-  const eventId = tokenId(token, "feedback", today);
-  if (!eventId) return { kind: "invalid" };
-  const event = await getFeedbackEventInfo(eventId);
-  if (!event) return { kind: "gone" };
-  if (event.submitted) return { kind: "done" };
-  const owner = event.ownerId ? await getUserContact(event.ownerId) : null;
-  return { kind: "form", title: event.title, ownerName: owner?.name ?? null };
+  const userId = tokenId(token, "feedback", today);
+  if (!userId) return { kind: "invalid" };
+  const account = await getFeedbackAccount(userId);
+  if (!account) return { kind: "gone" };
+  if (account.submitted) return { kind: "done" };
+  return { kind: "form", ownerName: account.name };
 }
 
 export async function submitFeedback(
@@ -62,17 +55,17 @@ export async function submitFeedback(
   today: string,
 ): Promise<{ ok: true } | Failure<400 | 403 | 409 | 410>> {
   const { token, ...fields } = bodyRecord(body);
-  const eventId = tokenId(token, "feedback", today);
-  if (!eventId) return { ok: false, status: 403, error: LINK_INVALID };
+  const userId = tokenId(token, "feedback", today);
+  if (!userId) return { ok: false, status: 403, error: LINK_INVALID };
 
   const input = validateFeedback(fields);
   if (!input.ok) return { ok: false, status: 400, error: input.error };
 
-  const result = await submitReviewForEvent(eventId, { ...input.value, language: locale });
+  const result = await submitReviewForAccount(userId, { ...input.value, language: locale });
   if (result.status !== "created") {
     return result.status === "already"
       ? { ok: false, status: 409, error: err("feedbackAlreadySent") }
-      : { ok: false, status: 410, error: err("feedbackEventGone") };
+      : { ok: false, status: 410, error: err("feedbackAccountGone") };
   }
 
   try {

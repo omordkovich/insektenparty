@@ -6,8 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ReviewFigure } from "@/components/ReviewFigure";
 import { reviewCardTexts } from "@/components/review-card-texts";
 import { localizedPath, pageMetadata } from "@/lib/page-metadata";
-import { EXAMPLE_REVIEWS } from "@/lib/example-reviews";
-import { pickBannerReviews } from "@/lib/reviews-banner";
+import { bannerReviews } from "@/lib/reviews-banner";
 import { REVIEWS_PAGE_LIMIT, REVIEWS_PAGE_PATH } from "@/lib/reviews-page";
 import { SITE_URL } from "@/lib/site";
 import { reviewsPageStructuredData } from "@/lib/structured-data";
@@ -21,7 +20,7 @@ const loadReviews = cache(async () => {
   try {
     return await getApprovedReviews(REVIEWS_PAGE_LIMIT);
   } catch (error) {
-    // Never break the page over the database: show the examples instead.
+    // Never break the page over the database: show it as empty instead.
     console.error("Reviews page: loading reviews failed:", error);
     return [];
   }
@@ -39,22 +38,22 @@ export async function generateMetadata({ params }: LocaleParams) {
       locale,
       alternates: true,
     }),
-    // Examples only: nothing a search engine should list as reviews.
+    // No reviews yet: nothing a search engine should list.
     ...(approved.length === 0 ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
 // All approved reviews, newest first - every language, each in its original
 // text (the same list on /bewertungen, /en/... and /ru/...; only the frame
-// follows the page language). Until the first one is approved it shows the
-// labelled examples of the start page banner.
+// follows the page language). Until the first one is approved it only says
+// so - nothing links here then (the start page banner is hidden).
 export default async function ReviewsPage({ params }: LocaleParams) {
   const locale = await pageLocale(params);
   const t = await getTranslations("reviewsPage");
   const tr = await getTranslations("reviews");
   const approved = await loadReviews();
-  const cardTexts = await reviewCardTexts(locale);
-  const { items, examples } = pickBannerReviews(approved, EXAMPLE_REVIEWS, cardTexts.fallbackName);
+  const cardTexts = await reviewCardTexts();
+  const items = bannerReviews(approved, cardTexts.fallbackName);
 
   return (
     <ContentPage title={t("title")}>
@@ -66,8 +65,8 @@ export default async function ReviewsPage({ params }: LocaleParams) {
         })}
       />
       <p className="text-center text-lg text-muted">{t("intro")}</p>
-      {examples ? (
-        <p className="mt-6 rounded-2xl bg-honey/15 px-4 py-3 text-center text-sm">{t("examplesNote")}</p>
+      {items.length === 0 ? (
+        <p className="mt-6 rounded-2xl bg-honey/15 px-4 py-3 text-center text-sm">{t("empty")}</p>
       ) : (
         <p className="mt-4 text-center text-sm font-bold text-leaf-dark">{t("count", { count: items.length })}</p>
       )}
@@ -77,12 +76,12 @@ export default async function ReviewsPage({ params }: LocaleParams) {
             <ReviewFigure
               review={review}
               texts={cardTexts.forReview(review)}
-              date={examples ? null : approved[index]?.approvedAt}
+              date={approved[index]?.approvedAt}
             />
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-center text-xs text-muted">{examples ? tr("examplesNote") : tr("verification")}</p>
+      {items.length > 0 ? <p className="mt-6 text-center text-xs text-muted">{tr("verification")}</p> : null}
     </ContentPage>
   );
 }

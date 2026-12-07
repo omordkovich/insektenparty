@@ -291,8 +291,8 @@ export function PrivacyEn() {
 
       <Section title="10. Feedback and reviews">
         <p>
-          The day after an event with a fixed date and at least one acceptance,
-          we email the host once to ask for a short review of GASTZILLA. The
+          The day after you sign up, we email you once to ask for a short
+          review of GASTZILLA. The
           legal basis is our legitimate interest in improving our service and
           presenting it with real voices (Art. 6(1)(f) GDPR; § 7(3) UWG, German
           Unfair Competition Act). You can object at any time - via the “No more
@@ -307,9 +307,10 @@ export function PrivacyEn() {
           <li>the language of the form and the times it was received and approved.</li>
         </List>
         <p>
-          The review is linked neither to your account nor to your event. With
-          the event we only note that feedback has already been sent; this note
-          is deleted together with the event.
+          The review is linked neither to your account nor to your event. In
+          your account we only note that we have asked you for a review and
+          whether feedback has already been sent; these notes are deleted
+          together with your account.
         </p>
         <p>
           We read every review before it appears. Approved reviews are shown on

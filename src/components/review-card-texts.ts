@@ -14,9 +14,8 @@ export type ReviewCardTexts = {
 
 // Texts of a review card. A real review is shown entirely in the language
 // it was written in - quote marks, "no name" label, date, star label - so it
-// looks exactly the same on every language version of the site. Examples
-// (no language of their own) use the page language.
-export async function reviewCardTexts(pageLocale: Locale) {
+// looks exactly the same on every language version of the site.
+export async function reviewCardTexts() {
   const translators = Object.fromEntries(
     await Promise.all(
       LOCALES.map(async (locale) => [locale, await getTranslations({ locale, namespace: "reviews" })] as const),
@@ -26,7 +25,7 @@ export async function reviewCardTexts(pageLocale: Locale) {
   return {
     fallbackName: (language: Locale) => translators[language]("fallbackName"),
     forReview(review: BannerReview): ReviewCardTexts {
-      const lang = review.language ?? pageLocale;
+      const lang = review.language;
       const t = translators[lang];
       const dateFormat = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "Europe/Berlin" });
       return {

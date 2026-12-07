@@ -8,7 +8,7 @@ export const REVIEWS_PAGE_PATH = "/bewertungen";
 export const REVIEWS_PAGE_LIMIT = 200;
 
 // Sitemap: the page in every language once there is an approved review -
-// while it shows nothing but examples it is noindex. Dated by the newest
+// while there is none it is empty and noindex. Dated by the newest
 // approval (YYYY-MM-DD).
 export function reviewsSitemapEntries(latest: Date | null): { locale: Locale; lastModified: string }[] {
   if (!latest) return [];

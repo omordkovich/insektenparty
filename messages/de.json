@@ -432,12 +432,12 @@
     "viaPhone": "per {channel} an {phone}",
     "messageLine": "Nachricht: {message}",
     "replyHint": "Antworte einfach auf diese E-Mail, um {name} das Passwort zu schicken.",
-    "feedbackSubject": "Wie war „{title}“?",
-    "feedbackGreeting": "Danke, dass du „{title}“ mit GASTZILLA geplant hast!",
-    "feedbackAsk": "Wie lief es mit den Zusagen? Sag uns in ein, zwei Sätzen, wie es dir gefallen hat. Nach einer kurzen Prüfung erscheint deine Bewertung vielleicht auf gastzilla.de.",
+    "feedbackSubject": "Wie gefällt dir GASTZILLA?",
+    "feedbackGreeting": "Danke, dass du dich bei GASTZILLA registriert hast!",
+    "feedbackAsk": "Wie gefällt es dir bisher? Sag uns in ein, zwei Sätzen, was gut ist und was wir besser machen können. Nach einer kurzen Prüfung erscheint deine Bewertung vielleicht auf gastzilla.de.",
     "feedbackButton": "Feedback geben",
     "feedbackLinkLine": "Feedback geben: {link}",
-    "feedbackWhy": "Du bekommst diese E-Mail einmal nach deinem Event. Der Link gilt 30 Tage.",
+    "feedbackWhy": "Du bekommst diese E-Mail einmal nach deiner Registrierung. Der Link gilt 30 Tage.",
     "feedbackUnsubscribe": "Keine Feedback-Mails mehr",
     "feedbackUnsubscribeLine": "Keine Feedback-Mails mehr: {link}"
   },
@@ -573,8 +573,8 @@
     "reviewTextTooLong": "Bitte schreib höchstens {max} Zeichen.",
     "publishConsentRequired": "Bitte bestätige, dass wir deine Bewertung veröffentlichen dürfen.",
     "feedbackLinkInvalid": "Dieser Link ist ungültig oder abgelaufen.",
-    "feedbackAlreadySent": "Für dieses Event ist schon ein Feedback angekommen. Danke!",
-    "feedbackEventGone": "Dieses Event gibt es nicht mehr.",
+    "feedbackAlreadySent": "Dein Feedback ist schon angekommen. Danke!",
+    "feedbackAccountGone": "Dieses Konto gibt es nicht mehr.",
     "feedbackSendFailed": "Dein Feedback konnte nicht gesendet werden. Bitte versuch es später noch einmal.",
     "helpAskFailed": "Deine Frage konnte gerade nicht beantwortet werden. Schreib uns gern eine E-Mail."
   },
@@ -609,7 +609,7 @@
     "updateText": "Unsere AGB haben einen neuen Stand ({date}). Damit du weiter Events anlegen und Erweiterungen kaufen kannst, brauchen wir deine Zustimmung. Deine bestehenden Events und bereits gekaufte Erweiterungen bleiben, wie sie sind.",
     "updateCheckbox": "Ich stimme den geänderten <terms>AGB</terms> zu.",
     "googleText": "Dein Konto wurde über Google angelegt. Bevor du loslegen kannst, brauchen wir noch deine Zustimmung:",
-    "feedbackNotice": "Nach deinem Event bitten wir dich einmal per E-Mail um eine kurze Bewertung. Das kannst du mit einem Klick abbestellen."
+    "feedbackNotice": "Am Tag nach deiner Registrierung bitten wir dich einmal per E-Mail um eine kurze Bewertung. Das kannst du mit einem Klick abbestellen."
   },
   "guestForm": {
     "abbrechen": "Abbrechen",
@@ -681,9 +681,9 @@
     "copiedAnnouncement": "Einladungstext kopiert"
   },
   "feedback": {
-    "metaTitle": "Feedback zu deinem Event",
-    "title": "Wie war dein Event?",
-    "intro": "Danke, dass du „{title}“ mit GASTZILLA geplant hast. Erzähl uns kurz, wie es lief.",
+    "metaTitle": "Feedback zu GASTZILLA",
+    "title": "Wie gefällt dir GASTZILLA?",
+    "intro": "Danke, dass du GASTZILLA nutzt. Erzähl uns kurz, wie es dir gefällt.",
     "ratingLabel": "Deine Bewertung",
     "starLabel": "{n, plural, one {# von 5 Sternen} other {# von 5 Sternen}}",
     "textLabel": "Dein Feedback",
@@ -700,22 +700,20 @@
     "invalidTitle": "Link ungültig",
     "invalidText": "Dieser Link ist ungültig oder abgelaufen. Feedback-Links gelten 30 Tage.",
     "doneTitle": "Schon erledigt",
-    "doneText": "Für dieses Event ist dein Feedback schon angekommen. Danke!",
-    "goneTitle": "Event nicht mehr da",
-    "goneText": "Dieses Event gibt es nicht mehr, daher können wir kein Feedback mehr annehmen.",
+    "doneText": "Dein Feedback ist schon angekommen. Danke!",
+    "goneTitle": "Konto nicht mehr da",
+    "goneText": "Dieses Konto gibt es nicht mehr, daher können wir kein Feedback mehr annehmen.",
     "homeLink": "Zur Startseite",
     "unsubscribeMetaTitle": "Feedback-Mails abbestellen",
     "unsubscribeTitle": "Keine Feedback-Mails mehr?",
-    "unsubscribeText": "Nach einem Event bitten wir dich einmal per E-Mail um eine kurze Bewertung. Wenn du das nicht möchtest, bestell es hier ab.",
+    "unsubscribeText": "Nach deiner Registrierung bitten wir dich einmal per E-Mail um eine kurze Bewertung. Wenn du das nicht möchtest, bestell es hier ab.",
     "unsubscribeButton": "Keine Feedback-Mails mehr",
     "unsubscribedTitle": "Abbestellt",
     "unsubscribedText": "Du bekommst von uns keine Feedback-Mails mehr. Alle anderen E-Mails zu deinen Events bleiben unverändert."
   },
   "reviews": {
     "title": "Was Gastgeber sagen",
-    "examplesLabel": "(Beispiele)",
-    "verification": "Bewertungen stammen von Gastgebern nach ihrem Event und werden vor der Veröffentlichung von uns gesichtet.",
-    "examplesNote": "Das sind Beispiel-Bewertungen. Echte Bewertungen folgen bald.",
+    "verification": "Bewertungen stammen von registrierten Gastgebern und werden vor der Veröffentlichung von uns gesichtet.",
     "fallbackName": "Gastgeber:in",
     "prev": "Vorherige Bewertung",
     "next": "Nächste Bewertung",
@@ -725,10 +723,10 @@
   },
   "reviewsPage": {
     "metaTitle": "Bewertungen & Erfahrungen von Gastgebern - GASTZILLA",
-    "description": "Was Gastgeber nach ihrem Event über GASTZILLA sagen: Bewertungen zu Online-Einladung, Zusagen und Gästeliste - jede vor der Veröffentlichung gesichtet.",
+    "description": "Was Gastgeber über GASTZILLA sagen: Bewertungen zu Online-Einladung, Zusagen und Gästeliste - jede vor der Veröffentlichung gesichtet.",
     "title": "Bewertungen von Gastgebern",
-    "intro": "Nach einem Event mit festem Termin und mindestens einer Zusage bitten wir den Gastgeber per E-Mail um eine kurze Bewertung. Hier stehen alle, die wir freigegeben haben - die neuesten zuerst, jede in der Sprache, in der sie geschrieben wurde.",
-    "examplesNote": "Es gibt noch keine freigegebenen Bewertungen. Die Karten unten sind Beispiele und stammen nicht von echten Gastgebern.",
+    "intro": "Am Tag nach der Registrierung bitten wir jeden Gastgeber einmal per E-Mail um eine kurze Bewertung. Hier stehen alle, die wir freigegeben haben - die neuesten zuerst, jede in der Sprache, in der sie geschrieben wurde.",
+    "empty": "Es gibt noch keine Bewertungen. Sobald wir die ersten geprüft und freigegeben haben, stehen sie hier.",
     "count": "{count, plural, one {# Bewertung} other {# Bewertungen}}"
   },
   "designs": {

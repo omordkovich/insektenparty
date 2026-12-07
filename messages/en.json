@@ -432,12 +432,12 @@
     "viaPhone": "via {channel} to {phone}",
     "messageLine": "Message: {message}",
     "replyHint": "Just reply to this email to send {name} the password.",
-    "feedbackSubject": "How was “{title}”?",
-    "feedbackGreeting": "Thanks for planning “{title}” with GASTZILLA!",
-    "feedbackAsk": "How did collecting replies go? Tell us in a sentence or two what you thought. After a quick check, your review may appear on gastzilla.de.",
+    "feedbackSubject": "How do you like GASTZILLA?",
+    "feedbackGreeting": "Thanks for signing up to GASTZILLA!",
+    "feedbackAsk": "How are you finding it so far? Tell us in a sentence or two what works well and what we could do better. After a quick check, your review may appear on gastzilla.de.",
     "feedbackButton": "Give feedback",
     "feedbackLinkLine": "Give feedback: {link}",
-    "feedbackWhy": "You get this email once after your event. The link is valid for 30 days.",
+    "feedbackWhy": "You get this email once after signing up. The link is valid for 30 days.",
     "feedbackUnsubscribe": "No more feedback emails",
     "feedbackUnsubscribeLine": "No more feedback emails: {link}"
   },
@@ -573,8 +573,8 @@
     "reviewTextTooLong": "Please write no more than {max} characters.",
     "publishConsentRequired": "Please confirm that we may publish your review.",
     "feedbackLinkInvalid": "This link is invalid or has expired.",
-    "feedbackAlreadySent": "We have already received feedback for this event. Thank you!",
-    "feedbackEventGone": "This event no longer exists.",
+    "feedbackAlreadySent": "We have already received your feedback. Thank you!",
+    "feedbackAccountGone": "This account no longer exists.",
     "feedbackSendFailed": "Your feedback could not be sent. Please try again later.",
     "helpAskFailed": "Your question couldn't be answered right now. Feel free to email us."
   },
@@ -609,7 +609,7 @@
     "updateText": "Our terms have a new version ({date}). To keep creating events and buying extras, we need your consent. Your existing events and the extras you bought stay as they are.",
     "updateCheckbox": "I agree to the updated <terms>terms</terms>.",
     "googleText": "Your account was created with Google. Before you get started, we need your consent:",
-    "feedbackNotice": "After your event, we’ll email you once to ask for a short review. You can unsubscribe with one click."
+    "feedbackNotice": "The day after you sign up, we’ll ask you once by email for a short review. You can unsubscribe with one click."
   },
   "guestForm": {
     "abbrechen": "Cancel",
@@ -681,9 +681,9 @@
     "copiedAnnouncement": "Invitation text copied"
   },
   "feedback": {
-    "metaTitle": "Feedback on your event",
-    "title": "How was your event?",
-    "intro": "Thanks for planning “{title}” with GASTZILLA. Tell us briefly how it went.",
+    "metaTitle": "Feedback on GASTZILLA",
+    "title": "How do you like GASTZILLA?",
+    "intro": "Thanks for using GASTZILLA. Tell us briefly what you think.",
     "ratingLabel": "Your rating",
     "starLabel": "{n, plural, one {# out of 5 stars} other {# out of 5 stars}}",
     "textLabel": "Your feedback",
@@ -700,22 +700,20 @@
     "invalidTitle": "Invalid link",
     "invalidText": "This link is invalid or has expired. Feedback links are valid for 30 days.",
     "doneTitle": "Already done",
-    "doneText": "We have already received your feedback for this event. Thank you!",
-    "goneTitle": "Event no longer available",
-    "goneText": "This event no longer exists, so we can’t accept feedback for it any more.",
+    "doneText": "We have already received your feedback. Thank you!",
+    "goneTitle": "Account no longer available",
+    "goneText": "This account no longer exists, so we can’t accept feedback for it any more.",
     "homeLink": "Go to the start page",
     "unsubscribeMetaTitle": "Unsubscribe from feedback emails",
     "unsubscribeTitle": "No more feedback emails?",
-    "unsubscribeText": "After an event, we ask you once by email for a short review. If you’d rather not, unsubscribe here.",
+    "unsubscribeText": "After you sign up, we ask you once by email for a short review. If you’d rather not, unsubscribe here.",
     "unsubscribeButton": "No more feedback emails",
     "unsubscribedTitle": "Unsubscribed",
     "unsubscribedText": "You won’t get any more feedback emails from us. All other emails about your events stay as they are."
   },
   "reviews": {
     "title": "What hosts say",
-    "examplesLabel": "(examples)",
-    "verification": "Reviews come from hosts after their event and are checked by us before they appear.",
-    "examplesNote": "These are example reviews. Real reviews are coming soon.",
+    "verification": "Reviews come from registered hosts and are checked by us before they appear.",
     "fallbackName": "Host",
     "prev": "Previous review",
     "next": "Next review",
@@ -725,10 +723,10 @@
   },
   "reviewsPage": {
     "metaTitle": "Reviews and experiences from hosts - GASTZILLA",
-    "description": "What hosts say about GASTZILLA after their event: reviews of online invitations, RSVPs and guest lists - each one checked before it appears.",
+    "description": "What hosts say about GASTZILLA: reviews of online invitations, RSVPs and guest lists - each one checked before it appears.",
     "title": "Reviews from hosts",
-    "intro": "After an event with a fixed date and at least one acceptance, we email the host to ask for a short review. Here are all the reviews we have approved - newest first, each in the language it was written in.",
-    "examplesNote": "There are no approved reviews yet. The cards below are examples and do not come from real hosts.",
+    "intro": "The day after signing up, we email each host once to ask for a short review. Here are all the reviews we have approved - newest first, each in the language it was written in.",
+    "empty": "There are no reviews yet. As soon as we have checked and approved the first ones, they will appear here.",
     "count": "{count, plural, one {# review} other {# reviews}}"
   },
   "designs": {

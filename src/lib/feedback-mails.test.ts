@@ -6,8 +6,8 @@ const UNSUB = "https://gastzilla.de/feedback/abmelden?t=ghi.jkl";
 
 describe("buildFeedbackRequestMail", () => {
   it("asks for feedback in German with both links", () => {
-    const mail = buildFeedbackRequestMail({ title: "Sommerfest", feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, "de");
-    expect(mail.subject).toBe("Wie war „Sommerfest“?");
+    const mail = buildFeedbackRequestMail({ feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, "de");
+    expect(mail.subject).toBe("Wie gefällt dir GASTZILLA?");
     expect(mail.text).toContain(FEEDBACK);
     expect(mail.text).toContain(UNSUB);
     expect(mail.html).toContain(`href="${escapeHtml(FEEDBACK)}"`);
@@ -15,20 +15,19 @@ describe("buildFeedbackRequestMail", () => {
   });
 
   it("writes English for an English account", () => {
-    const mail = buildFeedbackRequestMail({ title: "Summer party", feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, "en");
-    expect(mail.subject).toBe("How was “Summer party”?");
+    const mail = buildFeedbackRequestMail({ feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, "en");
+    expect(mail.subject).toBe("How do you like GASTZILLA?");
     expect(mail.html).toContain("Give feedback");
   });
 
   it.each(["de", "en", "ru"] as const)("declares the account language %s in the HTML", (locale) => {
-    const mail = buildFeedbackRequestMail({ title: "Fest", feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, locale);
+    const mail = buildFeedbackRequestMail({ feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, locale);
     expect(mail.html.startsWith(`<!doctype html><html lang="${locale}">`)).toBe(true);
   });
 
-  it("escapes the event title in the HTML part", () => {
-    const mail = buildFeedbackRequestMail({ title: "<b>Fest</b>", feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, "de");
-    expect(mail.html).not.toContain("<b>Fest</b>");
-    expect(mail.html).toContain("&lt;b&gt;Fest&lt;/b&gt;");
+  it("says it comes once after signing up", () => {
+    const mail = buildFeedbackRequestMail({ feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, "de");
+    expect(mail.text).toContain("einmal nach deiner Registrierung");
   });
 });
 
@@ -75,7 +74,7 @@ describe("buildFeedbackAdminMail", () => {
 
 describe("mail HTML", () => {
   it("uses CSS instead of obsolete table attributes", () => {
-    const request = buildFeedbackRequestMail({ title: "Fest", feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, "de").html;
+    const request = buildFeedbackRequestMail({ feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, "de").html;
     const admin = buildFeedbackAdminMail({
       rating: 5,
       text: "Hat super geklappt mit den Zusagen.",
