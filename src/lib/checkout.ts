@@ -1,6 +1,11 @@
 import type { EventPlan } from "@/lib/event-plan";
+import { NO_BADGE_FEATURE, PAID_EVENT_FEATURE } from "@/lib/features";
 import { PRODUCTS, type ProductKey } from "@/lib/products";
 import { isSafeRelativePath } from "@/lib/redirect";
+import { THEME_LABELS, type ThemeKey } from "@/lib/theme-presets";
+
+// Ledger feature of a design unlock: "theme:<key>" (themeFeatureKey).
+const THEME_FEATURE_PREFIX = "theme:";
 
 // Pure checkout rules: prices, return urls, what a paid purchase unlocks,
 // the withdrawal window and VAT. Free of Stripe and the database.
@@ -130,4 +135,38 @@ export function withdrawalOpen(paidAt: Date, now: Date): boolean {
 // 19 % VAT share of a gross price in cents.
 export function vatIncludedCents(grossCents: number): number {
   return Math.round(grossCents - grossCents / 1.19);
+}
+
+// What a full refund takes back. Every ledger row the purchase granted goes:
+// a design (events of the buyer that use it fall back to a free colour design
+// unless they may keep it), the event a paid event purchase created or
+// upgraded (deleted with its guest list), and a hidden GASTZILLA badge (shown
+// again). An unused credit simply disappears. Rows of other features stay.
+export const REFUND_FALLBACK_THEME: ThemeKey = "weiss";
+
+export type RefundRollback = {
+  entitlementIds: string[];
+  deleteEventIds: string[];
+  showBadgeEventIds: string[];
+  removedThemes: ThemeKey[];
+};
+
+export function refundRollback(
+  rows: { id: string; feature: string; consumedEventId: string | null }[],
+): RefundRollback {
+  const rollback: RefundRollback = { entitlementIds: [], deleteEventIds: [], showBadgeEventIds: [], removedThemes: [] };
+  for (const row of rows) {
+    if (row.feature.startsWith(THEME_FEATURE_PREFIX)) {
+      rollback.entitlementIds.push(row.id);
+      const theme = row.feature.slice(THEME_FEATURE_PREFIX.length);
+      if (Object.hasOwn(THEME_LABELS, theme)) rollback.removedThemes.push(theme as ThemeKey);
+    } else if (row.feature === PAID_EVENT_FEATURE) {
+      rollback.entitlementIds.push(row.id);
+      if (row.consumedEventId) rollback.deleteEventIds.push(row.consumedEventId);
+    } else if (row.feature === NO_BADGE_FEATURE) {
+      rollback.entitlementIds.push(row.id);
+      if (row.consumedEventId) rollback.showBadgeEventIds.push(row.consumedEventId);
+    }
+  }
+  return rollback;
 }

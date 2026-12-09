@@ -73,7 +73,7 @@ describe("proxy - language", () => {
     expect(response.headers.get("x-middleware-rewrite")).toContain("/de/impressum");
   });
 
-  it.each(["/auth/callback?code=x", "/api/events", "/event/milans7BD", "/llms.txt", "/.well-known/ard.json"])(
+  it.each(["/auth/callback?code=x", "/api/events", "/event/milans7BD", "/llms.txt", "/indexnow-key.txt", "/.well-known/ard.json"])(
     "never redirects or rewrites %s",
     async (path) => {
       const response = await proxy(request(`https://gastzilla.de${path}`, EN_COOKIE));

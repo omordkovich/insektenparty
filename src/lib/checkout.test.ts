@@ -6,6 +6,8 @@ import {
   fulfillmentResult,
   lookupKeyFor,
   priceMatches,
+  refundRollback,
+  REFUND_FALLBACK_THEME,
   vatIncludedCents,
   isWithdrawalReason,
   withdrawalOpen,
@@ -178,5 +180,54 @@ describe("isWithdrawalReason", () => {
     for (const value of ["", "other", "NOT_WORKING", null, undefined, 1, {}, ["not_working"]]) {
       expect(isWithdrawalReason(value)).toBe(false);
     }
+  });
+});
+
+describe("refundRollback", () => {
+  const row = (id: string, feature: string, consumedEventId: string | null = null) => ({ id, feature, consumedEventId });
+
+  it("takes back a design and names it so events using it can be reset", () => {
+    expect(refundRollback([row("e1", "theme:halloweenclay")])).toEqual({
+      entitlementIds: ["e1"],
+      deleteEventIds: [],
+      showBadgeEventIds: [],
+      removedThemes: ["halloweenclay"],
+    });
+  });
+
+  it("deletes the event a paid event purchase created or upgraded", () => {
+    expect(refundRollback([row("e1", "paid_event", "ev1")])).toEqual({
+      entitlementIds: ["e1"],
+      deleteEventIds: ["ev1"],
+      showBadgeEventIds: [],
+      removedThemes: [],
+    });
+  });
+
+  it("only removes a credit that was never used", () => {
+    expect(refundRollback([row("e1", "paid_event")]).deleteEventIds).toEqual([]);
+    expect(refundRollback([row("e1", "paid_event")]).entitlementIds).toEqual(["e1"]);
+  });
+
+  it("shows the GASTZILLA badge again", () => {
+    expect(refundRollback([row("e1", "no_badge", "ev1")])).toEqual({
+      entitlementIds: ["e1"],
+      deleteEventIds: [],
+      showBadgeEventIds: ["ev1"],
+      removedThemes: [],
+    });
+  });
+
+  it("leaves other ledger rows and unknown designs alone", () => {
+    expect(refundRollback([row("e1", "free_event"), row("e2", "theme:gibtsnicht")])).toEqual({
+      entitlementIds: ["e2"],
+      deleteEventIds: [],
+      showBadgeEventIds: [],
+      removedThemes: [],
+    });
+  });
+
+  it("falls back to a free colour design", () => {
+    expect(REFUND_FALLBACK_THEME).toBe("weiss");
   });
 });

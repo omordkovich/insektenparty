@@ -144,6 +144,14 @@ export function TermsDe() {
           Erlöschen des Widerrufsrechts bei sofortiger Freischaltung, findest
           du in der Widerrufsbelehrung (Link „Widerruf“ unten auf der Seite).
         </p>
+        <p>
+          Erstatten wir den Kaufpreis einer Erweiterung, etwa nach einem
+          Widerruf, entfernen wir die Erweiterung wieder: Ein damit gekauftes
+          oder freigeschaltetes Event wird samt Gästeliste gelöscht, ein
+          gekauftes Premium-Design wird auf deinen kostenlosen Events durch ein
+          kostenloses Farbdesign ersetzt, und der GASTZILLA-Hinweis erscheint
+          wieder.
+        </p>
       </Section>
 
       <Section title="§ 8 Pflichten der Nutzer und Inhalte">

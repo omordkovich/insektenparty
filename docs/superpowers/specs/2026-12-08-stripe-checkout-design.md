@@ -162,10 +162,8 @@ Zahlung eingelöst (heutiger Weg im Dialog bleibt).
 | `no_badge` | sonst | `no_effect` → Admin-Mail |
 | jeder | Konto gelöscht (`user_id` null) | `no_effect` → Admin-Mail |
 
-**Rücknahme bei Erstattung (`charge.refunded`):** Ledger-Zeilen des Kaufs, die
-sich sauber zurücknehmen lassen, werden gelöscht: unbenutztes Guthaben,
-Design. Ein bereits freigeschaltetes Event und ein ausgeblendeter Hinweis
-bleiben, damit eine laufende Einladung nicht kaputtgeht.
+**Rücknahme bei Erstattung (`charge.refunded`):** geändert 2026-12-09, siehe
+Nachtrag „Vollständige Rücknahme bei Erstattung“.
 
 ## Oberfläche
 
@@ -233,7 +231,7 @@ Stunde zurückliegt (SMTP-Ausfall, Fehler nach der Transaktion).
 - **Services** (Stripe-Client gemockt): Checkout ohne Consents → 400, fremdes
   Event → 404, schon gekauft → 409, Preis abweichend → 503, `return_path`
   fremd → 400; `fulfillCheckout` zweimal → einmal freigeschaltet, eine Mail;
-  unbezahlte Session → nichts; Erstattung nimmt nur Guthaben und Design zurück;
+  unbezahlte Session → nichts; Erstattung nimmt alles zurück (refundRollback);
   Widerruf: Frist abgelaufen, doppelt, fremder Kauf.
 - **Webhook-Route:** echte Signaturprüfung (`stripe.webhooks.generateTestHeaderString`),
   falsche Signatur → 400, unbekanntes Event → 200.
@@ -377,3 +375,23 @@ Entscheidung des Nutzers: automatische Stripe-Rechnung zu jedem Kauf (Kosten
   Grund: „Kein Grund angegeben - Widerrufsrecht in der Regel erloschen
   (Verzicht beim Kauf)“. Die Eingangsbestätigung an den Kunden nennt den
   gewählten Grund.
+
+## Nachtrag 2026-12-09: Vollständige Rücknahme bei Erstattung
+
+Owner-Entscheidung nach dem ersten Live-Test (Design gekauft, gesetzt,
+widerrufen, erstattet - das Event behielt das Design). Bei jeder vollen
+Erstattung nimmt `refundPurchase` alles zurück, was der Kauf gewährt hat
+(reine Regel `refundRollback` in `src/lib/checkout.ts`):
+
+- **Design:** Ledger-Zeile weg; kostenlose Events des Käufers mit diesem
+  Design bekommen `weiss` (`REFUND_FALLBACK_THEME`), außer der Käufer besitzt
+  das Design noch anders (zweiter Kauf, Owner-Freischaltung). Freigeschaltete
+  Events behalten es (alle Designs inklusive).
+- **Freigeschaltetes / weiteres Event:** Das mit dem Kauf angelegte oder
+  freigeschaltete Event wird mit Gästeliste gelöscht - auch beim Upgrade
+  eines vorher kostenlosen Events (das kostenlose Event bleibt verbraucht).
+  Keine Mail an die Gäste. Unbenutztes Guthaben verschwindet.
+- **Ohne GASTZILLA-Hinweis:** `badge_hidden` wird wieder `false`.
+
+AGB § 7 (de/en/ru, TERMS_VERSION 2026-12-09) und die Hilfe-Antwort „refund“
+beschreiben das.

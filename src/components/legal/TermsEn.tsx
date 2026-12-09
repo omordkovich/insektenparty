@@ -132,6 +132,13 @@ export function TermsEn() {
           on the right of withdrawal (link “Withdrawal” at the bottom of the
           page).
         </p>
+        <p>
+          If we refund the price of an extension, for example after a
+          withdrawal, we remove the extension again: an event bought or
+          unlocked with it is deleted together with its guest list, a premium
+          design bought is replaced by a free colour design on your free
+          events, and the GASTZILLA note appears again.
+        </p>
       </Section>
 
       <Section title="§ 8 Users’ obligations and content">

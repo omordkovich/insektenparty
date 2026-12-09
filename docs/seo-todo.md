@@ -1,6 +1,6 @@
 # SEO & KI-Sichtbarkeit – To-do
 
-Stand: 2026-11-14
+Stand: 2026-12-09
 
 ## Erledigt (im Code)
 
@@ -35,14 +35,20 @@ Stand: 2026-11-14
 
 - [x] Alles übersetzt (2026-12-07): „Über uns“ und der Vergleich `/vergleich` gibt es in jeder Sprache (hreflang, Sitemap, AboutPage-/WebPage-/FAQPage-Schema in der Sprache, llms.txt); der Hinweis „nur auf Deutsch“ ist entfernt. FAQ des Vergleichs aus echten Suchanfragen je Sprache (en: „how to do date poll on whatsapp“, „what is a free doodle alternative“, „how to rsvp via whatsapp“; ru: „можно ли сделать опрос в ватсапе“, „можно ли редактировать опрос в ватсапе“). Lange Gedankenstriche in allen Texten durch „-“ ersetzt (`src/no-long-dash.test.ts`).
 
+- [x] Indexierungs-Check (2026-12-09): Live-Seite als Googlebot geprüft - alle 249 Sitemap-Adressen liefern 200, keine hat `noindex`, jede hat ein Canonical auf sich selbst, hreflang de/en/ru stimmt, robots.txt sperrt nur `/api/` und `/auth/`, Schema (Organization mit Logo, WebSite, WebApplication, FAQPage) vollständig. Ergebnis: technisch nichts, was Google aussperrt - in der Websuche erscheint gastzilla.de aber noch gar nicht, d. h. die Domain ist (noch) nicht entdeckt/indexiert → Search Console + Sitemap einreichen ist der entscheidende Schritt
+- [x] Bestätigungs-Tags (2026-12-09): `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `YANDEX_VERIFICATION` (Vercel) → `<meta>`-Tags auf jeder Seite (`src/lib/search-engines.ts`, `src/app/layout.tsx`); Alternative zum DNS-Eintrag
+- [x] IndexNow (2026-12-09): `INDEXNOW_KEY` (Vercel) → `/indexnow-key.txt` (auch im Wartungsmodus erreichbar); `npx tsx scripts/indexnow-submit.mts` meldet alle Sitemap-Adressen an Bing/Yandex - nach jedem Deploy mit neuen Seiten ausführen. Google nimmt IndexNow nicht an
+
 ## Du selbst (Dashboards & Konten)
 
 - [x] **Datenbank-Migration Event-Adressen, Schritt 1** – eingespielt am 2026-10-07
 - [ ] **Schritt 2 nach dem Deploy** – `supabase/migrations/2026-10-07-2-event-slug-key-not-null.sql` ausführen
-- [ ] **Wartungsmodus beenden**, sobald es geht (`MAINTENANCE_MODE` in Vercel entfernen + Redeploy). Solange die Startseite 503 liefert, wird sie nicht indexiert.
-- [ ] **Vercel → Domains → www.gastzilla.de**: Weiterleitung von 307 (temporär) auf **308 (permanent)** umstellen
-- [ ] **Google Search Console**: Domain-Property `gastzilla.de` anlegen (DNS-TXT-Eintrag), Sitemap `https://gastzilla.de/sitemap.xml` einreichen
-- [ ] **Bing Webmaster Tools**: Seite hinzufügen (kann aus der Search Console importiert werden), Sitemap einreichen – Bing ist die Datenbasis für ChatGPT-Suche und Copilot
+- [x] **Wartungsmodus beendet** (geprüft 2026-12-09: Startseite liefert 200)
+- [x] **Vercel → Domains → www.gastzilla.de**: Weiterleitung auf **308 (permanent)** umgestellt (geprüft 2026-12-09)
+- [x] **Google Search Console** (2026-12-09): Domain-Property `gastzilla.de`, bestätigt per DNS-TXT-Eintrag bei Strato (`google-site-verification=...` - **nicht löschen**, sonst verfällt die Bestätigung); Sitemap eingereicht (Status zuerst „Konnte nicht abgerufen werden“, bei neuen Properties üblich - in ein paar Tagen prüfen); Indexierung beantragt für `/`, `/einladung`, `/en`, `/ru`. Befund: `/`, `/en`, `/ru` waren schon „Gefunden - zurzeit nicht indexiert“ (über die Sitemap entdeckt, nur noch nicht gecrawlt), `/einladung` war Google noch unbekannt
+- [ ] In ~1 Woche: Search Console → Seiten / Sitemaps prüfen (Sitemap „Erfolgreich“? wie viele Seiten indexiert?); bei Bedarf weitere wichtige Seiten (z. B. `/einladung/kindergeburtstag`, `/einladung/hochzeit`, `/designs`) einzeln beantragen (max. ~10 Anträge pro Tag)
+- [ ] **Bing Webmaster Tools**: Seite hinzufügen (kann aus der Search Console importiert werden, sonst `BING_SITE_VERIFICATION`), Sitemap einreichen - Bing ist die Datenbasis für ChatGPT-Suche und Copilot; danach `INDEXNOW_KEY` setzen, deployen, `npx tsx scripts/indexnow-submit.mts`
+- [ ] **Yandex Webmaster** (russische Seiten): Seite hinzufügen (`YANDEX_VERIFICATION`), Sitemap einreichen
 - [ ] Nach dem Livegang testen:
   - [Rich Results Test](https://search.google.com/test/rich-results) mit `https://gastzilla.de`
   - [Schema Validator](https://validator.schema.org/)

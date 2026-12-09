@@ -17,6 +17,7 @@ const NON_INTL_PATHS = new Set([
   "/auth/delete-account",
   "/auth/signout",
   "/llms.txt",
+  "/indexnow-key.txt",
   "/robots.txt",
   "/sitemap.xml",
 ]);

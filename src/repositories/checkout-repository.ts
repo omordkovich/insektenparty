@@ -1,10 +1,12 @@
-import { and, desc, eq, getTableColumns, inArray, isNull, like, lt, or, sql } from "drizzle-orm";
+import { and, desc, eq, getTableColumns, inArray, isNull, lt, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { events, purchases, userEntitlements, type PurchaseRecord } from "@/db/schema";
 import type { Locale } from "@/i18n/config";
 import {
   fulfillmentFor,
   fulfillmentResult,
+  refundRollback,
+  REFUND_FALLBACK_THEME,
   type FulfillmentAction,
   type PurchaseProduct,
   type WithdrawalReason,
@@ -224,8 +226,10 @@ export async function markPurchaseExpired(sessionId: string): Promise<void> {
     .where(and(eq(purchases.stripeSessionId, sessionId), eq(purchases.status, "pending")));
 }
 
-// paid -> refunded, and takes back what is still unused: theme unlocks and
-// unspent event credits. Used credits, upgrades and hidden badges stay.
+// paid -> refunded, and takes back what the purchase granted (refundRollback):
+// the design (the buyer's free events using it fall back to a free colour
+// design, unless the buyer still owns it some other way), the event bought or
+// upgraded with it (deleted together with its guests) and a hidden badge.
 // Under the buyer's ledger lock so a credit isn't spent while it is removed.
 // Undefined = no paid purchase with this payment (unknown or already refunded).
 export async function refundPurchase(paymentIntentId: string): Promise<PurchaseRecord | undefined> {
@@ -237,24 +241,41 @@ export async function refundPurchase(paymentIntentId: string): Promise<PurchaseR
     if (!current) return undefined;
     if (current.userId) await lockUserLedger(tx, current.userId);
 
+    const now = new Date();
     const [refunded] = await tx
       .update(purchases)
-      .set({ status: "refunded", refundedAt: new Date() })
+      .set({ status: "refunded", refundedAt: now })
       .where(and(eq(purchases.stripePaymentIntentId, paymentIntentId), eq(purchases.status, "paid")))
       .returning();
     if (!refunded) return undefined;
 
-    await tx
-      .delete(userEntitlements)
-      .where(
-        and(
-          eq(userEntitlements.purchaseId, refunded.id),
-          or(
-            like(userEntitlements.feature, "theme:%"),
-            and(eq(userEntitlements.feature, PAID_EVENT_FEATURE), isNull(userEntitlements.consumedAt)),
-          ),
-        ),
-      );
+    const granted = await tx
+      .select({ id: userEntitlements.id, feature: userEntitlements.feature, consumedEventId: userEntitlements.consumedEventId })
+      .from(userEntitlements)
+      .where(eq(userEntitlements.purchaseId, refunded.id));
+    const rollback = refundRollback(granted);
+
+    if (rollback.entitlementIds.length > 0) {
+      await tx.delete(userEntitlements).where(inArray(userEntitlements.id, rollback.entitlementIds));
+    }
+
+    const buyerId = refunded.userId;
+    if (!buyerId) return refunded;
+    const ownEvent = (ids: string[]) => and(inArray(events.id, ids), eq(events.ownerId, buyerId));
+
+    if (rollback.deleteEventIds.length > 0) {
+      await tx.delete(events).where(ownEvent(rollback.deleteEventIds));
+    }
+    if (rollback.showBadgeEventIds.length > 0) {
+      await tx.update(events).set({ badgeHidden: false, updatedAt: now }).where(ownEvent(rollback.showBadgeEventIds));
+    }
+    for (const theme of rollback.removedThemes) {
+      if (await ownsFeature(tx, buyerId, themeFeatureKey(theme))) continue;
+      await tx
+        .update(events)
+        .set({ theme: REFUND_FALLBACK_THEME, updatedAt: now })
+        .where(and(eq(events.ownerId, buyerId), eq(events.theme, theme), eq(events.plan, "free")));
+    }
     return refunded;
   });
 }

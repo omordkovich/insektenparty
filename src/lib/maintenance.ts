@@ -21,6 +21,8 @@ const ALWAYS_REACHABLE = new Set([
   "/robots.txt",
   "/sitemap.xml",
   "/llms.txt",
+  // IndexNow key file (src/lib/search-engines.ts) - search engines check it.
+  "/indexnow-key.txt",
   // AI-agent discovery (src/lib/ard.ts) - must load even under construction.
   "/.well-known/ard.json",
   "/.well-known/ai-catalog.json",
