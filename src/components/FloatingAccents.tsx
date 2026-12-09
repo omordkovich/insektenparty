@@ -24,7 +24,7 @@ export function FloatingAccents({ accentOne, accentTwo }: { accentOne?: string; 
           aria-hidden="true"
           className="floating-accent animate-buzz top-1/2 h-[110px] w-[110px] -translate-y-1/2"
           style={{ right: ACCENT_OFFSET }}
-          priority
+          preload
         />
       ) : null}
       {accentTwo ? (
@@ -36,7 +36,7 @@ export function FloatingAccents({ accentOne, accentTwo }: { accentOne?: string; 
           aria-hidden="true"
           className="floating-accent animate-float top-1/2 h-[110px] w-[110px] -translate-y-1/2"
           style={{ left: ACCENT_OFFSET }}
-          priority
+          preload
         />
       ) : null}
     </>

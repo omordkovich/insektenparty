@@ -41,7 +41,7 @@ export function Header({ config, logoHref, themeEdit, readOnly = false }: Header
             width={256}
             height={256}
             className="h-auto w-64"
-            priority
+            preload
           />
         </Link>
         {themeEdit && !readOnly ? (
