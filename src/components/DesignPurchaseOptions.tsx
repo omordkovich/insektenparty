@@ -4,7 +4,8 @@ import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { cardClass } from "@/components/card";
-import { formatPrice, PAID_EVENT_FEATURE_KEYS, PRODUCTS } from "@/lib/products";
+import type { PaymentMode } from "@/lib/payments";
+import { formatPrice, PAID_EVENT_FEATURE_KEYS, PRODUCTS, vatNoteKey } from "@/lib/products";
 import { saveStartIntent, startHref, type StartIntent } from "@/lib/start-intent";
 import type { ThemeKey } from "@/lib/theme-presets";
 import { Button } from "./Button";
@@ -17,8 +18,8 @@ type DesignPurchaseOptionsProps = {
   theme: ThemeKey;
   /** A colour design: free in every event - nothing to buy for it. */
   free: boolean;
-  /** PAYMENTS_DUMMY, read on the server when the page was built. */
-  dummyPayments: boolean;
+  /** paymentMode(), read on the server when the page was built. */
+  paymentMode: PaymentMode;
 };
 
 type TestState = { busy: boolean; done: "theme" | "event" | null; failed: boolean };
@@ -27,7 +28,7 @@ type TestState = { busy: boolean; done: "theme" | "event" | null; failed: boolea
 // always leads on - to the create dialog with the design preselected (the
 // purchase itself happens there), after a login if needed. With dummy
 // purchases on, signed-in visitors can also unlock right here.
-export function DesignPurchaseOptions({ theme, free, dummyPayments }: DesignPurchaseOptionsProps) {
+export function DesignPurchaseOptions({ theme, free, paymentMode }: DesignPurchaseOptionsProps) {
   const t = useTranslations("designs");
   const tDialog = useTranslations("eventDialog");
   const locale = useLocale();
@@ -71,12 +72,14 @@ export function DesignPurchaseOptions({ theme, free, dummyPayments }: DesignPurc
     {
       kind: "theme" as const,
       heading: free ? t("freeDesign") : t("onlyThisDesign", { price: formatPrice(PRODUCTS.theme.priceCents, locale) }),
+      hasPrice: !free,
       body: <p className="mt-2 text-muted">{free ? t("freeText") : t("forAllEvents")}</p>,
       intent: { theme, paid: false },
     },
     {
       kind: "event" as const,
       heading: t("wholeEvent", { price: formatPrice(PRODUCTS.paid_event.priceCents, locale) }),
+      hasPrice: true,
       body: (
         <>
           <p className="mt-2 text-muted">{t("wholeEventText")}</p>
@@ -101,13 +104,15 @@ export function DesignPurchaseOptions({ theme, free, dummyPayments }: DesignPurc
         {options.map((option) => (
           <li key={option.kind} className="flex flex-col rounded-2xl border border-leaf/20 bg-[var(--surface)] p-4">
             <h3 className="font-display text-lg text-leaf-dark">{option.heading}</h3>
+            {/* Next to every price (PAngV). */}
+            {option.hasPrice ? <p className="text-xs text-muted">{tDialog(vatNoteKey())}</p> : null}
             {option.body}
             <div className="mt-auto flex flex-col gap-2 pt-4">
               <Button variant="primary" onClick={() => void start(option.intent)}>
                 {t("startWithDesign")}
               </Button>
               {/* Nothing to unlock for a free design. */}
-              {dummyPayments && loggedIn && !(free && option.kind === "theme") ? (
+              {paymentMode === "dummy" && loggedIn && !(free && option.kind === "theme") ? (
                 <Button variant="outline" onClick={() => testUnlock(option.kind)} disabled={test.busy}>
                   {test.busy ? t("unlocking") : t("testUnlock")}
                 </Button>
@@ -127,7 +132,7 @@ export function DesignPurchaseOptions({ theme, free, dummyPayments }: DesignPurc
           {t("unlockFailed")}
         </p>
       ) : null}
-      {dummyPayments ? <p className="mt-4 text-center text-xs text-muted">{tDialog("testphaseEsWirdNichts")}</p> : null}
+      {paymentMode === "dummy" ? <p className="mt-4 text-center text-xs text-muted">{tDialog("testphaseEsWirdNichts")}</p> : null}
 
       {authIntent ? (
         <AuthDialog

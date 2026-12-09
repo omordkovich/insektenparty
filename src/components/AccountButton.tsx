@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SignInMethods } from "@/lib/account";
 
 // Loaded on the first click, together with the Supabase client it uses.
@@ -17,6 +17,20 @@ type AccountButtonProps = {
 export function AccountButton({ email, name, methods }: AccountButtonProps) {
   const t = useTranslations("auth");
   const [open, setOpen] = useState(false);
+  const [initialView, setInitialView] = useState<"overview" | "purchases">("overview");
+
+  // Purchase mails link to /?konto=kaeufe: open the purchases view once and
+  // drop only that parameter from the address.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("konto") !== "kaeufe") return;
+
+    url.searchParams.delete("konto");
+    window.history.replaceState(window.history.state, "", url);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off start from the URL
+    setInitialView("purchases");
+    setOpen(true);
+  }, []);
 
   return (
     <>
@@ -38,7 +52,12 @@ export function AccountButton({ email, name, methods }: AccountButtonProps) {
           email={email}
           name={name}
           methods={methods}
-          onCloseAction={() => setOpen(false)}
+          initialView={initialView}
+          onCloseAction={() => {
+            setOpen(false);
+            // The mail link's start view only applies once.
+            setInitialView("overview");
+          }}
         />
       ) : null}
     </>

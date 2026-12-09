@@ -99,7 +99,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "refund",
     question: "Can I withdraw from a purchase or get a refund?",
     answer:
-      "The rules on withdrawal and refunds are in the withdrawal policy (the “Withdrawal” page, linked at the bottom of every page). For questions about a purchase, email us at info@gastzilla.de.",
+      "All extras are unlocked right after payment - an additional event is created immediately. Because you agreed at checkout that we unlock straight away, your right of withdrawal usually expires with that; the details are in the withdrawal policy (the “Withdrawal” page, linked at the bottom of every page). We review every withdrawal. You can declare a withdrawal within 14 days of the purchase under “My account” → “My purchases” → “Withdraw from contract” - you also find your invoices there. For questions about a purchase, email us at info@gastzilla.de.",
     inCatalog: false,
   },
   {

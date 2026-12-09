@@ -24,6 +24,8 @@ export async function sendEmail(options: {
   // Optional HTML version; `text` stays the fallback for plain-text clients.
   html?: string;
   replyTo?: string;
+  // Files sent along, e.g. the legal texts with an order confirmation.
+  attachments?: { filename: string; content: string; contentType: string }[];
 }): Promise<void> {
   const client = getTransporter();
   if (!client) {
@@ -40,5 +42,6 @@ export async function sendEmail(options: {
     text: options.text,
     html: options.html,
     replyTo: options.replyTo,
+    attachments: options.attachments,
   });
 }

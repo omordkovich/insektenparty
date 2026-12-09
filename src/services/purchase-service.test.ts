@@ -34,6 +34,7 @@ const ALREADY_UNLOCKED = { ok: false, status: 409, error: err("alreadyUnlocked")
 const OK = { ok: true, data: { usedCredit: false } };
 
 beforeEach(() => {
+  vi.stubEnv("STRIPE_SECRET_KEY", "");
   vi.stubEnv("PAYMENTS_DUMMY", "true");
 });
 

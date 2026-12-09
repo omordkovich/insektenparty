@@ -33,7 +33,7 @@ export function BadgeRemoveButton({ eventId, unlock }: BadgeRemoveButtonProps) {
           kind="no_badge"
           eventId={eventId}
           eventCredits={unlock.eventCredits}
-          dummyPayments={unlock.dummyPayments}
+          paymentMode={unlock.paymentMode}
           onCloseAction={() => setOpen(false)}
           // The page refresh (done by the dialog) removes the badge.
           onUnlockedAction={() => {}}

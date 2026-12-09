@@ -1416,7 +1416,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Trag die möglichen Vorstellungen als Terminvorschläge ein, zum Beispiel zwei Abende mit Uhrzeit. Alle stimmen per Link ab, und du kaufst die Karten für den Termin, an dem die meisten können.",
       },
     ],
-    updated: "2026-10-09",
+    updated: "2026-12-09",
   },
   {
     id: "rehearsal",
@@ -1457,7 +1457,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Kann ich regelmäßige Proben anlegen?",
         answer:
-          "Jeder Termin ist bei GASTZILLA ein eigenes Event. Dein erstes Event ist kostenlos, weitere Events kannst du bald dazukaufen. Für ein Probenwochenende reicht ein Event mit Zeitraum.",
+          "Jeder Termin ist bei GASTZILLA ein eigenes Event. Dein erstes Event ist kostenlos, weitere Events kannst du dazukaufen. Für ein Probenwochenende reicht ein Event mit Zeitraum.",
       },
       {
         question: "Wie sehe ich, wer welches Instrument spielt?",
@@ -1535,7 +1535,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Statt im Chat hin und her zu schreiben, schlägst du ein paar Abende vor und alle haken an, was passt. Für den Favoriten reservierst du dann, mit der richtigen Personenzahl.",
       },
     ],
-    updated: "2026-10-09",
+    updated: "2026-12-09",
   },
   {
     id: "sports-together",
@@ -1590,7 +1590,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Kann ich mehrere Termine anlegen?",
         answer:
-          "Jeder Termin ist ein eigenes Event. Das erste ist kostenlos, weitere kannst du bald dazukaufen.",
+          "Jeder Termin ist ein eigenes Event. Das erste ist kostenlos, weitere kannst du dazukaufen.",
       },
       {
         question: "Wie finden wir einen Termin, an dem genug Leute können?",

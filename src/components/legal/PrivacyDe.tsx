@@ -513,6 +513,22 @@ export function PrivacyDe() {
           erforderlich sind (z. B. Betrag, Zeitpunkt, gekaufte Erweiterung).
         </p>
         <p>
+          Je nach Gerät und Browser kannst du statt mit Karte auch mit Apple Pay,
+          Google Pay, Amazon Pay oder Link bezahlen. Dann verarbeitet zusätzlich
+          der jeweilige Anbieter deine Daten in eigener Verantwortung nach seinen
+          Datenschutzbestimmungen: Apple Distribution International Ltd. (Irland)
+          für Apple Pay, Google Ireland Limited (Irland) für Google Pay und Amazon
+          Payments Europe S.C.A. (Luxemburg) für Amazon Pay. Link ist ein Dienst
+          von Stripe, mit dem du deine Zahlungsdaten für spätere Käufe speichern
+          kannst. Wir erhalten dabei keine anderen Daten als bei einer
+          Kartenzahlung.
+        </p>
+        <p>
+          Zu jedem Kauf speichern wir Produkt, Betrag, die Zeitpunkte von Bestellung
+          und Zahlung, deine Bestätigungen vor dem Kauf (sofortige Freischaltung,
+          Volljährigkeit) und gegebenenfalls deinen Widerruf.
+        </p>
+        <p>
           Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung)
           sowie Art. 6 Abs. 1 lit. c DSGVO für die gesetzlichen
           Aufbewahrungspflichten. Stripe verarbeitet Daten zur Betrugsprävention

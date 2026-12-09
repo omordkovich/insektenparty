@@ -7,7 +7,7 @@ import type { EventConfig } from "@/lib/event-config";
 import { isEventPlan, latestAllowedDate, type EventPlan } from "@/lib/event-plan";
 import { unlockedThemesFor } from "@/lib/features";
 import type { InvitationBase } from "@/lib/invitation-text";
-import { isDummyPaymentEnabled } from "@/lib/payments";
+import { paymentMode } from "@/lib/payments";
 import type { UnlockContext } from "@/lib/products";
 import { buildEventShareUrl } from "@/lib/share";
 import { THEME_ASSETS, type ThemeKey } from "@/lib/theme-presets";
@@ -93,7 +93,7 @@ export async function getEventView(address: string): Promise<EventView> {
   const entitlements = isOwner && event.ownerId ? await getUserEntitlements(event.ownerId) : null;
   const unlockedThemes = entitlements ? unlockedThemesFor(entitlements, plan) : [];
   const unlock: UnlockContext | null = entitlements
-    ? { eventCredits: entitlements.eventCredits, dummyPayments: isDummyPaymentEnabled() }
+    ? { eventCredits: entitlements.eventCredits, paymentMode: paymentMode() }
     : null;
   const canRemoveBadge = unlock !== null && !event.badgeHidden && !readOnly;
   const dateMode = isDateMode(event.dateMode) ? event.dateMode : "fixed";

@@ -10,6 +10,7 @@ import { buildDateModeRequest, dateWindowOf, initialDateDraft, type DateDraft } 
 import { dateWindowError, latestAllowedDate, type EventPlan } from "@/lib/event-plan";
 import { isThemeSelectable, unlockedThemesFor } from "@/lib/features";
 import type { UnlockContext } from "@/lib/products";
+import { startHref } from "@/lib/start-intent";
 import { THEME_ASSETS, THEME_CLASS_NAMES, THEME_LABELS, themeCardLabel, type ThemeKey } from "@/lib/theme-presets";
 import { MAX_GUEST_CAPACITY } from "@/lib/guest-capacity";
 import {
@@ -102,6 +103,13 @@ export function EventDialog(props: EventDialogProps) {
   // event (create: it is created as a paid event; settings: it was upgraded).
   const [boughtThemes, setBoughtThemes] = useState<ThemeKey[]>([]);
   const [paidUnlocked, setPaidUnlocked] = useState(false);
+  // Creating: a whole event is only bought once it exists ("Weiteres Event"
+  // creates one right with the payment) - so without an unused credit the
+  // locked spots say so instead of selling one. Dummy purchases as before.
+  const createFirst =
+    mode === "create" && props.unlock.paymentMode !== "dummy" && props.unlock.eventCredits === 0;
+  // A locked date option was clicked while createFirst: the hint shows.
+  const [createFirstHint, setCreateFirstHint] = useState(false);
   const originalTheme = mode === "settings" ? props.event.theme : undefined;
   const originalPassword = mode === "settings" ? props.event.accessPassword : null;
   const [isProtected, setIsProtected] = useState(originalPassword !== null);
@@ -402,10 +410,17 @@ export function EventDialog(props: EventDialogProps) {
             }}
             disabled={saving}
             lockedModes={createPlan === "free" ? ["unknown", "poll"] : undefined}
-            onLockedClickAction={(lockedMode) => setUnlockTarget({ kind: "credit", mode: lockedMode })}
+            onLockedClickAction={(lockedMode) =>
+              createFirst ? setCreateFirstHint(true) : setUnlockTarget({ kind: "credit", mode: lockedMode })
+            }
             minDate={today}
             maxDate={dateWindow?.latest}
           />
+          {createFirst && createFirstHint ? (
+            <p role="status" className="mt-2 text-sm text-muted">
+              {t("createFirstThenUnlock")}
+            </p>
+          ) : null}
         </div>
       ) : null}
 
@@ -482,7 +497,9 @@ export function EventDialog(props: EventDialogProps) {
           <p className="text-sm text-danger" role="alert">
             {error}
           </p>
-          {createPlan === "free" && error === errorText(dateWindowError("free")) ? (
+          {createPlan === "free" && error === errorText(dateWindowError("free")) && createFirst ? (
+            <p className="mt-2 text-sm text-muted">{t("createFirstThenUnlock")}</p>
+          ) : createPlan === "free" && error === errorText(dateWindowError("free")) ? (
             <Button
               variant="outline"
               className="mt-2"
@@ -508,11 +525,20 @@ export function EventDialog(props: EventDialogProps) {
         <UnlockDialog
           kind="theme"
           theme={unlockTarget.theme}
-          // Settings: the event itself is upgraded. Create: a credit for
-          // the event being created.
+          // Settings: the event itself is upgraded. Create: an unused credit
+          // (or a dummy one) for the event being created - otherwise only
+          // the design is sold (createFirst).
           eventId={mode === "settings" ? props.event.id : undefined}
+          createFirst={createFirst}
           eventCredits={props.unlock.eventCredits}
-          dummyPayments={props.unlock.dummyPayments}
+          paymentMode={props.unlock.paymentMode}
+          // Create: after paying for the design, the start page reopens this
+          // dialog with it.
+          returnPath={
+            mode === "create"
+              ? (scope) => startHref({ theme: unlockTarget.theme, paid: scope === "event" }, locale)
+              : undefined
+          }
           onCloseAction={() => setUnlockTarget(null)}
           onUnlockedAction={(scope) => handleUnlocked(unlockTarget, scope)}
         />
@@ -520,7 +546,9 @@ export function EventDialog(props: EventDialogProps) {
         <UnlockDialog
           kind="credit"
           eventCredits={props.unlock.eventCredits}
-          dummyPayments={props.unlock.dummyPayments}
+          paymentMode={props.unlock.paymentMode}
+          // Only opened with an unused credit or dummy purchases
+          // (createFirst), so no payment page returns here.
           onCloseAction={() => setUnlockTarget(null)}
           onUnlockedAction={(scope) => handleUnlocked(unlockTarget, scope)}
         />

@@ -1419,7 +1419,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "Can I set up regular rehearsals?",
         answer:
-          "Each date is a separate event on GASTZILLA. Your first event is free, and you'll soon be able to buy more. For a rehearsal weekend, one event with a date range is enough.",
+          "Each date is a separate event on GASTZILLA. Your first event is free, and you can buy more. For a rehearsal weekend, one event with a date range is enough.",
       },
       {
         question: "How do I see who plays which instrument?",
@@ -1546,7 +1546,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         question: "Can I set up several dates?",
-        answer: "Each date is a separate event. The first is free, and you'll soon be able to buy more.",
+        answer: "Each date is a separate event. The first is free, and you can buy more.",
       },
       {
         question: "How do we find a date when enough people can play?",

@@ -3,13 +3,16 @@
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
+import { withoutCheckoutParam } from "@/lib/checkout";
 import { designSlugPath } from "@/lib/design-slugs";
 import { localizedPath } from "@/lib/page-metadata";
-import { PAID_EVENT_FEATURE_KEYS, PRODUCTS, formatPrice } from "@/lib/products";
+import type { PaymentMode } from "@/lib/payments";
+import { PAID_EVENT_FEATURE_KEYS, PRODUCTS, formatPrice, vatNoteKey } from "@/lib/products";
 import { THEME_ASSETS, themeLabel, type ThemeKey } from "@/lib/theme-presets";
 import { Button, buttonClassName } from "./Button";
+import { LegalLink } from "./LegalLink";
 import { Modal } from "./Modal";
 import { themePortalTarget } from "./themePortalTarget";
 
@@ -24,9 +27,13 @@ type UnlockDialogProps = (
       eventId: string;
     }
   | {
-      /** One paid event credit - for a further event, or for the one being
-       *  created (the create dialog then asks for a paid event). */
+      /** A further paid event. With Stripe the server creates it right with
+       *  the payment (nothing is asked before); with dummy purchases a credit
+       *  is bought and the create dialog follows. An unused credit is spent
+       *  by the caller (creating a paid event). */
       kind: "credit";
+      /** Stripe: the design of the event created with the payment. */
+      theme?: ThemeKey;
     }
   | {
       /** A locked design: just this design, or the whole event. With an
@@ -35,6 +42,10 @@ type UnlockDialogProps = (
       kind: "theme";
       theme: ThemeKey;
       eventId?: string;
+      /** Create dialog: the whole event can't be bought before the event
+       *  exists - a hint says so instead (an unused credit can still be
+       *  spent). */
+      createFirst?: boolean;
     }
   | {
       kind: "no_badge";
@@ -42,13 +53,16 @@ type UnlockDialogProps = (
     }
 ) & {
   eventCredits: number;
-  dummyPayments: boolean;
+  paymentMode: PaymentMode;
+  /** Stripe: where the buyer comes back to after paying or cancelling - a
+   *  same-site path, optionally per way (scope). Default: the current page. */
+  returnPath?: string | ((scope: UnlockScope) => string);
   onUnlockedAction: (scope: UnlockScope) => void;
   onCloseAction: () => void;
 };
 
 type PurchaseBody =
-  | { product: "paid_event" }
+  | { product: "paid_event"; theme?: ThemeKey }
   | { product: "event_upgrade"; eventId: string }
   | { product: "theme"; theme: ThemeKey }
   | { product: "no_badge"; eventId: string };
@@ -70,21 +84,43 @@ const TITLE_KEYS = {
   no_badge: "noBadge",
 } as const satisfies Record<UnlockDialogProps["kind"], string>;
 
-// The "Freischalten" dialog behind every locked spot. Until real payments
-// exist the button is a dummy purchase (PAYMENTS_DUMMY); without it only the
-// price is shown. An unused event credit is always spent first. Portalled to the themed page root so it
-// stacks above the dialog it was opened from.
+// The "Freischalten" dialog behind every locked spot. With Stripe the button
+// leads to the payment page (after the two required ticks); with dummy
+// purchases (PAYMENTS_DUMMY) it unlocks without paying; with payments off
+// only the price is shown. An unused event credit is always spent first.
+// Portalled to the themed page root so it stacks above the dialog it was
+// opened from.
 export function UnlockDialog(props: UnlockDialogProps) {
   const t = useTranslations("eventDialog");
   const locale = useLocale();
   const PAID_EVENT_FEATURES = PAID_EVENT_FEATURE_KEYS.map((key) => t(key));
   const FAILED_ERROR = t("dasFreischaltenHatNicht");
-  const { kind, eventCredits, dummyPayments, onUnlockedAction, onCloseAction } = props;
+  const { kind, eventCredits, paymentMode, returnPath, onUnlockedAction, onCloseAction } = props;
   const router = useRouter();
   const titleId = useId();
   const wayId = useId();
+  const waiverId = useId();
+  const minorId = useId();
+  const consentHintId = useId();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [consentWaiver, setConsentWaiver] = useState(false);
+  const [consentMinor, setConsentMinor] = useState(false);
+  // The way whose payment page is being opened (its button says so).
+  const [checkoutScope, setCheckoutScope] = useState<UnlockScope | null>(null);
+  const consented = consentWaiver && consentMinor;
+
+  // Back from the payment page with the browser's back button: the page may
+  // come from the back/forward cache with the dialog still busy.
+  useEffect(() => {
+    function onPageShow(event: PageTransitionEvent) {
+      if (!event.persisted) return;
+      setBusy(false);
+      setCheckoutScope(null);
+    }
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
   const hasCredit = eventCredits > 0;
   // The design's public page (colour designs have none).
   const previewPath = props.kind === "theme" ? designSlugPath(props.theme, locale) : undefined;
@@ -100,6 +136,12 @@ export function UnlockDialog(props: UnlockDialogProps) {
     body: eventId ? { product: "event_upgrade", eventId } : hasCredit ? null : { product: "paid_event" },
   });
 
+  const wholeEventHeading = t("ganzesEventFreischaltenPricecents", {
+    priceCents: formatPrice(PRODUCTS.paid_event.priceCents, locale),
+  });
+  // Create dialog without a credit: no whole-event purchase, a hint instead.
+  const createFirst = props.kind === "theme" && props.createFirst === true && !hasCredit;
+
   const ways: UnlockWay[] =
     props.kind === "event"
       ? [wholeEvent(props.eventId)]
@@ -114,10 +156,7 @@ export function UnlockDialog(props: UnlockDialogProps) {
                 usesCredit: false,
                 body: { product: "theme", theme: props.theme },
               },
-              {
-                ...wholeEvent(props.eventId),
-                heading: t("ganzesEventFreischaltenPricecents", { priceCents: formatPrice(PRODUCTS.paid_event.priceCents, locale) }),
-              },
+              ...(createFirst ? [] : [{ ...wholeEvent(props.eventId), heading: wholeEventHeading }]),
             ]
           : [
               {
@@ -127,6 +166,20 @@ export function UnlockDialog(props: UnlockDialogProps) {
                 body: { product: "no_badge", eventId: props.eventId },
               },
             ];
+
+  // Stripe: the ticks are needed as soon as one way costs money.
+  const needsConsent = paymentMode === "stripe" && ways.some((way) => !way.usesCredit);
+  // Next to every price (PAngV).
+  const vatNote = t(vatNoteKey());
+
+  // Under a pay button while it is disabled for missing ticks: why.
+  const showsConsentHint = (way: UnlockWay) => paymentMode === "stripe" && !way.usesCredit && !consented;
+  const consentHint = (way: UnlockWay, className: string) =>
+    showsConsentHint(way) ? (
+      <p id={`${consentHintId}-${way.scope}`} className={className}>
+        {t("checkoutConsentHint")}
+      </p>
+    ) : null;
 
   async function unlock(way: UnlockWay) {
     if (busy) return;
@@ -160,6 +213,43 @@ export function UnlockDialog(props: UnlockDialogProps) {
     }
   }
 
+  // Stripe: the server creates the checkout, the browser goes to it. The
+  // dialog stays busy until the payment page has loaded.
+  async function checkout(way: UnlockWay) {
+    if (busy || !way.body || !consented) return;
+    setBusy(true);
+    setCheckoutScope(way.scope);
+    setError(null);
+    const target =
+      typeof returnPath === "function"
+        ? returnPath(way.scope)
+        : (returnPath ?? withoutCheckoutParam(window.location.pathname, window.location.search));
+    // A further event: the design it is created with.
+    const body =
+      props.kind === "credit" && props.theme && way.body.product === "paid_event"
+        ? { ...way.body, theme: props.theme }
+        : way.body;
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, returnPath: target, consentWaiver: true, consentMinor: true }),
+      });
+      const payload = (await response.json().catch(() => null)) as { url?: string; error?: string } | null;
+      if (!response.ok || !payload?.url) {
+        setError(payload?.error ?? FAILED_ERROR);
+        setBusy(false);
+        setCheckoutScope(null);
+        return;
+      }
+      window.location.assign(payload.url);
+    } catch {
+      setError(FAILED_ERROR);
+      setBusy(false);
+      setCheckoutScope(null);
+    }
+  }
+
   function renderAction(way: UnlockWay, describedBy?: string) {
     if (way.usesCredit) {
       return (
@@ -168,7 +258,20 @@ export function UnlockDialog(props: UnlockDialogProps) {
         </Button>
       );
     }
-    if (dummyPayments) {
+    if (paymentMode === "stripe") {
+      const hint = showsConsentHint(way) ? `${consentHintId}-${way.scope}` : undefined;
+      return (
+        <Button
+          variant="primary"
+          onClick={() => checkout(way)}
+          disabled={busy || !consented}
+          aria-describedby={[describedBy, hint].filter(Boolean).join(" ") || undefined}
+        >
+          {checkoutScope === way.scope ? t("checkoutRedirecting") : t("continueToPayment")}
+        </Button>
+      );
+    }
+    if (paymentMode === "dummy") {
       return (
         <Button variant="primary" onClick={() => unlock(way)} disabled={busy} aria-describedby={describedBy}>
           {busy ? t("unlocking") : "Freischalten (Test, ohne Zahlung)"}
@@ -179,6 +282,53 @@ export function UnlockDialog(props: UnlockDialogProps) {
     return null;
   }
 
+  // Stripe: the two required ticks and the legal texts, once per dialog.
+  const consentFields = needsConsent ? (
+    <div className="mt-4 space-y-2 text-left">
+      <div className="flex items-start gap-2 text-sm">
+        <input
+          id={waiverId}
+          type="checkbox"
+          required
+          checked={consentWaiver}
+          disabled={busy}
+          onChange={(event) => setConsentWaiver(event.target.checked)}
+          className="mt-0.5 h-5 w-5 shrink-0 rounded border-leaf/40"
+        />
+        <label htmlFor={waiverId}>{t("checkoutWaiver")}</label>
+      </div>
+      <div className="flex items-start gap-2 text-sm">
+        <input
+          id={minorId}
+          type="checkbox"
+          required
+          checked={consentMinor}
+          disabled={busy}
+          onChange={(event) => setConsentMinor(event.target.checked)}
+          className="mt-0.5 h-5 w-5 shrink-0 rounded border-leaf/40"
+        />
+        <label htmlFor={minorId}>{t("checkoutMinor")}</label>
+      </div>
+      <p className="text-xs text-muted">
+        {t.rich("checkoutLegal", {
+          terms: (chunks) => (
+            <LegalLink document="terms" className="underline underline-offset-2 hover:text-leaf-dark">
+              {chunks}
+            </LegalLink>
+          ),
+          withdrawal: (chunks) => (
+            <LegalLink document="withdrawal" className="underline underline-offset-2 hover:text-leaf-dark">
+              {chunks}
+            </LegalLink>
+          ),
+        })}
+      </p>
+    </div>
+  ) : null;
+
+  // "Event erstellen" with payment: the event is created right after paying.
+  const buysAnotherEvent = kind === "credit" && paymentMode === "stripe" && !ways[0].usesCredit;
+
   const creditNote =
     eventCredits === 1
       ? t("duHastEinEvent")
@@ -187,8 +337,9 @@ export function UnlockDialog(props: UnlockDialogProps) {
   return createPortal(
     <Modal titleId={titleId} onCloseAction={onCloseAction} closeDisabled={busy}>
       <h2 id={titleId} className="pr-8 font-display text-2xl text-leaf-dark">
-        {t(TITLE_KEYS[kind])}
+        {buysAnotherEvent ? t("weiteresEvent") : t(TITLE_KEYS[kind])}
       </h2>
+      {buysAnotherEvent ? <p className="mt-2 text-sm text-muted">{t("weiteresEventHint")}</p> : null}
 
       {props.kind === "theme" ? (
         <>
@@ -213,21 +364,34 @@ export function UnlockDialog(props: UnlockDialogProps) {
               </a>
             ) : null}
           </div>
+          {consentFields}
           <div className="mt-4 space-y-3">
             {ways.map((way, index) => (
               <div key={way.scope} className="rounded-2xl border border-leaf/20 p-3">
                 <p id={`${wayId}-${index}`} className="text-sm font-bold text-leaf-dark">
                   {way.heading}
                 </p>
+                <p className="text-xs text-muted">{vatNote}</p>
                 {way.scope === "event" ? (
                   <p className="mt-1 text-xs text-muted">{PAID_EVENT_FEATURES.join(" · ")}</p>
                 ) : (
                   <p className="mt-1 text-xs text-muted">{t("furAlleDeineEvents")}</p>
                 )}
                 {way.usesCredit ? <p className="mt-1 text-xs text-muted">{creditNote}</p> : null}
-                <div className="mt-3">{renderAction(way, `${wayId}-${index}`)}</div>
+                <div className="mt-3">
+                  {renderAction(way, `${wayId}-${index}`)}
+                  {consentHint(way, "mt-1 text-xs text-muted")}
+                </div>
               </div>
             ))}
+            {createFirst ? (
+              <div className="rounded-2xl border border-leaf/20 p-3">
+                <p className="text-sm font-bold text-leaf-dark">{wholeEventHeading}</p>
+                <p className="text-xs text-muted">{vatNote}</p>
+                <p className="mt-1 text-xs text-muted">{PAID_EVENT_FEATURES.join(" · ")}</p>
+                <p className="mt-2 text-sm">{t("createFirstThenUnlock")}</p>
+              </div>
+            ) : null}
           </div>
         </>
       ) : (
@@ -250,11 +414,13 @@ export function UnlockDialog(props: UnlockDialogProps) {
             {formatPrice(ways[0].priceCents, locale)}
             <span className="text-sm font-normal text-muted"> {t("proEvent")}</span>
           </p>
+          <p className="text-xs text-muted">{vatNote}</p>
           {ways[0].usesCredit ? <p className="mt-1 text-sm text-muted">{creditNote}</p> : null}
+          {consentFields}
         </>
       )}
 
-      {dummyPayments ? <p className="mt-4 text-xs text-muted">{t("testphaseEsWirdNichts")}</p> : null}
+      {paymentMode === "dummy" ? <p className="mt-4 text-xs text-muted">{t("testphaseEsWirdNichts")}</p> : null}
 
       {error ? (
         <p className="mt-4 text-sm text-danger" role="alert">
@@ -268,6 +434,7 @@ export function UnlockDialog(props: UnlockDialogProps) {
         </Button>
         {props.kind === "theme" ? null : renderAction(ways[0])}
       </div>
+      {props.kind === "theme" ? null : consentHint(ways[0], "mt-2 text-center text-xs text-muted sm:text-right")}
     </Modal>,
     themePortalTarget(),
   );

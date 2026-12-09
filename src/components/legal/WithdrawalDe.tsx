@@ -4,11 +4,6 @@ import { LastUpdated, LegalBody, List, PostalAddress, Section } from "../LegalTe
 // Follows the statutory model (Anlage 1 und 2 zu Art. 246a EGBGB) as
 // closely as possible - including the formal "Sie", because deviating from
 // the model forfeits its legal presumption of correctness.
-//
-// TODO (Stripe): Seit 19.06.2026 ist zusätzlich eine elektronische
-// Widerrufsfunktion ("Widerrufsbutton", RL (EU) 2023/2673) nötig. Beim Bau
-// des Checkouts umsetzen und dann hier darauf hinweisen (auch in
-// WithdrawalEn.tsx - Änderungen immer in allen Sprachen).
 export function WithdrawalDe() {
   return (
     <LegalBody>
@@ -40,6 +35,11 @@ export function WithdrawalDe() {
           Vertrag zu widerrufen, informieren. Sie können dafür das unten
           stehende Muster-Widerrufsformular verwenden, das jedoch nicht
           vorgeschrieben ist.
+        </p>
+        <p>
+          Sie können den Widerruf auch elektronisch erklären: Melden Sie sich an
+          und wählen Sie unter „Mein Konto“ → „Meine Käufe“ beim jeweiligen Kauf
+          „Vertrag widerrufen“.
         </p>
         <p>
           Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung

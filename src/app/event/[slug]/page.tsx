@@ -1,5 +1,6 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { CheckoutNotice } from "@/components/CheckoutNotice";
 import { DatePollSection } from "@/components/DatePollSection";
 import { DateUnknownNotice } from "@/components/DateUnknownNotice";
 import { EventExpiredPage } from "@/components/EventExpiredPage";
@@ -10,16 +11,35 @@ import { GuestSection } from "@/components/GuestSection";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ParallaxSideGraphics } from "@/components/ParallaxSideGraphics";
+import { getRequestUserId } from "@/lib/supabase/request-auth";
+import { completeCheckoutReturn, type CheckoutReturn } from "@/services/checkout-service";
 import { getEventView } from "@/services/event-view-service";
 
 type EventPageProps = {
   params: Promise<{ slug: string }>;
+  // Back from Stripe: the checkout session id or "abgebrochen"; "neu" = the
+  // event was just created by a "Weiteres Event" purchase (via the start page).
+  searchParams: Promise<{ kauf?: string | string[] }>;
 };
 
 // What a viewer may see is decided in getEventView - the mobile app gets the
 // same data as JSON (GET /api/events/by-slug/[slug]).
-export default async function EventPage({ params }: EventPageProps) {
+export default async function EventPage({ params, searchParams }: EventPageProps) {
   const { slug } = await params;
+  const { kauf } = await searchParams;
+
+  // Back from Stripe: fulfil first, so the view below already includes the
+  // purchase (plan, badge, designs). A failure only costs the notice.
+  let checkoutResult: CheckoutReturn | null = null;
+  if (typeof kauf === "string") {
+    try {
+      const userId = await getRequestUserId();
+      if (userId) checkoutResult = await completeCheckoutReturn(kauf, userId);
+    } catch (error) {
+      console.error("Checkout return failed:", error);
+    }
+  }
+
   const view = await getEventView(slug);
 
   if (view.status === "notFound") {
@@ -62,6 +82,8 @@ export default async function EventPage({ params }: EventPageProps) {
         }
       />
       <main>
+        {checkoutResult ? <CheckoutNotice result={checkoutResult} className="page-shell pt-2" /> : null}
+        {kauf === "neu" && isOwner ? <CheckoutNotice result={{ status: "created" }} className="page-shell pt-2" /> : null}
         {view.overNotice ? <EventOverNotice {...view.overNotice} /> : null}
         <Hero
           config={config}

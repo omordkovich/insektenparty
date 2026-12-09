@@ -100,7 +100,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "refund",
     question: "Kann ich einen Kauf widerrufen oder erstattet bekommen?",
     answer:
-      "Was für Widerruf und Erstattung gilt, steht in der Widerrufsbelehrung (Seite „Widerruf“ unten auf jeder Seite). Bei Fragen zu einem Kauf schreib uns an info@gastzilla.de.",
+      "Alle Erweiterungen werden direkt nach der Zahlung freigeschaltet - ein weiteres Event wird sofort angelegt. Weil du beim Kauf zugestimmt hast, dass wir sofort freischalten, erlischt dein Widerrufsrecht damit in der Regel; Einzelheiten stehen in der Widerrufsbelehrung (Seite „Widerruf“ unten auf jeder Seite). Wir prüfen jeden Widerruf. Einen Widerruf kannst du innerhalb von 14 Tagen nach dem Kauf unter „Mein Konto“ → „Meine Käufe“ → „Vertrag widerrufen“ erklären - dort findest du auch deine Rechnungen. Bei Fragen zu einem Kauf schreib uns an info@gastzilla.de.",
     inCatalog: false,
   },
   {

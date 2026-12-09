@@ -148,12 +148,46 @@ export const userEntitlements = pgTable("user_entitlements", {
   // unused). Deliberately no FK, so the row survives deleting the event.
   consumedEventId: uuid("consumed_event_id"),
   consumedAt: timestamp("consumed_at", { withTimezone: true }),
+  // Stripe purchase that created this row (null for manual rows). FK to
+  // purchases (on delete set null) lives in the migration.
+  purchaseId: uuid("purchase_id"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
 });
 
 export type UserEntitlementRecord = typeof userEntitlements.$inferSelect;
+
+// One row per Stripe checkout (also the order record). user_id references
+// auth.users and event_id events, both "on delete set null" (FKs live in the
+// migration, like user_entitlements.user_id); checks on product, status and
+// fulfillment too. Text columns here, the TypeScript unions live elsewhere.
+export const purchases = pgTable("purchases", {
+  id: uuid("id").defaultRandom().primaryKey().notNull(),
+  userId: uuid("user_id"),
+  product: text("product").notNull(),
+  eventId: uuid("event_id"),
+  theme: text("theme"),
+  status: text("status").notNull().default("pending"),
+  fulfillment: text("fulfillment"),
+  livemode: boolean("livemode").notNull(),
+  stripeSessionId: text("stripe_session_id").unique(),
+  stripePaymentIntentId: text("stripe_payment_intent_id").unique(),
+  amountCents: integer("amount_cents"),
+  currency: text("currency"),
+  returnPath: text("return_path").notNull(),
+  locale: text("locale").notNull(),
+  consentWaiverAt: timestamp("consent_waiver_at", { withTimezone: true }).notNull(),
+  consentMinorAt: timestamp("consent_minor_at", { withTimezone: true }).notNull(),
+  paidAt: timestamp("paid_at", { withTimezone: true }),
+  confirmationSentAt: timestamp("confirmation_sent_at", { withTimezone: true }),
+  refundedAt: timestamp("refunded_at", { withTimezone: true }),
+  withdrawalRequestedAt: timestamp("withdrawal_requested_at", { withTimezone: true }),
+  withdrawalReason: text("withdrawal_reason"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export type PurchaseRecord = typeof purchases.$inferSelect;
 
 // Host reviews for the start page banner. Deliberately no event_id/user_id:
 // a review is never tied to an event or account (and outlives the event).

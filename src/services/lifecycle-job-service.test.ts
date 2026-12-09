@@ -31,6 +31,10 @@ vi.mock("@/repositories/review-repository", () => ({
 vi.mock("@/repositories/help-usage-repository", () => ({
   deleteHelpUsageBefore: vi.fn(async () => {}),
 }));
+vi.mock("@/services/checkout-service", () => ({
+  sendMissingConfirmations: vi.fn(async () => 0),
+  sendNoEffectReminder: vi.fn(async () => 0),
+}));
 vi.mock("@/services/notification-service", () => ({
   sendLifecycleMail: vi.fn(async () => true),
   sendFeedbackRequestMail: vi.fn(async () => true),
@@ -40,6 +44,7 @@ const { runLifecycleJob } = await import("@/services/lifecycle-job-service");
 const repo = await import("@/repositories/event-repository");
 const users = await import("@/repositories/user-repository");
 const { deleteHelpUsageBefore } = await import("@/repositories/help-usage-repository");
+const { sendMissingConfirmations, sendNoEffectReminder } = await import("@/services/checkout-service");
 const { sendFeedbackRequestMail, sendLifecycleMail } = await import("@/services/notification-service");
 
 function row(id: string, overrides: Partial<Row> = {}): Row {
@@ -245,5 +250,57 @@ describe("runLifecycleJob - unreviewed feedback", () => {
     vi.mocked(reviews.deletePendingReviewsCreatedBefore).mockRejectedValueOnce(new Error("db"));
     vi.spyOn(console, "error").mockImplementation(() => {});
     await expect(runLifecycleJob("2026-12-31")).resolves.toEqual({ mailed: 0, deleted: 0 });
+  });
+});
+
+describe("runLifecycleJob - order confirmations", () => {
+  beforeEach(() => {
+    rows = [];
+    dueAccounts = [];
+    vi.mocked(sendMissingConfirmations).mockReset();
+    vi.mocked(sendMissingConfirmations).mockResolvedValue(0);
+    vi.spyOn(console, "error").mockImplementation(() => {}).mockClear();
+  });
+
+  it("sends the missing confirmations once and adds them to mailed", async () => {
+    vi.mocked(sendMissingConfirmations).mockResolvedValue(2);
+    expect(await runLifecycleJob("2026-12-02")).toEqual({ mailed: 2, deleted: 0 });
+    expect(sendMissingConfirmations).toHaveBeenCalledTimes(1);
+    expect(sendMissingConfirmations).toHaveBeenCalledWith(expect.any(Date));
+  });
+
+  it("keeps running when the whole step fails", async () => {
+    vi.mocked(sendMissingConfirmations).mockRejectedValue(new Error("db"));
+    dueAccounts = ["u1"];
+    expect(await runLifecycleJob("2026-12-02")).toEqual({ mailed: 1, deleted: 0 });
+    expect(console.error).toHaveBeenCalled();
+  });
+});
+
+describe("runLifecycleJob - purchases to refund", () => {
+  beforeEach(() => {
+    rows = [];
+    dueAccounts = [];
+    vi.mocked(sendMissingConfirmations).mockReset();
+    vi.mocked(sendMissingConfirmations).mockResolvedValue(0);
+    vi.mocked(sendNoEffectReminder).mockReset();
+    vi.mocked(sendNoEffectReminder).mockResolvedValue(0);
+    vi.spyOn(console, "error").mockImplementation(() => {}).mockClear();
+  });
+
+  it("reminds the owner once per run, without counting it as mailed", async () => {
+    vi.mocked(sendNoEffectReminder).mockResolvedValue(2);
+    expect(await runLifecycleJob("2026-12-02")).toEqual({ mailed: 0, deleted: 0 });
+    expect(sendNoEffectReminder).toHaveBeenCalledTimes(1);
+    expect(await runLifecycleJob("2026-12-03")).toEqual({ mailed: 0, deleted: 0 });
+    expect(sendNoEffectReminder).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps running when the reminder fails", async () => {
+    vi.mocked(sendNoEffectReminder).mockRejectedValue(new Error("smtp"));
+    vi.mocked(sendMissingConfirmations).mockResolvedValue(1);
+    expect(await runLifecycleJob("2026-12-02")).toEqual({ mailed: 1, deleted: 0 });
+    expect(console.error).toHaveBeenCalled();
+    expect(deleteHelpUsageBefore).toHaveBeenCalledWith("2026-12-02");
   });
 });

@@ -24,7 +24,7 @@ import {
 } from "@/lib/designs";
 import { getOccasion, occasionPath } from "@/lib/occasions";
 import { localizedPath, pageMetadata } from "@/lib/page-metadata";
-import { isDummyPaymentEnabled } from "@/lib/payments";
+import { paymentMode } from "@/lib/payments";
 import { designsHubStructuredData, designStructuredData } from "@/lib/structured-data";
 import { THEME_ASSETS, THEME_CLASS_NAMES } from "@/lib/theme-presets";
 import { ThemeLogo } from "./ThemeLogo";
@@ -80,7 +80,7 @@ export async function DesignPageView({ design }: { design: Design }) {
               width={256}
               height={256}
               className="h-auto w-64"
-              priority
+              preload
             />
           </div>
 
@@ -115,7 +115,7 @@ export async function DesignPageView({ design }: { design: Design }) {
               </section>
             ) : null}
 
-            <DesignPurchaseOptions theme={design.theme} free={design.free} dummyPayments={isDummyPaymentEnabled()} />
+            <DesignPurchaseOptions theme={design.theme} free={design.free} paymentMode={paymentMode()} />
 
             <Link href={designsPath(design.locale)} className="inline-block font-bold text-leaf-dark underline underline-offset-2">
               {t("allDesigns")}

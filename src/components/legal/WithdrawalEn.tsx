@@ -33,6 +33,11 @@ export function WithdrawalEn() {
           model withdrawal form below, but it is not obligatory.
         </p>
         <p>
+          You can also declare the withdrawal electronically: log in and, under
+          “My account” → “My purchases”, choose “Withdraw from contract” for the
+          respective purchase.
+        </p>
+        <p>
           To meet the withdrawal deadline, it is sufficient for you to send
           your communication concerning your exercise of the right of
           withdrawal before the withdrawal period has expired.

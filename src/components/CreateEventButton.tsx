@@ -1,12 +1,16 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useEffect, useId, useState } from "react";
 import type { EventPlan } from "@/lib/event-plan";
 import type { UserEntitlements } from "@/lib/features";
+import { localizedPath } from "@/lib/page-metadata";
+import type { PaymentMode } from "@/lib/payments";
 import type { UnlockContext } from "@/lib/products";
+import { isSiteThemeDark } from "@/lib/site-theme";
 import { clearStartIntent, readStartIntent, startView, type StartIntent } from "@/lib/start-intent";
+import type { ThemeKey } from "@/lib/theme-presets";
 import { Button } from "./Button";
 import { LockIcon } from "./EditIcons";
 
@@ -18,15 +22,16 @@ type CreateEventButtonProps = {
   entitlements: UserEntitlements;
   /** No free event and no credit left: the button asks to unlock one first. */
   limitReached: boolean;
-  dummyPayments: boolean;
+  paymentMode: PaymentMode;
   /** From the URL (?design=...): open the dialog with this design at once. */
   startIntent?: StartIntent | null;
   /** Called once the start wish has been used. */
   onStartConsumedAction?: () => void;
 };
 
-export function CreateEventButton({ entitlements, limitReached, dummyPayments, startIntent = null, onStartConsumedAction }: CreateEventButtonProps) {
+export function CreateEventButton({ entitlements, limitReached, paymentMode, startIntent = null, onStartConsumedAction }: CreateEventButtonProps) {
   const t = useTranslations("home");
+  const locale = useLocale();
   const [view, setView] = useState<"unlock" | "create" | null>(null);
   // A credit was just bought here: the new event is a paid one, even before
   // the refreshed entitlements arrive.
@@ -34,8 +39,11 @@ export function CreateEventButton({ entitlements, limitReached, dummyPayments, s
   // "Mit diesem Design starten" on a design page: the design to preselect
   // and whether a paid event was asked for.
   const [start, setStart] = useState<StartIntent | null>(null);
+  // Design of the event a purchase creates without a wish from a design
+  // page: white in light mode, black in dark mode (read when opening).
+  const [siteDesign, setSiteDesign] = useState<ThemeKey>("weiss");
   const hintId = useId();
-  const unlock: UnlockContext = { eventCredits: entitlements.eventCredits, dummyPayments };
+  const unlock: UnlockContext = { eventCredits: entitlements.eventCredits, paymentMode };
   // The free event goes first; after it only paid events (one credit each).
   const createPlan: EventPlan =
     creditBought || (start?.paid && entitlements.eventCredits > 0) || !entitlements.freeEventAvailable ? "paid" : "free";
@@ -72,7 +80,10 @@ export function CreateEventButton({ entitlements, limitReached, dummyPayments, s
             size="lg"
             aria-describedby={hintId}
             className="gap-2"
-            onClick={() => setView("unlock")}
+            onClick={() => {
+              setSiteDesign(isSiteThemeDark() ? "schwarz" : "weiss");
+              setView("unlock");
+            }}
           >
             <LockIcon />
             {t("createEvent")}
@@ -89,8 +100,14 @@ export function CreateEventButton({ entitlements, limitReached, dummyPayments, s
       {view === "unlock" ? (
         <UnlockDialog
           kind="credit"
+          // Stripe: nothing is asked before buying - the event is created
+          // with the payment, in the design asked for on a design page or
+          // the one matching the site mode. The start page then goes to it.
+          // Dummy purchases: a credit, then the create dialog (below).
+          theme={start?.theme ?? siteDesign}
           eventCredits={unlock.eventCredits}
-          dummyPayments={unlock.dummyPayments}
+          paymentMode={unlock.paymentMode}
+          returnPath={localizedPath("/", locale)}
           onCloseAction={close}
           onUnlockedAction={() => {
             setCreditBought(true);

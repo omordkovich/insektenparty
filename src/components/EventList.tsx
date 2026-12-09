@@ -8,6 +8,7 @@ import { formatDottedDate } from "@/lib/calendar";
 import type { EventPlan } from "@/lib/event-plan";
 import type { LifecycleStage } from "@/lib/event-lifecycle";
 import { canCreateEvent, type UserEntitlements } from "@/lib/features";
+import type { PaymentMode } from "@/lib/payments";
 import { buildEventShareUrl } from "@/lib/share";
 import type { StartIntent } from "@/lib/start-intent";
 import { THEME_ASSETS, THEME_CLASS_NAMES, type ThemeKey } from "@/lib/theme-presets";
@@ -30,12 +31,12 @@ type EventListItem = {
 type EventListProps = {
   initialEvents: EventListItem[];
   entitlements: UserEntitlements;
-  dummyPayments: boolean;
+  paymentMode: PaymentMode;
   /** From the URL: open the create dialog with this design right away. */
   startIntent?: StartIntent | null;
 };
 
-export function EventList({ initialEvents, entitlements, dummyPayments, startIntent = null }: EventListProps) {
+export function EventList({ initialEvents, entitlements, paymentMode, startIntent = null }: EventListProps) {
   const t = useTranslations("home");
   const locale = useLocale();
   const [eventList, setEventList] = useState(initialEvents);
@@ -50,7 +51,7 @@ export function EventList({ initialEvents, entitlements, dummyPayments, startInt
     <CreateEventButton
       entitlements={entitlements}
       limitReached={limitReached}
-      dummyPayments={dummyPayments}
+      paymentMode={paymentMode}
       startIntent={pendingStart}
       onStartConsumedAction={() => setPendingStart(null)}
     />

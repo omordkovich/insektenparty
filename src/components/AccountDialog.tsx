@@ -1,20 +1,24 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { SignInMethods } from "@/lib/account";
 import { createClient } from "@/lib/supabase/client";
+// Type only: the service itself must not enter the client bundle.
+import type { PurchaseItem } from "@/services/checkout-service";
 import { AccountDeleteConfirm } from "./AccountDeleteConfirm";
 import { AccountNameForm } from "./AccountNameForm";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
+import { PurchaseList } from "./PurchaseList";
 
-type AccountView = "overview" | "name" | "password" | "delete";
+type AccountView = "overview" | "name" | "password" | "purchases" | "delete";
 
 type AccountDialogProps = {
   email: string;
   name: string | null;
   methods: SignInMethods;
+  initialView?: AccountView;
   onCloseAction: () => void;
 };
 
@@ -23,15 +27,42 @@ const VIEW_TITLE_KEYS = {
   overview: "myAccount",
   name: "anzeigenameAndern",
   password: "passwort",
+  purchases: "meineKaufe",
   delete: "kontoLoschen",
 } as const satisfies Record<AccountView, string>;
 
-export function AccountDialog({ email, name, methods, onCloseAction }: AccountDialogProps) {
+export function AccountDialog({
+  email,
+  name,
+  methods,
+  initialView = "overview",
+  onCloseAction,
+}: AccountDialogProps) {
   const t = useTranslations("auth");
   const titleId = useId();
-  const [view, setView] = useState<AccountView>("overview");
+  const [view, setView] = useState<AccountView>(initialView);
   const [notice, setNotice] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  // null while loading or when loading failed: the overview then simply has
+  // no "Meine Käufe" row.
+  const [purchases, setPurchases] = useState<PurchaseItem[] | null>(null);
+  // Only the purchases view (opened from the mail link) says so.
+  const [purchasesFailed, setPurchasesFailed] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/purchases", { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { purchases?: PurchaseItem[] } | null) => {
+        if (data?.purchases) setPurchases(data.purchases);
+        else setPurchasesFailed(true);
+      })
+      .catch(() => {
+        // Closing the dialog aborts the request: that is no failure.
+        if (!controller.signal.aborted) setPurchasesFailed(true);
+      });
+    return () => controller.abort();
+  }, []);
 
   function show(next: AccountView) {
     setNotice(null);
@@ -61,6 +92,9 @@ export function AccountDialog({ email, name, methods, onCloseAction }: AccountDi
               value={methods.hasPassword ? "••••••••" : t("notSet")}
               onClick={() => show("password")}
             />
+            {purchases && purchases.length > 0 ? (
+              <Row label={t("meineKaufe")} value="" onClick={() => show("purchases")} />
+            ) : null}
           </div>
 
           {methods.hasGoogle ? (
@@ -101,6 +135,15 @@ export function AccountDialog({ email, name, methods, onCloseAction }: AccountDi
 
       {view === "password" ? (
         <PasswordView email={email} methods={methods} onBackAction={() => show("overview")} />
+      ) : null}
+
+      {view === "purchases" ? (
+        <PurchaseList
+          purchases={purchases}
+          loadFailed={purchasesFailed}
+          onChangeAction={setPurchases}
+          onBackAction={() => show("overview")}
+        />
       ) : null}
 
       {view === "delete" ? (

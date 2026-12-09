@@ -187,7 +187,7 @@ export function DateSettingsDialog({
           kind="event"
           eventId={eventId}
           eventCredits={unlock.eventCredits}
-          dummyPayments={unlock.dummyPayments}
+          paymentMode={unlock.paymentMode}
           onCloseAction={() => setUnlockFor(null)}
           onUnlockedAction={() => {
             setPaidUnlocked(true);

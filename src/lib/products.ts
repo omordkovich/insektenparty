@@ -1,4 +1,6 @@
 import type { Locale } from "@/i18n/config";
+import { LEGAL_INFO } from "@/lib/legal-info";
+import type { PaymentMode } from "@/lib/payments";
 // Product catalog with prices in cents. Shown in the UI and later mapped to
 // Stripe lookup keys; until then purchases are dummy purchases.
 
@@ -27,7 +29,13 @@ export function formatPrice(cents: number, locale: Locale): string {
   return PRICE_FORMAT[locale](euros, rest);
 }
 
+// The VAT note shown next to every price before an order (PAngV): message
+// key of the "eventDialog" namespace.
+export function vatNoteKey(smallBusiness = LEGAL_INFO.smallBusiness): "vatIncluded" | "vatSmallBusiness" {
+  return smallBusiness ? "vatSmallBusiness" : "vatIncluded";
+}
+
 // What a page hands down to every "Freischalten" dialog: unused event
-// credits (spent before anything is bought) and whether dummy purchases
-// are switched on (PAYMENTS_DUMMY, read on the server).
-export type UnlockContext = { eventCredits: number; dummyPayments: boolean };
+// credits (spent before anything is bought) and how paying works: Stripe,
+// dummy purchases or not at all (paymentMode(), read on the server).
+export type UnlockContext = { eventCredits: number; paymentMode: PaymentMode };

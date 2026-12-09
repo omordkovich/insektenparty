@@ -18,7 +18,7 @@ Where things live and the verified feature list: `project-map.md` (read it befor
    English pages: `python -X utf8 .claude/skills/optimizing-seo-aeo-geo/scripts/suggest_en.py "hen party" "stag do"` (results are noisy - filter for planning/invitation questions)
    Pick questions about planning/inviting that GASTZILLA can answer. Skip law, tax, fixed dates, celebrities. Use the searchers' phrasing ("Wie früh lädt man … ein?"). Little data (only place names) → keep sensible questions, note it in `docs/seo-todo.md`.
 3. **Write answer-first copy (AEO/GEO)** - first sentence of every answer answers the question; then one sentence linking to the GASTZILLA feature. Concrete nouns (Schultüte, Wiesn-Tisch), no fluff. Hedge rules of thumb ("üblich", "meist", "Faustregel") - no invented statistics.
-4. **Truth check** - every feature claim must be in the verified list in `project-map.md`. Not available (tickets, payment, reservations, seat plans, recurring events, guest reminders, occasion-specific designs) → say so honestly in an FAQ instead of hinting.
+4. **Truth check** - every feature claim must be in the verified list in `project-map.md`. Not available (tickets, guest payments, reservations, seat plans, recurring events, guest reminders, occasion-specific designs) → say so honestly in an FAQ instead of hinting.
 5. **Tone** - "du" everywhere; formal "Sie" + no emoji + no party wording for mourning (Trauerfeier) and similar sensitive occasions.
 6. **Icon** (occasions) - monoline style, see `project-map.md` → Icons. Save it as `public/icons/occasions/<occasion id>.svg` (see `src/lib/occasion-icons.ts`).
 7. **Audit + verify**:
@@ -43,5 +43,5 @@ Where things live and the verified feature list: `project-map.md` (read it befor
 - FAQ written from imagination → generic questions nobody searches; research first.
 - Copying a sibling occasion's FAQ/benefit wording → duplicate content; audit catches it.
 - "Mit GASTZILLA kannst du Tische reservieren/Tickets verkaufen" → false claim; GASTZILLA only collects Zusagen.
-- Promising prices or dates for paid features (Stripe paused) → only "bald".
+- Hard-coding prices in copy → always `PRODUCTS`/`formatPrice`; never promise payment methods that are not switched on (no PayPal).
 - Changing a slug of a live page without redirect (`next.config.ts` / `vercel.json`).

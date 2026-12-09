@@ -589,6 +589,9 @@ export function isPremiumTheme(theme: ThemeKey): boolean {
 
 const ALL_THEME_KEYS = Object.keys(THEME_LABELS) as ThemeKey[];
 
+// The design the create dialog starts with (the first in picker order).
+export const DEFAULT_THEME: ThemeKey = ALL_THEME_KEYS[0];
+
 // Both in picker order (THEME_LABELS).
 export const PREMIUM_THEMES: readonly ThemeKey[] = ALL_THEME_KEYS.filter(isPremiumTheme);
 export const FREE_THEMES: readonly ThemeKey[] = ALL_THEME_KEYS.filter((theme) => !isPremiumTheme(theme));

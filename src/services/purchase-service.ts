@@ -71,7 +71,7 @@ async function buyTheme(userId: string, value: unknown): Promise<PurchaseResult>
 }
 
 // The user's own event, or null (missing, malformed id or somebody else's).
-async function ownedEvent(userId: string, eventId: unknown) {
+export async function ownedEvent(userId: string, eventId: unknown) {
   if (typeof eventId !== "string" || !isUuid(eventId)) return null;
   const info = await getEventPlanInfo(eventId);
   return info && info.ownerId === userId ? { id: eventId, plan: info.plan } : null;

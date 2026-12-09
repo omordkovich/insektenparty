@@ -5,6 +5,8 @@ import { NO_BADGE_FEATURE, PAID_EVENT_FEATURE } from "@/lib/features";
 import { findOldestUnusedCreditId, lockUserLedger } from "@/repositories/entitlement-repository";
 
 export const DUMMY_SOURCE = "dummy";
+// Ledger rows granted by a paid Stripe checkout (they also carry purchase_id).
+export const STRIPE_SOURCE = "stripe";
 
 // One ledger row, e.g. a bought event credit or an unlocked theme.
 export async function insertEntitlement(input: {

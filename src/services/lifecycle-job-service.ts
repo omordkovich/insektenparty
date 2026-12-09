@@ -5,6 +5,7 @@ import { addDays } from "@/lib/date-poll";
 import { deleteHelpUsageBefore } from "@/repositories/help-usage-repository";
 import { deletePendingReviewsCreatedBefore } from "@/repositories/review-repository";
 import { getUsersDueForFeedbackRequest, markFeedbackRequestSent } from "@/repositories/user-repository";
+import { sendMissingConfirmations, sendNoEffectReminder } from "@/services/checkout-service";
 import { sendFeedbackRequestMail, sendLifecycleMail } from "@/services/notification-service";
 
 // Feedback that was never approved is deleted this many days after it came in.
@@ -44,6 +45,19 @@ export async function runLifecycleJob(today: string): Promise<{ mailed: number; 
     }
   }
   mailed += await sendFeedbackRequests(today);
+  // Order confirmations that failed right after payment (legally required).
+  try {
+    mailed += await sendMissingConfirmations(new Date());
+  } catch (error) {
+    console.error("Lifecycle job: sending missing order confirmations failed:", error);
+  }
+  // Reminds the owner every day of paid purchases without effect that still
+  // wait for their refund (an owner mail, not counted in mailed).
+  try {
+    await sendNoEffectReminder();
+  } catch (error) {
+    console.error("Lifecycle job: reminder of purchases to refund failed:", error);
+  }
   try {
     await deletePendingReviewsCreatedBefore(addDays(today, -PENDING_REVIEW_MAX_DAYS));
   } catch (error) {
