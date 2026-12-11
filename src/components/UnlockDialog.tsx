@@ -9,7 +9,7 @@ import { withoutCheckoutParam } from "@/lib/checkout";
 import { designSlugPath } from "@/lib/design-slugs";
 import { localizedPath } from "@/lib/page-metadata";
 import type { PaymentMode } from "@/lib/payments";
-import { PAID_EVENT_FEATURE_KEYS, PRODUCTS, formatPrice, vatNoteKey } from "@/lib/products";
+import { PAID_EVENT_FEATURE_KEYS, PRODUCTS, formatPrice, paymentMethodsText, vatNoteKey } from "@/lib/products";
 import { THEME_ASSETS, themeLabel, type ThemeKey } from "@/lib/theme-presets";
 import { Button, buttonClassName } from "./Button";
 import { LegalLink } from "./LegalLink";
@@ -420,6 +420,10 @@ export function UnlockDialog(props: UnlockDialogProps) {
         </>
       )}
 
+      {/* Accepted payment methods at the start of the order (§ 312j Abs. 1 BGB). */}
+      {paymentMode === "stripe" ? (
+        <p className="mt-3 text-xs text-muted">{t("payWith", { methods: paymentMethodsText(locale) })}</p>
+      ) : null}
       {paymentMode === "dummy" ? <p className="mt-4 text-xs text-muted">{t("testphaseEsWirdNichts")}</p> : null}
 
       {error ? (

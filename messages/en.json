@@ -46,7 +46,8 @@
     "privacyPolicy": "privacy policy",
     "termsShort": "terms",
     "designs": "Designs",
-    "help": "Help"
+    "help": "Help",
+    "paymentMethods": "Payment methods"
   },
   "home": {
     "metaTitle": "Free Online Invitation & Guest List - GASTZILLA",
@@ -264,6 +265,7 @@
     "checkoutConsentHint": "Please confirm both points.",
     "vatIncluded": "incl. 19% VAT",
     "vatSmallBusiness": "No VAT is charged under § 19 UStG (German small business rule).",
+    "payWith": "Pay by {methods}",
     "checkoutRedirecting": "One moment ...",
     "checkoutWaiver": "I want the unlock to happen right away and know that this ends my right of withdrawal.",
     "checkoutMinor": "I am of legal age, or my parents or guardians agree to the purchase.",

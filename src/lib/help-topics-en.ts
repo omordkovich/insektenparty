@@ -1,7 +1,7 @@
 // Help topics beyond the start-page FAQ (English, British spelling). Same
 // ids and order as help-topics-de.ts.
 import type { HelpTopicSource } from "./help-knowledge";
-import { formatPrice, PRODUCTS } from "./products";
+import { formatPrice, paymentMethodsText, PRODUCTS } from "./products";
 
 export const HELP_TOPICS_EN: HelpTopicSource[] = [
   {
@@ -94,6 +94,13 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     answer: (locale) =>
       `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - with all designs, date polls, leaving the date open and dates up to 12 months ahead. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, an event page without the GASTZILLA note ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Payment is still being set up - soon you'll be able to buy the extras right here.`,
     inCatalog: true,
+  },
+  {
+    id: "payment-methods",
+    question: "Which payment methods can I use?",
+    answer: (locale) =>
+      `You can pay by ${paymentMethodsText(locale)}. Apple Pay and Google Pay only appear if your device and browser support them. Payments are handled by our payment provider Stripe - GASTZILLA never sees your card details, and you don't need a Stripe account. After your purchase, Stripe emails you a payment confirmation; you'll find your invoices under “My account” → “My purchases”. We don't currently offer PayPal, direct debit or pay-by-invoice.`,
+    inCatalog: false,
   },
   {
     id: "refund",

@@ -1,7 +1,7 @@
 // Help topics beyond the start-page FAQ (Russian, "вы" like the Russian
 // FAQ). Same ids and order as help-topics-de.ts.
 import type { HelpTopicSource } from "./help-knowledge";
-import { formatPrice, PRODUCTS } from "./products";
+import { formatPrice, paymentMethodsText, PRODUCTS } from "./products";
 
 export const HELP_TOPICS_RU: HelpTopicSource[] = [
   {
@@ -94,6 +94,13 @@ export const HELP_TOPICS_RU: HelpTopicSource[] = [
     answer: (locale) =>
       `Разблокированное мероприятие стоит ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - со всеми дизайнами, голосованием за дату, возможностью оставить дату открытой и датами на срок до 12 месяцев вперёд. Один премиум-дизайн стоит ${formatPrice(PRODUCTS.theme.priceCents, locale)}, страница мероприятия без пометки GASTZILLA - ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Оплата пока в разработке - скоро платные опции можно будет купить прямо здесь.`,
     inCatalog: true,
+  },
+  {
+    id: "payment-methods",
+    question: "Какие способы оплаты есть?",
+    answer: (locale) =>
+      `Оплатить можно ${paymentMethodsText(locale)}. Apple Pay и Google Pay появляются, только если их поддерживают ваше устройство и браузер. Оплата проходит через нашего платёжного провайдера Stripe - данные вашей карты GASTZILLA не видит, а аккаунт в Stripe не нужен. После покупки Stripe присылает подтверждение оплаты по e-mail; счета вы найдёте в разделе «Мой аккаунт» → «Мои покупки». PayPal, прямое списание и оплату по счёту мы пока не предлагаем.`,
+    inCatalog: false,
   },
   {
     id: "refund",

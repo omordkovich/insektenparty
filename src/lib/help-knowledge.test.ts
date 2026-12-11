@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/i18n/config";
 import { faqEntries } from "./faq";
 import { catalogTopics, helpTopics, knowledgeBaseText } from "./help-knowledge";
-import { formatPrice, PRODUCTS } from "./products";
+import { formatPrice, paymentMethodsText, PRODUCTS } from "./products";
 
 describe("help knowledge base", () => {
   it("has the same topic ids in the same order in every language", () => {
@@ -45,6 +45,14 @@ describe("help knowledge base", () => {
     expect(knowledgeBaseText("de")).toContain(formatPrice(PRODUCTS.paid_event.priceCents, "de"));
     expect(knowledgeBaseText("en")).toContain(formatPrice(PRODUCTS.theme.priceCents, "en"));
     expect(knowledgeBaseText("ru")).toContain(formatPrice(PRODUCTS.no_badge.priceCents, "ru"));
+  });
+
+  it.each(LOCALES)("explains the payment methods right after the prices in %s", (locale) => {
+    const ids = helpTopics(locale).map((topic) => topic.id);
+    expect(ids.indexOf("payment-methods")).toBe(ids.indexOf("buy-extras") + 1);
+    const topic = helpTopics(locale).find((item) => item.id === "payment-methods");
+    expect(topic?.answer).toContain(paymentMethodsText(locale));
+    expect(topic?.answer).toContain("Stripe");
   });
 
   it("knowledge base text contains only the requested language", () => {

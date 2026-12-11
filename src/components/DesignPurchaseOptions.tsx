@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { cardClass } from "@/components/card";
 import type { PaymentMode } from "@/lib/payments";
-import { formatPrice, PAID_EVENT_FEATURE_KEYS, PRODUCTS, vatNoteKey } from "@/lib/products";
+import { formatPrice, PAID_EVENT_FEATURE_KEYS, paymentMethodsText, PRODUCTS, vatNoteKey } from "@/lib/products";
 import { saveStartIntent, startHref, type StartIntent } from "@/lib/start-intent";
 import type { ThemeKey } from "@/lib/theme-presets";
 import { Button } from "./Button";
@@ -130,6 +130,12 @@ export function DesignPurchaseOptions({ theme, free, paymentMode }: DesignPurcha
       {test.failed ? (
         <p className="mt-4 text-center text-sm text-danger" role="alert">
           {t("unlockFailed")}
+        </p>
+      ) : null}
+      {/* Accepted payment methods at the start of the order (§ 312j Abs. 1 BGB). */}
+      {paymentMode === "stripe" ? (
+        <p className="mt-4 text-center text-xs text-muted">
+          {tDialog("payWith", { methods: paymentMethodsText(locale) })}
         </p>
       ) : null}
       {paymentMode === "dummy" ? <p className="mt-4 text-center text-xs text-muted">{tDialog("testphaseEsWirdNichts")}</p> : null}

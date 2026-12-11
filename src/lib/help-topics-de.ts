@@ -2,7 +2,7 @@
 // help-topics-en.ts and help-topics-ru.ts. Facts only from the app itself -
 // see the maintenance note in help-knowledge.ts.
 import type { HelpTopicSource } from "./help-knowledge";
-import { formatPrice, PRODUCTS } from "./products";
+import { formatPrice, paymentMethodsText, PRODUCTS } from "./products";
 
 export const HELP_TOPICS_DE: HelpTopicSource[] = [
   {
@@ -95,6 +95,13 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     answer: (locale) =>
       `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen und Termin bis 12 Monate im Voraus. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne GASTZILLA-Hinweis ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Die Bezahlung ist noch im Aufbau - bald kannst du die Extras direkt hier kaufen.`,
     inCatalog: true,
+  },
+  {
+    id: "payment-methods",
+    question: "Welche Zahlungsarten gibt es?",
+    answer: (locale) =>
+      `Bezahlen kannst du mit ${paymentMethodsText(locale)}. Apple Pay und Google Pay erscheinen nur, wenn dein Gerät und dein Browser sie unterstützen. Die Zahlung läuft über unseren Zahlungsdienstleister Stripe - deine Kartendaten sieht GASTZILLA nicht, und du brauchst kein eigenes Konto bei Stripe. Nach dem Kauf schickt dir Stripe eine Zahlungsbestätigung per E-Mail; deine Rechnungen findest du unter „Mein Konto“ → „Meine Käufe“. PayPal, Lastschrift und Kauf auf Rechnung bieten wir derzeit nicht an.`,
+    inCatalog: false,
   },
   {
     id: "refund",

@@ -9,7 +9,7 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/config";
 import { localizedPath } from "@/lib/page-metadata";
 import { occasionPath, occasionsFor, occasionsHub, occasionsPath } from "@/lib/occasions";
 import { designPath, designsFor, designsHub, designsPath } from "@/lib/designs";
-import { formatPrice, PRODUCTS } from "@/lib/products";
+import { formatPrice, paymentMethodsText, PRODUCTS } from "@/lib/products";
 
 // "- [title](url): teaser" for the overview and every occasion page of a language.
 function occasionLinks(locale: Locale, hubNote: string): string {
@@ -109,7 +109,7 @@ Privatpersonen, Familien, Vereine und kleine Teams, die ein Event organisieren -
 
 Jedes Konto bekommt einmalig ein kostenloses Event: mit festem Termin, der höchstens drei Monate nach dem Erstellen liegt, mit Gästeliste, Einladungstext, Passwortschutz und den Farbdesigns. Wird es gelöscht, gibt es kein neues.
 
-Kostenpflichtige Extras sind ein freigeschaltetes Event (alle Designs inklusive, Terminabstimmung, Termin vorerst offen lassen, Termin bis zwölf Monate nach dem Erstellen des Events), einzelne Premium-Designs und eine Event-Seite ohne den Hinweis „made with GASTZILLA“. Preise: ein freigeschaltetes Event ${formatPrice(PRODUCTS.paid_event.priceCents, "de")}, ein einzelnes Premium-Design ${formatPrice(PRODUCTS.theme.priceCents, "de")} (gilt für alle Events des Kontos), die Event-Seite ohne Hinweis ${formatPrice(PRODUCTS.no_badge.priceCents, "de")}. Die Zahlung ist noch im Aufbau; weitere Events sollen bald dazugekauft werden können. Wie lange Events gespeichert bleiben, steht unten bei den häufigen Fragen.
+Kostenpflichtige Extras sind ein freigeschaltetes Event (alle Designs inklusive, Terminabstimmung, Termin vorerst offen lassen, Termin bis zwölf Monate nach dem Erstellen des Events), einzelne Premium-Designs und eine Event-Seite ohne den Hinweis „made with GASTZILLA“. Preise: ein freigeschaltetes Event ${formatPrice(PRODUCTS.paid_event.priceCents, "de")}, ein einzelnes Premium-Design ${formatPrice(PRODUCTS.theme.priceCents, "de")} (gilt für alle Events des Kontos), die Event-Seite ohne Hinweis ${formatPrice(PRODUCTS.no_badge.priceCents, "de")}. Zahlungsarten (über den Zahlungsdienstleister Stripe): ${paymentMethodsText("de")}; PayPal, Lastschrift und Kauf auf Rechnung gibt es derzeit nicht. Die Zahlung ist noch im Aufbau; weitere Events sollen bald dazugekauft werden können. Wie lange Events gespeichert bleiben, steht unten bei den häufigen Fragen.
 
 ## Anlässe
 

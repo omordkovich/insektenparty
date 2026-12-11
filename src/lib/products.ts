@@ -39,3 +39,25 @@ export function vatNoteKey(smallBusiness = LEGAL_INFO.smallBusiness): "vatInclud
 // credits (spent before anything is bought) and how paying works: Stripe,
 // dummy purchases or not at all (paymentMode(), read on the server).
 export type UnlockContext = { eventCredits: number; paymentMode: PaymentMode };
+
+// Payment methods switched on in the Stripe dashboard (live) - the one list
+// the purchase dialogs (§ 312j Abs. 1 BGB: shown at the start of the order),
+// the help page and llms.txt read. Change it together with the dashboard;
+// PayPal comes later (docs/superpowers/specs/2026-12-08-stripe-checkout-design.md).
+export const PAYMENT_METHODS = ["card", "apple_pay", "google_pay"] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+
+const CARD_BRANDS = "Visa, Mastercard, American Express";
+const PAYMENT_METHOD_LABELS: Record<Locale, Record<PaymentMethod, string>> = {
+  de: { card: `Karte (${CARD_BRANDS})`, apple_pay: "Apple Pay", google_pay: "Google Pay" },
+  en: { card: `card (${CARD_BRANDS})`, apple_pay: "Apple Pay", google_pay: "Google Pay" },
+  ru: { card: `картой (${CARD_BRANDS})`, apple_pay: "Apple Pay", google_pay: "Google Pay" },
+};
+const LAST_JOIN: Record<Locale, string> = { de: " oder ", en: " or ", ru: " или " };
+
+// "Karte (Visa, Mastercard, American Express), Apple Pay oder Google Pay"
+export function paymentMethodsText(locale: Locale): string {
+  const labels = PAYMENT_METHODS.map((method) => PAYMENT_METHOD_LABELS[locale][method]);
+  if (labels.length === 1) return labels[0];
+  return `${labels.slice(0, -1).join(", ")}${LAST_JOIN[locale]}${labels[labels.length - 1]}`;
+}

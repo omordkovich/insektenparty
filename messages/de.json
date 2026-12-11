@@ -46,7 +46,8 @@
     "privacyPolicy": "Datenschutzerklärung",
     "termsShort": "AGB",
     "designs": "Designs",
-    "help": "Hilfe"
+    "help": "Hilfe",
+    "paymentMethods": "Zahlungsarten"
   },
   "home": {
     "metaTitle": "Online-Einladung & Gästeliste kostenlos erstellen - GASTZILLA",
@@ -264,6 +265,7 @@
     "checkoutConsentHint": "Bitte bestätige beide Punkte.",
     "vatIncluded": "inkl. 19 % USt.",
     "vatSmallBusiness": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
+    "payWith": "Bezahlen mit {methods}",
     "checkoutRedirecting": "Einen Moment ...",
     "checkoutWaiver": "Ich möchte, dass die Freischaltung sofort erfolgt, und weiß, dass mein Widerrufsrecht damit erlischt.",
     "checkoutMinor": "Ich bin volljährig oder meine Erziehungsberechtigten sind mit dem Kauf einverstanden.",
