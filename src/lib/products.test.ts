@@ -23,18 +23,23 @@ describe("vatNoteKey", () => {
 });
 
 describe("payment methods", () => {
-  it("are the ones switched on in Stripe: card, Apple Pay, Google Pay (no PayPal yet)", () => {
-    expect(PAYMENT_METHODS).toEqual(["card", "apple_pay", "google_pay"]);
+  it("are the ones switched on in the Stripe dashboard", () => {
+    expect(PAYMENT_METHODS).toEqual(["card", "paypal", "apple_pay", "google_pay", "amazon_pay", "link"]);
   });
 
   it("read naturally in every language", () => {
-    expect(paymentMethodsText("de")).toBe("Karte (Visa, Mastercard, American Express), Apple Pay oder Google Pay");
-    expect(paymentMethodsText("en")).toBe("card (Visa, Mastercard, American Express), Apple Pay or Google Pay");
-    expect(paymentMethodsText("ru")).toBe("картой (Visa, Mastercard, American Express), Apple Pay или Google Pay");
+    expect(paymentMethodsText("de")).toBe(
+      "Karte (Visa, Mastercard, American Express), PayPal, Apple Pay, Google Pay, Amazon Pay oder Link von Stripe",
+    );
+    expect(paymentMethodsText("en")).toBe(
+      "card (Visa, Mastercard, American Express), PayPal, Apple Pay, Google Pay, Amazon Pay or Link by Stripe",
+    );
+    expect(paymentMethodsText("ru")).toBe(
+      "картой (Visa, Mastercard, American Express), через PayPal, Apple Pay, Google Pay, Amazon Pay или Link от Stripe",
+    );
   });
 
-  it.each(LOCALES)("have the dialog line and the footer label in %s", (locale) => {
+  it.each(LOCALES)("have the dialog line in %s", (locale) => {
     expect(MESSAGES[locale].eventDialog.payWith).toContain("{methods}");
-    expect(MESSAGES[locale].legal.paymentMethods.trim()).not.toBe("");
   });
 });

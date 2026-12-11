@@ -12,7 +12,7 @@ const PAGE_LINKS: LegalDocument[] = ["privacy", "imprint", "terms", "withdrawal"
 
 const linkClass = "text-sm text-muted underline underline-offset-2 hover:text-leaf-dark";
 
-// Hilfe / Zahlungsarten / Über uns / Designs / Instagram / Cookies / Datenschutz / Impressum / AGB / Widerruf - must be
+// Hilfe / Über uns / Designs / Instagram / Cookies / Datenschutz / Impressum / AGB / Widerruf - must be
 // reachable from every page, with or without the "made with" badge above it.
 // Legal texts link to their own pages; "Cookies" is a settings dialog, not a
 // document, so it stays an overlay.
@@ -36,15 +36,9 @@ export async function LegalLinks({
       className={`flex flex-wrap justify-center gap-x-4 gap-y-1 ${showMaker ? "" : className}`}
     >
       {showHelp ? (
-        <>
-          <Link href={HELP_PATH} className={linkClass}>
-            {t("help")}
-          </Link>
-          {/* The help topic listing them (src/lib/products.ts PAYMENT_METHODS). */}
-          <Link href={`${HELP_PATH}#payment-methods`} className={linkClass}>
-            {t("paymentMethods")}
-          </Link>
-        </>
+        <Link href={HELP_PATH} className={linkClass}>
+          {t("help")}
+        </Link>
       ) : null}
       <Link href="/about" className={linkClass}>
         {t("about")}

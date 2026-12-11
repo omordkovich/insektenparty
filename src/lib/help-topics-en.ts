@@ -99,7 +99,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "payment-methods",
     question: "Which payment methods can I use?",
     answer: (locale) =>
-      `You can pay by ${paymentMethodsText(locale)}. Apple Pay and Google Pay only appear if your device and browser support them. Payments are handled by our payment provider Stripe - GASTZILLA never sees your card details, and you don't need a Stripe account. After your purchase, Stripe emails you a payment confirmation; you'll find your invoices under “My account” → “My purchases”. We don't currently offer PayPal, direct debit or pay-by-invoice.`,
+      `You can pay by ${paymentMethodsText(locale)}. Which wallets you see in the payment window depends on your device, browser and country. Link is Stripe's own checkout service: if you use it, it remembers your payment details for next time. Payments are handled by our payment provider Stripe - GASTZILLA never sees your card details, and you don't need a Stripe account. After your purchase, Stripe emails you a payment confirmation; you'll find your invoices under “My account” → “My purchases”. We don't currently offer direct debit or pay-by-invoice.`,
     inCatalog: false,
   },
   {

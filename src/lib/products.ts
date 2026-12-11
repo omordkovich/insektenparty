@@ -42,16 +42,37 @@ export type UnlockContext = { eventCredits: number; paymentMode: PaymentMode };
 
 // Payment methods switched on in the Stripe dashboard (live) - the one list
 // the purchase dialogs (§ 312j Abs. 1 BGB: shown at the start of the order),
-// the help page and llms.txt read. Change it together with the dashboard;
-// PayPal comes later (docs/superpowers/specs/2026-12-08-stripe-checkout-design.md).
-export const PAYMENT_METHODS = ["card", "apple_pay", "google_pay"] as const;
+// the help page and llms.txt read. Change it together with the dashboard
+// (Einstellungen → Zahlungsmethoden); as of 2026-12-11 these six are on.
+export const PAYMENT_METHODS = ["card", "paypal", "apple_pay", "google_pay", "amazon_pay", "link"] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
 const CARD_BRANDS = "Visa, Mastercard, American Express";
 const PAYMENT_METHOD_LABELS: Record<Locale, Record<PaymentMethod, string>> = {
-  de: { card: `Karte (${CARD_BRANDS})`, apple_pay: "Apple Pay", google_pay: "Google Pay" },
-  en: { card: `card (${CARD_BRANDS})`, apple_pay: "Apple Pay", google_pay: "Google Pay" },
-  ru: { card: `картой (${CARD_BRANDS})`, apple_pay: "Apple Pay", google_pay: "Google Pay" },
+  de: {
+    card: `Karte (${CARD_BRANDS})`,
+    paypal: "PayPal",
+    apple_pay: "Apple Pay",
+    google_pay: "Google Pay",
+    amazon_pay: "Amazon Pay",
+    link: "Link von Stripe",
+  },
+  en: {
+    card: `card (${CARD_BRANDS})`,
+    paypal: "PayPal",
+    apple_pay: "Apple Pay",
+    google_pay: "Google Pay",
+    amazon_pay: "Amazon Pay",
+    link: "Link by Stripe",
+  },
+  ru: {
+    card: `картой (${CARD_BRANDS})`,
+    paypal: "через PayPal",
+    apple_pay: "Apple Pay",
+    google_pay: "Google Pay",
+    amazon_pay: "Amazon Pay",
+    link: "Link от Stripe",
+  },
 };
 const LAST_JOIN: Record<Locale, string> = { de: " oder ", en: " or ", ru: " или " };
 

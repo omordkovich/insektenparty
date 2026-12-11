@@ -55,6 +55,12 @@ describe("help knowledge base", () => {
     expect(topic?.answer).toContain("Stripe");
   });
 
+  it.each(LOCALES)("never says PayPal is missing while it is switched on, in %s", (locale) => {
+    const topic = helpTopics(locale).find((item) => item.id === "payment-methods");
+    const withoutList = topic?.answer.replace(paymentMethodsText(locale), "") ?? "";
+    expect(withoutList).not.toContain("PayPal");
+  });
+
   it("knowledge base text contains only the requested language", () => {
     expect(knowledgeBaseText("en")).not.toContain(helpTopics("de")[0].question);
     expect(knowledgeBaseText("en")).toContain(helpTopics("en")[0].question);

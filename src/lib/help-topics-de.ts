@@ -100,7 +100,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "payment-methods",
     question: "Welche Zahlungsarten gibt es?",
     answer: (locale) =>
-      `Bezahlen kannst du mit ${paymentMethodsText(locale)}. Apple Pay und Google Pay erscheinen nur, wenn dein Gerät und dein Browser sie unterstützen. Die Zahlung läuft über unseren Zahlungsdienstleister Stripe - deine Kartendaten sieht GASTZILLA nicht, und du brauchst kein eigenes Konto bei Stripe. Nach dem Kauf schickt dir Stripe eine Zahlungsbestätigung per E-Mail; deine Rechnungen findest du unter „Mein Konto“ → „Meine Käufe“. PayPal, Lastschrift und Kauf auf Rechnung bieten wir derzeit nicht an.`,
+      `Bezahlen kannst du mit ${paymentMethodsText(locale)}. Welche Wallets dir im Bezahlfenster angezeigt werden, hängt von deinem Gerät, deinem Browser und deinem Land ab. Link ist der Bezahldienst von Stripe: Wenn du ihn nutzt, merkt er sich deine Zahlungsdaten für das nächste Mal. Die Zahlung läuft über unseren Zahlungsdienstleister Stripe - deine Kartendaten sieht GASTZILLA nicht, und du brauchst kein eigenes Konto bei Stripe. Nach dem Kauf schickt dir Stripe eine Zahlungsbestätigung per E-Mail; deine Rechnungen findest du unter „Mein Konto“ → „Meine Käufe“. Lastschrift und Kauf auf Rechnung bieten wir derzeit nicht an.`,
     inCatalog: false,
   },
   {

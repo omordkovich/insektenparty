@@ -57,7 +57,10 @@ eingerichtet. Jetzt soll wirklich bezahlt werden.
   (299), `theme` (99), `no_badge` (99), geprüft am 2026-12-07.
 - Test-Schlüssel steht in `.env.local` als `STRIPE_SECRET_KEY` (`sk_test_…`).
 - Zahlungsarten im Dashboard: Karte, Apple Pay, Google Pay, (PayPal). SEPA-
-  Lastschrift und Klarna aus. Der Code setzt keine `payment_method_types`, das
+  Lastschrift und Klarna aus. Stand 2026-12-11 (Nutzer): Karte, PayPal, Apple
+  Pay, Google Pay, Amazon Pay und Link aktiv - die Website nennt sie aus
+  `PAYMENT_METHODS` (`src/lib/products.ts`): Kaufdialoge (§ 312j BGB), Hilfe,
+  llms.txt. Bei Änderungen im Dashboard die Liste mitziehen. Der Code setzt keine `payment_method_types`, das
   Dashboard entscheidet; asynchrone Zahlungen werden trotzdem korrekt behandelt.
 
 ## Datenmodell
