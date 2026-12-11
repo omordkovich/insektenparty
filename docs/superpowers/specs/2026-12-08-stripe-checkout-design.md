@@ -257,8 +257,10 @@ Stunde zurückliegt (SMTP-Ausfall, Fehler nach der Transaktion).
 3. Die drei Produkte im Live-Modus mit denselben Lookup-Keys und Preisen.
 4. Migration `purchases` **vor** dem Deploy ausführen (additiv, alter Code
    ignoriert sie). Erledigt am 2026-12-08.
-5. Vercel: `STRIPE_SECRET_KEY` (live), `STRIPE_WEBHOOK_SECRET`, `ADMIN_EMAIL`;
-   `PAYMENTS_DUMMY` entfernen. **Bis dahin keinen `STRIPE_SECRET_KEY` auf
+5. Vercel: `STRIPE_SECRET_KEY` (live), `STRIPE_WEBHOOK_SECRET`, `ADMIN_EMAIL`,
+   `INVOICE_TAX_NUMBER` (Steuernummer des Betriebs für die Rechnungs-Fußzeile,
+   § 14 UStG - Pflicht, solange es keine USt-IdNr gibt; geprüft 2026-12-11:
+   keine USt-IdNr); `PAYMENTS_DUMMY` entfernen. **Bis dahin keinen `STRIPE_SECRET_KEY` auf
    Vercel** (auch nicht für Preview). Ein Test-Schlüssel auf Produktion schaltet
    die Zahlung ab (Schutz im Code), ein Live-Schlüssel ohne die anderen Schritte
    macht jeden Kauf unmöglich. Der Schutz liest `VERCEL_ENV`: Unter Project

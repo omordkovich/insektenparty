@@ -452,6 +452,27 @@ describe("startCheckout - invoice", () => {
     });
   });
 
+  it("puts the seller's tax number (INVOICE_TAX_NUMBER) into the footer, as § 14 UStG requires", async () => {
+    vi.stubEnv("INVOICE_TAX_NUMBER", " 216/5059/3315 ");
+    await checkout();
+    const params = sessionsCreate.mock.calls[0][0];
+    expect(params.invoice_creation.invoice_data.footer).toBe(`${SELLER} · St.-Nr. 216/5059/3315`);
+  });
+
+  it("small business with tax number: number before the § 19 notice", async () => {
+    vi.stubEnv("INVOICE_TAX_NUMBER", "216/5059/3315");
+    LEGAL_INFO.smallBusiness = true;
+    try {
+      await checkout();
+    } finally {
+      LEGAL_INFO.smallBusiness = false;
+    }
+    const params = sessionsCreate.mock.calls[0][0];
+    expect(params.invoice_creation.invoice_data.footer).toBe(
+      `${SELLER} · St.-Nr. 216/5059/3315 · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.`,
+    );
+  });
+
   it("small business: no tax rate, § 19 notice in the footer", async () => {
     LEGAL_INFO.smallBusiness = true;
     try {

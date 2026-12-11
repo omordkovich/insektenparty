@@ -22,7 +22,7 @@ export const LEGAL_INFO = {
   // Wirtschafts-Identifikationsnummer nach § 139c AO (vom BZSt zugeteilt) -
   // ebenfalls nur eintragen, wenn vorhanden. Die Steuernummer gehört NICHT
   // ins Impressum.
-  businessId: null as string | null,
+  businessId: "DE434983435-00001" as string | null,
   // true, wenn du Kleinunternehmer nach § 19 UStG bist (keine Umsatzsteuer
   // auf Rechnungen). Steuert den Preishinweis in den AGB.
   smallBusiness: false,

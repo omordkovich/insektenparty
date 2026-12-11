@@ -154,10 +154,16 @@ async function invoiceTaxRateId(stripe: NonNullable<ReturnType<typeof getStripe>
 }
 
 // Footer of the Stripe invoice: the seller (in German, the contract
-// language), plus the § 19 notice for a small business.
+// language), the seller's tax number (§ 14 Abs. 4 Nr. 2 UStG - from the
+// environment, so it never appears in the code or on the website; without a
+// USt-IdNr it is mandatory on every invoice), plus the § 19 notice for a
+// small business.
 function invoiceFooter(): string {
-  const seller = [LEGAL_INFO.businessName, `Inh. ${LEGAL_INFO.name}`, LEGAL_INFO.street, LEGAL_INFO.city].join(" · ");
-  return LEGAL_INFO.smallBusiness ? `${seller} · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.` : seller;
+  const taxNumber = process.env.INVOICE_TAX_NUMBER?.trim();
+  const parts = [LEGAL_INFO.businessName, `Inh. ${LEGAL_INFO.name}`, LEGAL_INFO.street, LEGAL_INFO.city];
+  if (taxNumber) parts.push(`St.-Nr. ${taxNumber}`);
+  if (LEGAL_INFO.smallBusiness) parts.push("Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.");
+  return parts.join(" · ");
 }
 
 // Description of the invoice (German, the contract language): what was

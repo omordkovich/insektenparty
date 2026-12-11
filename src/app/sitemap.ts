@@ -30,7 +30,7 @@ async function latestApproval(): Promise<Date | null> {
 // page's text changes (privacy policy and terms follow their versions).
 const HOME_UPDATED = "2026-11-27";
 const LEGAL_UPDATED: Record<LegalDocument, string> = {
-  imprint: "2026-09-30",
+  imprint: "2026-12-11",
   privacy: PRIVACY_VERSION,
   terms: TERMS_VERSION,
   withdrawal: WITHDRAWAL_VERSION,
