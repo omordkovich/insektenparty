@@ -43,5 +43,5 @@ Where things live and the verified feature list: `project-map.md` (read it befor
 - FAQ written from imagination → generic questions nobody searches; research first.
 - Copying a sibling occasion's FAQ/benefit wording → duplicate content; audit catches it.
 - "Mit GASTZILLA kannst du Tische reservieren/Tickets verkaufen" → false claim; GASTZILLA only collects Zusagen.
-- Hard-coding prices in copy → always `PRODUCTS`/`formatPrice`; never promise payment methods that are not switched on (no PayPal).
+- Hard-coding prices in copy → always `PRODUCTS`/`formatPrice`; never promise payment methods that are not switched on.
 - Changing a slug of a live page without redirect (`next.config.ts` / `vercel.json`).

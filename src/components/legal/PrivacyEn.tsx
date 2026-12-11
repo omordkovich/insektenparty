@@ -482,14 +482,16 @@ export function PrivacyEn() {
           amount, time, extension bought).
         </p>
         <p>
-          Depending on your device and browser, you can also pay with Apple Pay,
-          Google Pay, Amazon Pay or Link instead of a card. In that case the
-          respective provider also processes your data under its own
-          responsibility and according to its own privacy policy: Apple
+          Depending on your device and browser, you can also pay with PayPal,
+          Apple Pay, Google Pay, Amazon Pay or Link instead of a card. In that
+          case the respective provider also processes your data under its own
+          responsibility and according to its own privacy policy: PayPal
+          (Europe) S.à r.l. et Cie, S.C.A. (Luxembourg) for PayPal, Apple
           Distribution International Ltd. (Ireland) for Apple Pay, Google Ireland
           Limited (Ireland) for Google Pay and Amazon Payments Europe S.C.A.
-          (Luxembourg) for Amazon Pay. Link is a Stripe service that lets you save
-          your payment details for later purchases. We receive no other data than
+          (Luxembourg) for Amazon Pay. With PayPal you log in to your PayPal
+          account for this. Link is a Stripe service that lets you save your
+          payment details for later purchases. We receive no other data than
           with a card payment.
         </p>
         <p>
