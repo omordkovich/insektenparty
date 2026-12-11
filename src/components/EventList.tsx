@@ -102,8 +102,8 @@ export function EventList({ initialEvents, entitlements, paymentMode, startInten
                         className="h-10 w-10 shrink-0 object-contain"
                       />
                       <span className="min-w-0 flex-1 text-center">
-                        <span className="flex items-center justify-center gap-2">
-                          <span className="min-w-0 truncate font-display text-base font-semibold text-leaf-dark">
+                        <span className="flex flex-col items-center gap-0.5 sm:flex-row sm:justify-center sm:gap-2">
+                          <span className="max-w-full min-w-0 truncate font-display text-base font-semibold text-leaf-dark">
                             {event.title || t("untitledEvent")}
                           </span>
                           {event.plan === "free" ? (
