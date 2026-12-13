@@ -4,19 +4,27 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { faqEntries } from "@/lib/faq";
 import { siteStructuredData } from "@/lib/structured-data";
 import { occasionsPath } from "@/lib/occasions";
+import { COMPARISON_PATH } from "@/lib/comparison";
 import { AuthButtons } from "./AuthButtons";
 import { cardClass } from "./card";
 import { FaqSection } from "./FaqSection";
 import { HowItWorks } from "./HowItWorks";
 import { JsonLd } from "./JsonLd";
 import { ReviewsBanner } from "./ReviewsBanner";
-import { ClockIcon, GuestIcon, ShareIcon } from "./LandingIcons";
+import { GuestIcon, ListCheckIcon, PaletteIcon, ShareIcon } from "./LandingIcons";
 
-const BENEFITS: { key: "Ready" | "NoAccount" | "Share"; icon: ReactNode }[] = [
-  { key: "Ready", icon: <ClockIcon /> },
-  { key: "NoAccount", icon: <GuestIcon /> },
+// Positioning (owner's decision 2026-12-13): a guest list that looks good and
+// suits the occasion first, then simple, the host's own questions, sharing.
+const BENEFITS: { key: "Design" | "Simple" | "Questions" | "Share"; icon: ReactNode }[] = [
+  { key: "Design", icon: <PaletteIcon /> },
+  { key: "Simple", icon: <GuestIcon /> },
+  { key: "Questions", icon: <ListCheckIcon /> },
   { key: "Share", icon: <ShareIcon /> },
 ];
+
+// "Why GASTZILLA?": the alternatives as categories, never by brand name -
+// the full comparison with named tools is /vergleich.
+const WHY_ROWS = ["Chat", "Planner", "Cards", "Us"] as const;
 
 // Start page content - the part search engines index. Logged-in users pass
 // their event list as `hero`, which replaces the intro section at the top.
@@ -47,7 +55,7 @@ export async function LandingContent({ hero }: { hero?: ReactNode }) {
         <h2 id="benefits-title" className="sr-only">
           {t("benefitsTitle")}
         </h2>
-        <ul className="grid gap-6 sm:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2">
           {BENEFITS.map((benefit) => (
             <li key={benefit.key} className="text-center">
               <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-leaf/10 text-leaf-dark">
@@ -66,6 +74,32 @@ export async function LandingContent({ hero }: { hero?: ReactNode }) {
       </section>
 
       <HowItWorks />
+
+      <section aria-labelledby="why-title" className={cardClass}>
+        <h2 id="why-title" className="text-center font-display text-2xl text-leaf-dark sm:text-3xl">
+          {t("whyTitle")}
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+          {WHY_ROWS.map((row) => (
+            <li
+              key={row}
+              className={
+                row === "Us"
+                  ? "rounded-2xl border-2 border-leaf/40 bg-leaf/10 p-4"
+                  : "rounded-2xl border border-leaf/15 p-4"
+              }
+            >
+              <h3 className="font-display text-lg text-leaf-dark">{t(`why${row}Title`)}</h3>
+              <p className="mt-1 text-sm text-muted">{t(`why${row}Text`)}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-center text-sm">
+          <Link href={COMPARISON_PATH} className="font-bold text-leaf-dark underline underline-offset-2">
+            {t("whyLink")}
+          </Link>
+        </p>
+      </section>
 
       <FaqSection items={faqEntries(locale)}>
         <p className="mt-6 text-center text-sm text-muted">

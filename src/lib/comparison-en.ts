@@ -14,7 +14,7 @@ export const COMPARISON_EN: Comparison = {
   teaser:
     "When a WhatsApp poll is enough, when Doodle fits and when an invitation page with a guest list is the better choice.",
   intro: [
-    "In short: a WhatsApp poll is enough for a quick question in a fixed group, and Doodle is built for finding a date. GASTZILLA combines both with a guest list - first agree on the date, then reply yes or no through the same link, with plus-ones, arrival time and things to bring.",
+    "In short: a WhatsApp poll is enough for a quick question in a fixed group, and Doodle is built for finding a date. GASTZILLA combines both with a guest list - first agree on the date, then reply yes or no through the same link, with plus-ones, arrival time and things to bring. And unlike a poll or a scheduling tool, your invitation looks the way your occasion deserves.",
     "Here you can see when each tool fits - and where GASTZILLA deliberately stops.",
   ],
   optionsTitle: "Which one fits when?",
@@ -44,11 +44,11 @@ export const COMPARISON_EN: Comparison = {
       heading: "GASTZILLA fits if …",
       points: [
         "you're inviting people to a party or get-together and want to know who's really coming",
+        "your invitation should suit the occasion instead of looking like a poll - with its own invitation page in a matching design: colour designs are free, plus paid premium designs",
         "guests should add plus-ones, their arrival time or what they're bringing",
-        "you want to ask with your own checkboxes who has already paid or is coming by car, for example (up to five, guests tick them themselves)",
+        "you want to ask your guests your own questions, to suit the occasion - about dietary wishes, somewhere to stay or children, for example (up to five yes/no questions, guests tick them themselves)",
         "some guests aren't in your group chat - they only need the link, no account and no app",
         "you want to agree on the date first (two to four suggestions) and have the votes turn straight into the guest list",
-        "your invitation should suit the occasion instead of looking like a poll - with its own invitation page in a matching design: colour designs are free, plus paid premium designs",
         "you'd rather not write the invitation text yourself - title, date, place and link are already in, you adjust the greeting and sign-off",
         "you'd like an email for every yes or no instead of counting replies in the chat",
         "privacy matters to you - no ads, no tracking cookies, data stored in the EU, with a password if you like",
@@ -75,7 +75,7 @@ export const COMPARISON_EN: Comparison = {
     {
       question: "What is a free alternative to Doodle?",
       answer:
-        "For a quick date question, a WhatsApp poll costs nothing - on GASTZILLA the date poll is a paid extra. What's free there is your first event with a fixed date, with a guest list and a ready-made invitation text. Premium designs are paid too, and you'll soon be able to buy more events.",
+        "For a quick date question, a WhatsApp poll costs nothing - on GASTZILLA the date poll is a paid extra. What's free there is your first event with a fixed date, with a guest list and a ready-made invitation text. Premium designs are paid too, and you can buy more events.",
     },
     {
       question: "How do guests RSVP via WhatsApp?",

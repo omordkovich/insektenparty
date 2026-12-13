@@ -31,9 +31,9 @@ export const FAQ: FaqItem[] = [
       "Ja. Wer nicht kommen kann, hakt beim Eintragen „Ich sage ab“ an, auf Wunsch mit einer Nachricht. In der Gästeliste steht der Gast dann als „Abgesagt“, und du bekommst eine E-Mail. So weißt du nicht nur, wer kommt, sondern auch, wer sicher nicht kommt.",
   },
   {
-    question: "Kann ich abfragen, wer schon bezahlt hat oder mit dem Auto kommt?",
+    question: "Kann ich meinen Gästen eigene Fragen stellen?",
     answer:
-      "Ja, mit eigenen Checkboxen: Beim Erstellen oder später in den Event-Einstellungen legst du bis zu fünf an und benennst sie selbst, etwa „Bereits bezahlt“ oder „Komme mit dem Auto“. Deine Gäste haken sie beim Eintragen an und können das später ändern. In der Gästeliste siehst du unter „Information“, wer was angehakt hat. Die Haken sehen alle, die den Einladungslink haben. Geld sammelt GASTZILLA nicht ein - der Haken ist nur ein Vermerk.",
+      "Ja. Beim Erstellen oder später in den Event-Einstellungen legst du bis zu fünf eigene Ja/Nein-Fragen an, ganz nach Anlass: ob jemand vegetarisch isst, einen Schlafplatz braucht, Kinder mitbringt oder seinen Anteil schon überwiesen hat. Deine Gäste haken beim Eintragen an, was zutrifft, und können es später ändern. In der Gästeliste siehst du unter „Information“ auf einen Blick, wer was angehakt hat - sichtbar für alle mit dem Einladungslink. Geld sammelt GASTZILLA nicht ein, der Haken ist nur ein Vermerk.",
   },
   {
     question: "Wer sieht die Gästeliste?",
@@ -84,9 +84,9 @@ const FAQ_EN: FaqItem[] = [
       "Yes. Anyone who can't come ticks “I can't make it” when adding themselves, with a message if they like. They then show up on the guest list as “Declined”, and you get an email. So you know not only who's coming, but also who definitely isn't.",
   },
   {
-    question: "Can I ask who has already paid or is coming by car?",
+    question: "Can I ask my guests my own questions?",
     answer:
-      "Yes, with your own checkboxes: when you create the event or later in the event settings, you add up to five and name them yourself, such as “Already paid” or “Coming by car”. Your guests tick them when they add themselves and can change them later. On the guest list you see under “Information” who ticked what. Everyone with the invitation link can see the ticks. GASTZILLA doesn't collect money - the tick is just a note.",
+      "Yes. When you create the event or later in the event settings, you add up to five yes/no questions of your own, to suit the occasion: whether someone is vegetarian, needs somewhere to sleep, is bringing children or has already sent their share. Your guests tick what applies when they reply and can change it later. On the guest list you see under “Information” at a glance who ticked what - visible to everyone with the invitation link. GASTZILLA doesn't collect money; the tick is just a note.",
   },
   {
     question: "Who can see the guest list?",
@@ -136,9 +136,9 @@ const FAQ_RU: FaqItem[] = [
       "Да. Кто не может прийти, при записи отмечает «Не смогу прийти», по желанию с сообщением. В списке гостей он отображается как «Не придёт», а вы получаете письмо. Так вы знаете не только, кто придёт, но и кто точно не придёт.",
   },
   {
-    question: "Можно ли узнать, кто уже оплатил или приедет на машине?",
+    question: "Можно ли задать гостям свои вопросы?",
     answer:
-      "Да, с помощью своих флажков: при создании или позже в настройках мероприятия вы добавляете до пяти флажков и сами их называете, например «Уже оплачено» или «Приеду на машине». Гости отмечают их при записи и могут позже изменить. В списке гостей в колонке «Информация» видно, кто что отметил. Отметки видят все, у кого есть ссылка-приглашение. Деньги GASTZILLA не собирает - отметка служит лишь пометкой.",
+      "Да. При создании или позже в настройках мероприятия вы добавляете до пяти своих вопросов с ответом «да» или «нет» - под ваш повод: кто вегетарианец, кому нужен ночлег, кто придёт с детьми или уже перевёл свою долю. Гости при ответе отмечают, что к ним относится, и могут позже это изменить. В списке гостей в колонке «Информация» сразу видно, кто что отметил, - это видят все, у кого есть ссылка-приглашение. Деньги GASTZILLA не собирает, отметка служит лишь пометкой.",
   },
   {
     question: "Кто видит список гостей?",

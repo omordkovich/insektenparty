@@ -57,7 +57,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "add-guests",
     question: "How do guests get onto the guest list?",
     answer:
-      "Your guests add themselves: they open the invitation link and accept or decline, without an account. They add companions by name, and companions are counted. If you added your own checkboxes in the event settings (up to five, e.g. “Already paid”), your guests tick them at the same time - you see them on the guest list under “Information”. You can also add guests yourself with “+ Add guest” in the guest list on your event page.",
+      "Your guests add themselves: they open the invitation link and accept or decline, without an account. They add companions by name, and companions are counted. If you added your own questions in the event settings (up to five yes/no questions, e.g. “I'm vegetarian”), your guests tick what applies at the same time - you see it on the guest list under “Information”. You can also add guests yourself with “+ Add guest” in the guest list on your event page.",
     inCatalog: true,
   },
   {

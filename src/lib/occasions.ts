@@ -68,7 +68,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Eltern sagen per Link zu, mit Bring- und Abholzeit, Geschwistern und Mitbringseln.",
     intro: [
       "Beim Kindergeburtstag laufen die Zusagen meist kreuz und quer: ein paar im Klassenchat, ein paar per Nachricht, eine auf dem Schulhof. Wer kommt jetzt eigentlich, wer bringt das Geschwisterkind mit, und wann wird wer abgeholt?",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für den Kindergeburtstag und schickst den Link an die Eltern. Sie tragen ihr Kind selbst ein, ganz ohne Konto oder App, und du hast alle Zusagen in einer Liste.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für den Kindergeburtstag und schickst den Link an die Eltern. Sie tragen ihr Kind selbst ein, ganz ohne Konto oder App, und du hast alle Zusagen in einer Liste. Die Einladungsseite bekommt ein fröhliches, verspieltes Design, das Kindern und Eltern gleich Lust aufs Feiern macht.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum Kindergeburtstag",
     benefits: [
@@ -120,7 +120,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ja, alle, die den Einladungslink haben, also die eingeladenen Familien. Suchmaschinen finden deine Event-Seite nicht. Teile den Link deshalb nur mit den Eltern, die du einladen möchtest, oder schütze die Seite zusätzlich mit einem Passwort.",
       },
     ],
-    updated: "2026-10-06",
+    updated: "2026-12-13",
   },
   {
     id: "kids-playdate",
@@ -132,7 +132,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Mehrere Kinder, ein Nachmittag: Eltern tragen Bring- und Abholzeit selbst ein.",
     intro: [
       "Wenn sich mehrere Kinder zum Spielen treffen, nach der Kita, auf dem Spielplatz oder bei euch zu Hause, laufen die Absprachen meist über viele einzelne Eltern-Chats: Wer kommt, wann wird gebracht, wer holt wann ab, und darf das kleine Geschwisterkind mit?",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Seite für die Spielverabredung und schickst den Link an die Eltern. Sie tragen ihr Kind selbst ein, ganz ohne Konto oder App, und alle wissen, wer dabei ist.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Seite für die Spielverabredung und schickst den Link an die Eltern. Sie tragen ihr Kind selbst ein, ganz ohne Konto oder App, und alle wissen, wer dabei ist. Ein verspieltes Design macht schon die Einladung zum kleinen Abenteuer.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Spielverabredung",
     benefits: [
@@ -184,7 +184,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Alle, die den Link haben. Suchmaschinen finden die Seite nicht. Teile den Link deshalb nur mit den Eltern der eingeladenen Kinder. Mit einem Passwort sieht die Liste außerdem nur, wer das Passwort kennt.",
       },
     ],
-    updated: "2026-10-07",
+    updated: "2026-12-13",
   },
   {
     id: "school-start",
@@ -196,7 +196,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Einschulungsfeier oder Treffen zum Schuljahresstart: wer kommt zur Feier nach der Schule?",
     intro: [
       "Der erste Schultag ist ein großer Tag, für das Schulkind und die ganze Familie. Nach der Einschulungsfeier in der Schule geht es oft weiter mit Kaffee und Kuchen zu Hause oder im Restaurant. Wer kommt mit, wer kommt erst zur Feier danach, und wer bringt einen Kuchen mit?",
-      "Auch zum neuen Schuljahr treffen sich Klassen, Eltern oder Freundeskreise gern, zum Kennenlernen oder Grillen. Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App.",
+      "Auch zum neuen Schuljahr treffen sich Klassen, Eltern oder Freundeskreise gern, zum Kennenlernen oder Grillen. Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App. Ein liebevolles Design zum Schulstart macht schon die Einladung zu einem Teil des großen Tages.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Einschulung",
     benefits: [
@@ -248,7 +248,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Alle, die den Link haben. Suchmaschinen finden die Seite nicht. Teile den Link deshalb nur mit den eingeladenen Familien, oder schütze die Seite zusätzlich mit einem Passwort.",
       },
     ],
-    updated: "2026-10-07",
+    updated: "2026-12-13",
   },
   {
     id: "school-events",
@@ -260,7 +260,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Abschiedsfeier, Sommerfest, Laternenfest oder Tag der offenen Tür: Anmeldungen und Kuchenbuffet über einen Link.",
     intro: [
       "Ob Abschiedsfeier der Vorschulkinder, Abschlussfeier der vierten Klasse, Sommerfest, Laternenfest, Elternabend oder Tag der offenen Tür: Wer in Kita oder Schule ein Fest organisiert, sammelt Anmeldungen, Helfer und Kuchenspenden, meist über Zettel an der Pinnwand und viele Nachrichten.",
-      "Mit GASTZILLA erstellt ihr, ob Kita-Team, Lehrkräfte oder Elternbeirat, in wenigen Minuten eine Seite für euer Fest und teilt den Link. Familien tragen sich selbst ein, ganz ohne Konto oder App.",
+      "Mit GASTZILLA erstellt ihr, ob Kita-Team, Lehrkräfte oder Elternbeirat, in wenigen Minuten eine Seite für euer Fest und teilt den Link. Familien tragen sich selbst ein, ganz ohne Konto oder App. Ob Laternenfest oder Sommerfest: Ein Design, das zum Fest passt, macht die Einladung für Familien schöner als jeder Elternbrief.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zu Kita- und Schulfesten",
     benefits: [
@@ -312,7 +312,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Es reicht ein kostenloses Konto für die Person, die das Fest organisiert. Familien brauchen kein Konto und keine App.",
       },
     ],
-    updated: "2026-10-07",
+    updated: "2026-12-13",
   },
   {
     id: "graduation",
@@ -324,7 +324,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Abiball, Abigag oder Abschlussfeier: wer kommt, mit wie vielen Gästen, und wer hilft mit?",
     intro: [
       "Das Abitur ist geschafft, jetzt wird gefeiert! Ob Abiball mit Familien und Lehrkräften, Abigag am letzten Schultag, Abschlussfeier nach der zehnten Klasse oder private Abifeier mit Freunden: Wer organisiert, muss wissen, wer kommt, wie viele Gäste jeder mitbringt und wer beim Aufbau hilft.",
-      "Mit GASTZILLA erstellt ihr in wenigen Minuten eine Seite für eure Feier und teilt den Link im Jahrgangschat. Alle tragen sich selbst ein, ohne Konto oder App.",
+      "Mit GASTZILLA erstellt ihr in wenigen Minuten eine Seite für eure Feier und teilt den Link im Jahrgangschat. Alle tragen sich selbst ein, ohne Konto oder App. Ein Design mit Partystimmung passt zum Abschluss besser als jede nüchterne Rundmail.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Abifeier",
     benefits: [
@@ -368,7 +368,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Kann ich über GASTZILLA Karten für den Abiball verkaufen?",
         answer:
-          "Nein. GASTZILLA sammelt nur die Zusagen. Ticketverkauf und Bezahlung organisiert ihr wie gewohnt, aber mit der richtigen Gästezahl. Wer seine Karte schon bezahlt hat, hakt das über eine eigene Checkbox wie „Karte bezahlt“ an.",
+          "Nein. GASTZILLA sammelt nur die Zusagen. Ticketverkauf und Bezahlung organisiert ihr wie gewohnt, aber mit der richtigen Gästezahl. Wer seine Karte schon bezahlt hat, hakt das bei einer eigenen Frage wie „Karte bezahlt“ an.",
       },
       {
         question: "Wer sieht, wer zum Abiball kommt?",
@@ -388,7 +388,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Ob 18., 30. oder 60. Geburtstag: Zusagen, Begleitung und Glückwünsche in einer Liste.",
     intro: [
       "Ob kleine Runde oder große Feier zum runden Geburtstag: Spätestens eine Woche vorher fragst du dich, wer eigentlich kommt. Ein paar haben im Gruppenchat zugesagt, andere per Sprachnachricht, und von einigen hast du noch gar nichts gehört.",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deinen Geburtstag und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App, und du hast alle Zusagen in einer Liste.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deinen Geburtstag und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App, und du hast alle Zusagen in einer Liste. Wähle ein Design, das zu deiner Feier passt - festlich, verspielt oder schlicht -, damit schon die Einladung Vorfreude macht.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum Geburtstag",
     benefits: [
@@ -440,7 +440,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Nenne den Stichtag im Einladungstext, zum Beispiel „Bitte sagt bis zum 1. Mai zu“. Bei jeder Zu- oder Absage bekommst du eine E-Mail, und in der Liste siehst du, wer schon dabei ist, und wer nicht kann.",
       },
     ],
-    updated: "2026-10-06",
+    updated: "2026-12-13",
   },
   {
     id: "wedding",
@@ -452,7 +452,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Zusagen mit Begleitung, Namen und persönlicher Nachricht, alles in einer Liste.",
     intro: [
       "Bei einer Hochzeit willst du dich um die schönen Dinge kümmern, nicht um Zusagen, die per Telefon, WhatsApp und auf Zetteln eintrudeln. Wer kommt mit Partner, wer bringt die Kinder mit, und wie viele seid ihr am Ende wirklich?",
-      "Mit GASTZILLA erstellst du eine Einladungsseite für eure Hochzeit, Verlobungsfeier oder den Polterabend und verschickst nur noch einen Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App, und du hast jederzeit die aktuelle Gästeliste.",
+      "Mit GASTZILLA erstellst du eine Einladungsseite für eure Hochzeit, Verlobungsfeier oder den Polterabend und verschickst nur noch einen Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App, und du hast jederzeit die aktuelle Gästeliste. Ein elegantes, romantisches Design gibt eurer Einladung den Rahmen, den der große Tag verdient.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Hochzeit",
     benefits: [
@@ -504,7 +504,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Alle, die den Einladungslink haben. Suchmaschinen finden eure Event-Seite nicht. Teile den Link deshalb nur mit den Gästen, die du einladen möchtest, oder schütze die Seite zusätzlich mit einem Passwort.",
       },
     ],
-    updated: "2026-11-02",
+    updated: "2026-12-13",
   },
   {
     id: "bachelor-party",
@@ -516,7 +516,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "JGA-Abend oder -Wochenende: wer ist dabei, wer kümmert sich um Shirts, Spiele und Bollerwagen?",
     intro: [
       "Ob Junggesellen- oder Junggesellinnenabschied, ob ein Abend in der Stadt oder ein ganzes Wochenende in Hamburg, Prag oder am See: Für einen gelungenen JGA müssen Trauzeugen und Freunde viel abstimmen. Wer ist dabei, wer kommt erst später dazu, und wer besorgt Shirts, Spiele oder den Bollerwagen?",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Seite für den JGA und teilst den Link in der Runde. Alle tragen sich selbst ein, ohne Konto oder App, und du hast den Überblick.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Seite für den JGA und teilst den Link in der Runde. Alle tragen sich selbst ein, ohne Konto oder App, und du hast den Überblick. Ein Design mit Augenzwinkern stimmt die Truppe schon vorab auf den großen Abend ein.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum Junggesellenabschied",
     benefits: [
@@ -565,7 +565,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Kann ich über GASTZILLA Kosten aufteilen?",
         answer:
-          "Nein. GASTZILLA sammelt die Zusagen und wer was übernimmt. Die Kosten teilt ihr wie gewohnt untereinander, du weißt dann aber genau, durch wie viele. Mit einer eigenen Checkbox wie „Anteil überwiesen“ siehst du in der Gästeliste, wer schon gezahlt hat.",
+          "Nein. GASTZILLA sammelt die Zusagen und wer was übernimmt. Die Kosten teilt ihr wie gewohnt untereinander, du weißt dann aber genau, durch wie viele. Mit einer eigenen Frage wie „Anteil überwiesen“ siehst du in der Gästeliste, wer schon gezahlt hat.",
       },
     ],
     updated: "2026-12-13",
@@ -580,7 +580,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Baby Shower oder Gender Reveal: Zusagen, Geschenke abstimmen und Tipps sammeln über einen Link.",
     intro: [
       "Ob Babyparty für die werdenden Eltern oder Gender Reveal Party, bei der endlich verraten wird, ob es ein Junge oder ein Mädchen wird: Wer einlädt, will wissen, wer kommt, und dass nicht fünf Gäste denselben Strampler schenken.",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite und teilst den Link. Freunde und Familie tragen sich selbst ein, ganz ohne Konto oder App.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite und teilst den Link. Freunde und Familie tragen sich selbst ein, ganz ohne Konto oder App. Ein zartes, liebevolles Design passt zur Vorfreude auf das Baby.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Babyparty",
     benefits: [
@@ -628,7 +628,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Alle, die den Einladungslink haben, sehen die Liste. Suchmaschinen finden deine Event-Seite nicht. Planst du eine Überraschung für die werdenden Eltern, schick ihnen den Link also nicht, und schütze die Seite am besten zusätzlich mit einem Passwort.",
       },
     ],
-    updated: "2026-10-07",
+    updated: "2026-12-13",
   },
   {
     id: "christening",
@@ -640,7 +640,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Taufe, Kommunion, Konfirmation oder Jugendweihe: wer kommt zum Gottesdienst, wer zur Feier?",
     intro: [
       "Ob Taufe, Erstkommunion, Konfirmation, Firmung, Jugendweihe oder Bar und Bat Mizwa: Zu diesen Festen kommt die ganze Familie zusammen, oft mit Paten, Großeltern und Freunden von weit her. Wer kommt schon zum Gottesdienst, wer erst zur Feier danach, und für wie viele Personen muss der Tisch im Restaurant reserviert werden?",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite und teilst den Link. Alle tragen sich selbst ein, ganz ohne Konto oder App, und du hast die Zusagen in einer Liste.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite und teilst den Link. Alle tragen sich selbst ein, ganz ohne Konto oder App, und du hast die Zusagen in einer Liste. Ein ruhiges, helles Design gibt der Einladung zu Taufe oder Kommunion einen würdigen Rahmen.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zu Taufe und Kommunion",
     benefits: [
@@ -692,7 +692,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ja. GASTZILLA ist für jedes Fest gedacht. Titel, Begrüßungstext und Design wählst du selbst.",
       },
     ],
-    updated: "2026-10-07",
+    updated: "2026-12-13",
   },
   {
     id: "funeral",
@@ -704,7 +704,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Trauerfeier, Beisetzung oder Trauerkaffee: in Ruhe wissen, wer kommt.",
     intro: [
       "Wenn ein geliebter Mensch stirbt, bleibt wenig Zeit und viel zu organisieren: Trauerfeier, Beerdigung oder Urnenbeisetzung, danach oft ein Trauerkaffee oder Leichenschmaus. Dafür müsst ihr wissen, wer kommt, und viele Telefonate und Nachrichten sind in dieser Zeit eine zusätzliche Last.",
-      "Mit GASTZILLA erstellst du eine schlichte Seite mit Ort und Zeit und teilst den Link mit Familie, Freunden und Bekannten. Sie geben selbst Bescheid, ob sie kommen, ohne Konto oder App. Auf Wunsch schützt du die Seite mit einem Passwort.",
+      "Mit GASTZILLA erstellst du eine schlichte Seite mit Ort und Zeit und teilst den Link mit Familie, Freunden und Bekannten. Sie geben selbst Bescheid, ob sie kommen, ohne Konto oder App. Auf Wunsch schützt du die Seite mit einem Passwort. Ein schlichtes, würdevolles Design gibt der Einladung einen ruhigen, angemessenen Rahmen.",
     ],
     benefitsTitle: "So hilft GASTZILLA bei Trauerfeier und Beerdigung",
     benefits: [
@@ -754,7 +754,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Nur wer den Link hat, und wenn du ein Passwort setzt, nur wer auch das Passwort kennt. Suchmaschinen finden die Seite nicht. Für einen ruhigen Rahmen eignet sich ein schlichtes, dezentes Farbdesign.",
       },
     ],
-    updated: "2026-10-22",
+    updated: "2026-12-13",
   },
   {
     id: "company-party",
@@ -766,7 +766,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Weihnachtsfeier, Sommerfest oder Teamevent: Zusagen der Kollegen ohne Umfrage-Chaos.",
     intro: [
       "Ob Weihnachtsfeier, Sommerfest oder Teamevent: Wer die Feier organisiert, jagt meist Zusagen hinterher, per Mail, im Team-Chat und auf dem Flur. Am Ende weiß niemand so genau, für wie viele Leute bestellt werden muss.",
-      "Mit GASTZILLA legst du in wenigen Minuten eine Einladungsseite an und teilst den Link im Team. Kolleginnen und Kollegen tragen sich selbst ein, ohne Konto, ohne App und ohne dass jemand eine Umfrage auswerten muss.",
+      "Mit GASTZILLA legst du in wenigen Minuten eine Einladungsseite an und teilst den Link im Team. Kolleginnen und Kollegen tragen sich selbst ein, ohne Konto, ohne App und ohne dass jemand eine Umfrage auswerten muss. Ein stilvolles Design lässt die Einladung zur Firmenfeier nach Anlass aussehen statt nach Rundmail.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Firmenfeier",
     benefits: [
@@ -818,7 +818,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "GASTZILLA ist werbefrei, setzt keine Tracking-Cookies ein und speichert die Daten auf Servern in der EU. Teilnehmende tragen nur ihren Namen ein, ein Konto brauchen sie nicht.",
       },
     ],
-    updated: "2026-11-27",
+    updated: "2026-12-13",
   },
   {
     id: "barbecue",
@@ -830,7 +830,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Gäste tragen ein, was sie mitbringen: Salat, Grillgut oder Getränke.",
     intro: [
       "Eine Grillparty lebt davon, dass alle etwas mitbringen. Genau da wird es chaotisch: Drei Nudelsalate, kein Brot, und die Getränke hat jeder dem anderen überlassen. Dazu kommen Zusagen, die irgendwo im Gruppenchat untergehen.",
-      "Mit GASTZILLA erstellst du eine Einladungsseite für Grillabend, Gartenfest oder Sommerparty und teilst den Link. Deine Gäste tragen sich selbst ein und schreiben dazu, was sie mitbringen, ganz ohne Konto oder App.",
+      "Mit GASTZILLA erstellst du eine Einladungsseite für Grillabend, Gartenfest oder Sommerparty und teilst den Link. Deine Gäste tragen sich selbst ein und schreiben dazu, was sie mitbringen, ganz ohne Konto oder App. Ein sommerlich-lockeres Design macht schon beim Öffnen Lust auf Grill und Garten.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Grillparty",
     benefits: [
@@ -877,7 +877,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ja. Wenn sich etwas ändert, andere Uhrzeit, ein Gast mehr, ein anderes Mitbringsel oder doch eine Absage, passen sie ihren Eintrag einfach an. Du bekommst dazu eine E-Mail.",
       },
     ],
-    updated: "2026-10-06",
+    updated: "2026-12-13",
   },
   {
     id: "carnival-party",
@@ -889,7 +889,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Party, Sitzung, Elfter im Elften oder Rosenmontag: Zusagen, Kostüme und Mitbringsel über einen Link.",
     intro: [
       "Alaaf und Helau! Ob Sessionsauftakt am Elften im Elften, gemeinsamer Besuch der Karnevalssitzung, Weiberfastnacht oder Rosenmontag: Wenn die Jecken loslegen, will alles gut vorbereitet sein. Wer kommt mit, wie viele Sitzungskarten braucht ihr, wer trifft sich schon vor dem Zug, und wer bringt Kölsch oder Alt, Berliner oder Frikadellen mit? Im Gruppenchat geht das zwischen Kostümfotos schnell unter.",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deine Karnevalsparty oder euren Sitzungsbesuch und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App, und du siehst alle Zusagen in einer Liste.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deine Karnevalsparty oder euren Sitzungsbesuch und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App, und du siehst alle Zusagen in einer Liste. Ein ausgelassenes, närrisches Design stimmt alle schon vor dem Umzug auf die Feier ein.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum Karneval",
     benefits: [
@@ -935,7 +935,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ein kräftiges, buntes Farbdesign bringt sofort Jecken-Stimmung auf deine Einladungsseite, kostenlos. Noch verspielter wird es mit einem der kostenpflichtigen Premium-Designs.",
       },
     ],
-    updated: "2026-10-22",
+    updated: "2026-12-13",
   },
   {
     id: "oktoberfest",
@@ -947,7 +947,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Oktoberfest-Party zu Hause oder gemeinsam auf die Wiesn: Zusagen, Brezn und Treffpunkt über einen Link.",
     intro: [
       "O’zapft is! Ob Oktoberfest-Party im Garten oder Partykeller, gemeinsam auf die Wiesn in München, auf den Cannstatter Wasen oder zum Oktoberfest in deiner Stadt: Damit der Tisch im Festzelt reicht und genug Brezn da sind, musst du wissen, wer mitkommt.",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deine Oktoberfest-Party oder euren Wiesn-Besuch und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und du hast die Zusagen in einer Liste.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deine Oktoberfest-Party oder euren Wiesn-Besuch und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und du hast die Zusagen in einer Liste. Ein passendes Design macht die Einladung zum Wiesn-Treffen festlicher als jede Gruppennachricht.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum Oktoberfest",
     benefits: [
@@ -995,7 +995,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Wähle unter den kostenlosen Farbdesigns eines, das zu deiner Wiesn-Stimmung passt, oder eines der kostenpflichtigen Premium-Designs.",
       },
     ],
-    updated: "2026-10-22",
+    updated: "2026-12-13",
   },
   {
     id: "halloween-party",
@@ -1007,7 +1007,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Zusagen, Kostüm-Verrat und Grusel-Snacks: alles über einen Link.",
     intro: [
       "Für eine gelungene Halloweenparty brauchst du Kostüme, Kürbisse und Grusel-Snacks, und einen Überblick, wer eigentlich kommt. Den verliert man schnell, wenn Zusagen quer über alle Chats verteilt sind.",
-      "Mit GASTZILLA erstellst du eine Einladungsseite für deine Halloweenparty und teilst den Link. Deine Gäste tragen sich selbst ein, ganz ohne Konto oder App, und du siehst alle Zusagen in einer Liste.",
+      "Mit GASTZILLA erstellst du eine Einladungsseite für deine Halloweenparty und teilst den Link. Deine Gäste tragen sich selbst ein, ganz ohne Konto oder App, und du siehst alle Zusagen in einer Liste. Ob düster und stimmungsvoll oder niedlich für Kinder: Ein Halloween-Design sorgt schon bei der Einladung für Gänsehaut.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Halloweenparty",
     benefits: [
@@ -1054,7 +1054,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Für Grusel-Stimmung sorgt ein dunkles Farbdesign, kostenlos. Wer mehr will, wählt eines der kostenpflichtigen Premium-Designs.",
       },
     ],
-    updated: "2026-10-22",
+    updated: "2026-12-13",
   },
   {
     id: "advent-party",
@@ -1066,7 +1066,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Adventskaffee, Glühwein am Feuer oder Weihnachtsmarkt: wer kommt wann und wer bringt was mit?",
     intro: [
       "Ob Adventskaffee mit den Nachbarn, Plätzchenbacken mit Freunden, Glühweinabend an der Feuerschale oder ein gemeinsamer Bummel über den Weihnachtsmarkt: In der Adventszeit ist viel los. Wer kommt nach der Arbeit dazu, wo trefft ihr euch, und wer bringt Plätzchen oder Tassen mit?",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deine Adventsfeier, deinen Glühweinabend oder euren Weihnachtsmarktbesuch und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deine Adventsfeier, deinen Glühweinabend oder euren Weihnachtsmarktbesuch und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App. Ein winterlich-festliches Design bringt schon mit der Einladung Weihnachtsstimmung.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Adventszeit",
     benefits: [
@@ -1113,7 +1113,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Etwa drei bis vier Wochen vorher. In der Adventszeit sind die Wochenenden schnell voll.",
       },
     ],
-    updated: "2026-10-07",
+    updated: "2026-12-13",
   },
   {
     id: "family-celebration",
@@ -1125,7 +1125,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Weihnachten, Ostern, Iftar, Chanukka, Thanksgiving & Co.: wer kommt und wer bringt welches Gericht mit?",
     intro: [
       "Ob Weihnachten oder Ostern, Iftar im Ramadan oder das Zuckerfest, Chanukka oder Pessach, Diwali, Nouruz oder Thanksgiving: Wenn die ganze Familie zusammenkommt, gibt es viel abzustimmen. Wer kommt an welchem Tag, wer bringt welches Gericht mit, und wie viele Plätze braucht ihr am Tisch? Bis alles geklärt ist, sind Familienchat und Telefon heiß gelaufen.",
-      "Mit GASTZILLA erstellst du eine Einladungsseite für euer Familienfest und teilst den Link. Alle tragen sich selbst ein, ganz ohne Konto oder App, ob Großeltern, Cousinen oder Freunde der Familie.",
+      "Mit GASTZILLA erstellst du eine Einladungsseite für euer Familienfest und teilst den Link. Alle tragen sich selbst ein, ganz ohne Konto oder App, ob Großeltern, Cousinen oder Freunde der Familie. Ein festliches Design macht die Einladung zum Familienfest zu etwas, das man gern öffnet.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum Familienfest",
     benefits: [
@@ -1177,7 +1177,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Lass die Familie abstimmen: Du schlägst zwei bis vier Termine vor, jeder hakt per Link an, was passt. Den Termin mit den meisten Stimmen legst du fest, alle, die abgestimmt haben, stehen danach direkt in der Gästeliste.",
       },
     ],
-    updated: "2026-10-09",
+    updated: "2026-12-13",
   },
   {
     id: "new-years-eve",
@@ -1189,7 +1189,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Wer feiert mit, wer bringt Raclette-Käse und wer bleibt bis zum Neujahrsfrühstück?",
     intro: [
       "Für Silvester stehen die Pläne oft erst kurz vorher fest. Wer feiert mit, wer kommt erst nach dem Essen dazu, und wer bringt Sekt, Raclette-Käse oder Fondue-Brot mit? Im Gruppenchat behält da niemand den Überblick.",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deine Silvesterparty und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App, und du siehst alle Zusagen in einer Liste.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Einladungsseite für deine Silvesterparty und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App, und du siehst alle Zusagen in einer Liste. Ein glamouröses Design stimmt schon bei der Einladung auf Feuerwerk und Anstoßen ein.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Silvesterparty",
     benefits: [
@@ -1237,7 +1237,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Gäste geben an, bis wann sie bleiben, und können eine Nachricht hinterlassen, etwa, ob sie einen Schlafplatz brauchen.",
       },
     ],
-    updated: "2026-10-06",
+    updated: "2026-12-13",
   },
   {
     id: "theme-party",
@@ -1249,7 +1249,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "80er, Bad Taste oder Hawaii: Zusagen, Outfit-Verrat und Mitbringsel über einen Link.",
     intro: [
       "Ob 80er, Bad Taste, Hawaii oder Casino-Abend: Bei einer Mottoparty gibt es viel zu klären. Wer kommt, wer kommt als was, und wer bringt die passenden Snacks mit? Im Gruppenchat geht das schnell unter.",
-      "Mit GASTZILLA erstellst du eine Einladungsseite für deine Mottoparty, beschreibst das Motto im Begrüßungstext und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App.",
+      "Mit GASTZILLA erstellst du eine Einladungsseite für deine Mottoparty, beschreibst das Motto im Begrüßungstext und teilst den Link. Deine Gäste tragen sich selbst ein, ohne Konto oder App. Bei der Mottoparty fängt das Motto schon bei der Einladung an: Wähle ein Design, das zu eurem Thema passt.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Mottoparty",
     benefits: [
@@ -1292,7 +1292,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ja. Du wählst eines der kostenlosen Farbdesigns oder ein kostenpflichtiges Premium-Design und schneidest Titel und Begrüßungstext frei auf dein Motto zu.",
       },
     ],
-    updated: "2026-10-22",
+    updated: "2026-12-13",
   },
   {
     id: "group-travel",
@@ -1304,7 +1304,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Busfahrt nach Paris, Wochenendtour oder Vereinsfahrt: Anmeldungen mit Begleitung in einer Liste.",
     intro: [
       "Ob Busfahrt zum Städtetrip nach Paris oder Amsterdam, Wochenendtour mit Freunden oder die jährliche Vereinsfahrt: Bei einer Gruppenreise hängt alles an der Teilnehmerzahl. Wie groß muss der Bus sein, wie viele Zimmer braucht ihr, und wer kommt mit Partner? Wer die Anmeldungen per Chat und Telefon einsammelt, zählt am Ende doch wieder von Hand.",
-      "Mit GASTZILLA erstellst du eine Seite für eure Reise, mit Reisezeitraum, Abfahrtsort und Kontakt, und teilst den Link. Alle melden sich selbst an, ganz ohne Konto oder App, und du hast jederzeit die aktuelle Teilnehmerliste.",
+      "Mit GASTZILLA erstellst du eine Seite für eure Reise, mit Reisezeitraum, Abfahrtsort und Kontakt, und teilst den Link. Alle melden sich selbst an, ganz ohne Konto oder App, und du hast jederzeit die aktuelle Teilnehmerliste. Ein klares Design hält die Einladung übersichtlich, damit alle Infos zur Fahrt auf einen Blick zu finden sind.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zur Gruppenreise",
     benefits: [
@@ -1338,7 +1338,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Kann ich über GASTZILLA die Reise buchen oder bezahlen lassen?",
         answer:
-          "Nein. GASTZILLA sammelt nur die Anmeldungen. Bus, Hotel und Bezahlung organisierst du wie gewohnt selbst, aber mit der richtigen Teilnehmerzahl. Ob die Anzahlung schon überwiesen ist, hakt jeder selbst über eine eigene Checkbox wie „Anzahlung bezahlt“ an.",
+          "Nein. GASTZILLA sammelt nur die Anmeldungen. Bus, Hotel und Bezahlung organisierst du wie gewohnt selbst, aber mit der richtigen Teilnehmerzahl. Ob die Anzahlung schon überwiesen ist, hakt jeder selbst bei einer eigenen Frage wie „Anzahlung bezahlt“ an.",
       },
       {
         question: "Müssen sich die Teilnehmer registrieren?",
@@ -1368,7 +1368,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Kino, Theater, Oper, Museum oder Konzert: sehen, wer mitkommt und wie viele Karten nötig sind.",
     intro: [
       "Gemeinsam ins Kino, ins Theater oder in die Oper, durchs Museum, zum Konzert oder zum Heimspiel ins Stadion, die Idee ist schnell geboren. Danach beginnt das Nachfragen: Wer kommt mit, wer bringt jemanden mit, und wie viele Karten müsst ihr besorgen?",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Seite für euren Besuch und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und du siehst sofort, mit wie vielen Leuten du rechnen kannst.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Seite für euren Besuch und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und du siehst sofort, mit wie vielen Leuten du rechnen kannst. Ein stimmungsvolles Design macht schon die Einladung zu Kino, Theater oder Konzert zum kleinen Vorgeschmack.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum gemeinsamen Kulturbesuch",
     benefits: [
@@ -1416,7 +1416,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Trag die möglichen Vorstellungen als Terminvorschläge ein, zum Beispiel zwei Abende mit Uhrzeit. Alle stimmen per Link ab, und du kaufst die Karten für den Termin, an dem die meisten können.",
       },
     ],
-    updated: "2026-12-09",
+    updated: "2026-12-13",
   },
   {
     id: "rehearsal",
@@ -1428,7 +1428,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Band-, Orchester- oder Chorprobe, Probenwochenende oder Auftritt: wer ist dabei, wer bringt was mit?",
     intro: [
       "Ob Bandprobe im Proberaum, Orchester- oder Chorprobe, Probenwochenende oder Auftritt beim Stadtfest: Damit sich der Termin lohnt, müssen die richtigen Leute da sein. Fehlt der Bass, die zweite Geige oder der halbe Sopran? Im Gruppenchat erfährt man das oft erst kurz vorher.",
-      "Mit GASTZILLA legst du in wenigen Minuten eine Seite für den Termin an und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und jeder sieht, wer kommt.",
+      "Mit GASTZILLA legst du in wenigen Minuten eine Seite für den Termin an und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und jeder sieht, wer kommt. Ein ruhiges, klares Design hält die Einladung zur Probe übersichtlich.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zu Proben und Auftritten",
     benefits: [
@@ -1475,7 +1475,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Schlage bis zu vier Probentermine vor. Alle haken an, was passt. Fehlt jemand Wichtiges, siehst du es sofort und legst den Termin fest, an dem die Besetzung steht.",
       },
     ],
-    updated: "2026-11-02",
+    updated: "2026-12-13",
   },
   {
     id: "going-out",
@@ -1487,7 +1487,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Restaurant, Cocktailbar, Stammkneipe, Club, Bowling oder Escape Room: sehen, wer dabei ist.",
     intro: [
       "Zusammen essen gehen, ein Abend in der Cocktailbar, die Runde in der Stammkneipe, danach in den Club, oder eine Partie Bowling, Billard oder Darts, ein Escape Room mit Freunden: Ausgehen ist schnell vorgeschlagen. Aber wer kommt wirklich mit, und für wie viele Leute musst du einen Tisch, eine Bahn oder einen Raum buchen?",
-      "Mit GASTZILLA erstellst du in wenigen Minuten eine Seite für euren Abend und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und du siehst sofort, mit wie vielen Leuten du rechnen kannst.",
+      "Mit GASTZILLA erstellst du in wenigen Minuten eine Seite für euren Abend und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und du siehst sofort, mit wie vielen Leuten du rechnen kannst. Ein Design mit Abendstimmung macht Lust auf den gemeinsamen Abend.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum gemeinsamen Ausgehen",
     benefits: [
@@ -1535,7 +1535,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Statt im Chat hin und her zu schreiben, schlägst du ein paar Abende vor und alle haken an, was passt. Für den Favoriten reservierst du dann, mit der richtigen Personenzahl.",
       },
     ],
-    updated: "2026-12-09",
+    updated: "2026-12-13",
   },
   {
     id: "sports-together",
@@ -1547,7 +1547,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Lauftreff, Klettern, Fußball, Hockey oder ab in die Berge: sehen, ob genug Leute zusammenkommen.",
     intro: [
       "Ob Marathon-Training in der Gruppe, Klettern und Bouldern in der Halle, eine Runde Fußball im Park, Basketball, Handball oder Hockeytraining, oder gemeinsam mit Snowboard und Ski in die Berge: Damit es losgehen kann, müssen genug Leute dabei sein. Im Gruppenchat ist das oft bis zuletzt unklar.",
-      "Mit GASTZILLA legst du in wenigen Minuten eine Seite für euren Termin an und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und jeder sieht auf einen Blick, wer dabei ist.",
+      "Mit GASTZILLA legst du in wenigen Minuten eine Seite für euren Termin an und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und jeder sieht auf einen Blick, wer dabei ist. Ein sportliches Design passt zur Verabredung, ob Kick, Bowling oder Ausritt.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum gemeinsamen Sport",
     benefits: [
@@ -1598,7 +1598,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Schlage zwei bis vier Termine vor und lass alle abstimmen. Du siehst für jeden Termin, wie viele können, und legst den fest, an dem genug Mitspieler zusammenkommen.",
       },
     ],
-    updated: "2026-11-02",
+    updated: "2026-12-13",
   },
   {
     id: "tabletop-night",
@@ -1610,7 +1610,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Brettspiele, Pen & Paper oder Tabletop: wer spielt mit und wer bringt welches Spiel mit?",
     intro: [
       "Ein guter Spieleabend steht und fällt mit der Runde: Für manche Spiele braucht es genau vier Leute, für die Pen-&-Paper-Kampagne die ganze Gruppe. Und dann ist da noch die Frage, wer welches Spiel, welche Armee oder welche Snacks mitbringt.",
-      "Mit GASTZILLA legst du in wenigen Minuten eine Seite für euren Brettspiel-, Pen-&-Paper- oder Tabletop-Abend an und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und jeder sieht, wer dabei ist.",
+      "Mit GASTZILLA legst du in wenigen Minuten eine Seite für euren Brettspiel-, Pen-&-Paper- oder Tabletop-Abend an und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und jeder sieht, wer dabei ist. Ein Design mit Spieleabend-Flair stimmt alle schon vor dem ersten Zug ein.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum Tabletop- und Brettspielabend",
     benefits: [
@@ -1662,7 +1662,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ja. Die Spielrunde trägt sich ein, und per Nachricht klärt ihr Charakterbögen, Snacks oder wer später dazukommt.",
       },
     ],
-    updated: "2026-10-09",
+    updated: "2026-12-13",
   },
   {
     id: "gaming-night",
@@ -1674,7 +1674,7 @@ const OCCASIONS_DE: OccasionContent[] = [
     teaser: "Konsolenabend oder LAN-Party: wer zockt mit und wer bringt Controller und Kabel?",
     intro: [
       "Ob Couch-Koop, Mario-Kart-Turnier oder LAN-Party übers Wochenende: Bevor es losgeht, muss geklärt sein, wer kommt, wer seinen Rechner mitbringt und ob genug Controller da sind. Im Gruppenchat gehen solche Absprachen schnell unter.",
-      "Mit GASTZILLA legst du in wenigen Minuten eine Seite für deinen Gamingabend oder deine LAN-Party an und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und du hast den Überblick.",
+      "Mit GASTZILLA legst du in wenigen Minuten eine Seite für deinen Gamingabend oder deine LAN-Party an und teilst den Link. Alle tragen sich selbst ein, ohne Konto oder App, und du hast den Überblick. Ein Design im Retro-Gaming-Look stimmt alle schon vor dem Einloggen auf die LAN-Party ein.",
     ],
     benefitsTitle: "Darum passt GASTZILLA zum Gamingabend",
     benefits: [
@@ -1726,7 +1726,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ja. Alle tragen sich ein, und du siehst vorher, wie viele mitspielen, so planst du Runden und Controller passend.",
       },
     ],
-    updated: "2026-10-09",
+    updated: "2026-12-13",
   },
   {
     id: "date-poll",

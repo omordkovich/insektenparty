@@ -50,7 +50,7 @@ const COMPARISON_DE: Comparison = {
   teaser:
     "Wann eine WhatsApp-Umfrage reicht, wann Doodle passt und wann eine Einladungsseite mit Gästeliste die bessere Wahl ist.",
   intro: [
-    "Kurz gesagt: Eine WhatsApp-Umfrage reicht für eine schnelle Frage in einer festen Gruppe, Doodle ist auf das Finden eines Termins ausgelegt. GASTZILLA verbindet beides mit einer Gästeliste - erst den Termin abstimmen, dann über denselben Link zu- oder absagen, mit Begleitpersonen, Ankunftszeit und Mitbringseln.",
+    "Kurz gesagt: Eine WhatsApp-Umfrage reicht für eine schnelle Frage in einer festen Gruppe, Doodle ist auf das Finden eines Termins ausgelegt. GASTZILLA verbindet beides mit einer Gästeliste - erst den Termin abstimmen, dann über denselben Link zu- oder absagen, mit Begleitpersonen, Ankunftszeit und Mitbringseln. Und anders als Umfrage und Terminplaner sieht deine Einladung dabei so aus, wie es zu deinem Anlass passt.",
     "Hier siehst du, wann welches Werkzeug passt - und wo GASTZILLA bewusst aufhört.",
   ],
   optionsTitle: "Wann passt was?",
@@ -80,11 +80,11 @@ const COMPARISON_DE: Comparison = {
       heading: "GASTZILLA passt, wenn …",
       points: [
         "du zu einer Feier oder einem Treffen einlädst und wissen willst, wer wirklich kommt",
+        "deine Einladung zum Anlass passen soll, statt nach Umfrage auszusehen - mit eigener Einladungsseite im passenden Design: Farbdesigns kostenlos, dazu kostenpflichtige Premium-Designs",
         "Gäste Begleitpersonen, Ankunftszeit oder Mitbringsel angeben sollen",
-        "du mit eigenen Checkboxen abfragen willst, wer etwa schon bezahlt hat oder mit dem Auto kommt (bis zu fünf, Gäste haken sie selbst an)",
+        "du deinen Gästen eigene Fragen stellen willst, passend zum Anlass - etwa nach Essenswunsch, Übernachtung oder Kindern (bis zu fünf Ja/Nein-Fragen, Gäste haken selbst an)",
         "auch Gäste außerhalb deiner Chatgruppe dabei sind - sie brauchen nur den Link, kein Konto und keine App",
         "erst der Termin abgestimmt werden soll (zwei bis vier Vorschläge) und die Stimmen danach direkt zur Gästeliste werden",
-        "deine Einladung zum Anlass passen soll, statt nach Umfrage auszusehen - mit eigener Einladungsseite im passenden Design: Farbdesigns kostenlos, dazu kostenpflichtige Premium-Designs",
         "du den Einladungstext nicht selbst schreiben willst - Titel, Datum, Ort und Link sind schon drin, Anrede und Gruß passt du an",
         "du bei jeder Zu- oder Absage eine E-Mail bekommen möchtest, statt im Chat nachzuzählen",
         "dir Privatsphäre wichtig ist - werbefrei, ohne Tracking-Cookies, Daten in der EU gespeichert, auf Wunsch mit Passwort",
@@ -111,7 +111,7 @@ const COMPARISON_DE: Comparison = {
     {
       question: "Kann man eine Einladung mit Terminabstimmung kostenlos erstellen?",
       answer:
-        "Mit einer WhatsApp-Umfrage ja - bei GASTZILLA ist die Terminabstimmung ein kostenpflichtiges Extra. Kostenlos ist dort dein erstes Event mit festem Termin, mit Gästeliste und fertigem Einladungstext. Premium-Designs sind ebenfalls kostenpflichtig, weitere Events kannst du bald dazukaufen.",
+        "Mit einer WhatsApp-Umfrage ja - bei GASTZILLA ist die Terminabstimmung ein kostenpflichtiges Extra. Kostenlos ist dort dein erstes Event mit festem Termin, mit Gästeliste und fertigem Einladungstext. Premium-Designs sind ebenfalls kostenpflichtig, weitere Events kannst du dazukaufen.",
     },
     {
       question: "Muss man sich für eine Terminabstimmung anmelden?",
