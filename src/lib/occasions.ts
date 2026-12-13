@@ -368,7 +368,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Kann ich über GASTZILLA Karten für den Abiball verkaufen?",
         answer:
-          "Nein. GASTZILLA sammelt nur die Zusagen. Ticketverkauf und Bezahlung organisiert ihr wie gewohnt, aber mit der richtigen Gästezahl.",
+          "Nein. GASTZILLA sammelt nur die Zusagen. Ticketverkauf und Bezahlung organisiert ihr wie gewohnt, aber mit der richtigen Gästezahl. Wer seine Karte schon bezahlt hat, hakt das über eine eigene Checkbox wie „Karte bezahlt“ an.",
       },
       {
         question: "Wer sieht, wer zum Abiball kommt?",
@@ -376,7 +376,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Alle, die den Link haben, also euer Jahrgang und alle, an die ihr ihn weiterschickt. Suchmaschinen finden die Seite nicht. Wollt ihr die Liste enger halten, schützt sie mit einem Passwort.",
       },
     ],
-    updated: "2026-10-07",
+    updated: "2026-12-13",
   },
   {
     id: "birthday",
@@ -565,10 +565,10 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Kann ich über GASTZILLA Kosten aufteilen?",
         answer:
-          "Nein. GASTZILLA sammelt die Zusagen und wer was übernimmt. Die Kosten teilt ihr wie gewohnt untereinander, du weißt dann aber genau, durch wie viele.",
+          "Nein. GASTZILLA sammelt die Zusagen und wer was übernimmt. Die Kosten teilt ihr wie gewohnt untereinander, du weißt dann aber genau, durch wie viele. Mit einer eigenen Checkbox wie „Anteil überwiesen“ siehst du in der Gästeliste, wer schon gezahlt hat.",
       },
     ],
-    updated: "2026-10-09",
+    updated: "2026-12-13",
   },
   {
     id: "baby-shower",
@@ -1338,7 +1338,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Kann ich über GASTZILLA die Reise buchen oder bezahlen lassen?",
         answer:
-          "Nein. GASTZILLA sammelt nur die Anmeldungen. Bus, Hotel und Bezahlung organisierst du wie gewohnt selbst, aber mit der richtigen Teilnehmerzahl.",
+          "Nein. GASTZILLA sammelt nur die Anmeldungen. Bus, Hotel und Bezahlung organisierst du wie gewohnt selbst, aber mit der richtigen Teilnehmerzahl. Ob die Anzahlung schon überwiesen ist, hakt jeder selbst über eine eigene Checkbox wie „Anzahlung bezahlt“ an.",
       },
       {
         question: "Müssen sich die Teilnehmer registrieren?",
@@ -1356,7 +1356,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Schlage zwei bis vier mögliche Termine vor und lass die Gruppe per Link abstimmen. So siehst du, wann die meisten mitfahren können, und buchst Bus und Unterkunft für den beliebtesten Termin.",
       },
     ],
-    updated: "2026-10-09",
+    updated: "2026-12-13",
   },
   {
     id: "culture-outing",

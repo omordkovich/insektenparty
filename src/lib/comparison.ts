@@ -81,6 +81,7 @@ const COMPARISON_DE: Comparison = {
       points: [
         "du zu einer Feier oder einem Treffen einlädst und wissen willst, wer wirklich kommt",
         "Gäste Begleitpersonen, Ankunftszeit oder Mitbringsel angeben sollen",
+        "du mit eigenen Checkboxen abfragen willst, wer etwa schon bezahlt hat oder mit dem Auto kommt (bis zu fünf, Gäste haken sie selbst an)",
         "auch Gäste außerhalb deiner Chatgruppe dabei sind - sie brauchen nur den Link, kein Konto und keine App",
         "erst der Termin abgestimmt werden soll (zwei bis vier Vorschläge) und die Stimmen danach direkt zur Gästeliste werden",
         "deine Einladung zum Anlass passen soll, statt nach Umfrage auszusehen - mit eigener Einladungsseite im passenden Design: Farbdesigns kostenlos, dazu kostenpflichtige Premium-Designs",
@@ -130,7 +131,7 @@ const COMPARISON_DE: Comparison = {
   ],
   disclaimer:
     "Stand: Oktober 2026. WhatsApp ist eine Marke der WhatsApp LLC, Doodle eine Marke der Doodle AG. Angaben zu anderen Diensten ohne Gewähr - ihre Funktionen können sich ändern.",
-  updated: "2026-11-27",
+  updated: "2026-12-13",
 };
 
 const COMPARISONS: Record<Locale, Comparison> = { de: COMPARISON_DE, en: COMPARISON_EN, ru: COMPARISON_RU };

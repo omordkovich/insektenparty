@@ -328,7 +328,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "Can I sell prom tickets through GASTZILLA?",
         answer:
-          "No. GASTZILLA only collects replies. You handle ticket sales and payment as usual, but with the right number of guests.",
+          "No. GASTZILLA only collects replies. You handle ticket sales and payment as usual, but with the right number of guests. Anyone who has paid for their ticket can tick a custom checkbox such as “Ticket paid”.",
       },
       {
         question: "Who can see who's coming to prom?",
@@ -336,7 +336,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "Everyone with the link, your year group and anyone they forward it to. Search engines can't find the page. To keep the list tighter, protect it with a password.",
       },
     ],
-    updated: UPDATED,
+    updated: "2026-12-13",
   },
   {
     id: "birthday",
@@ -525,10 +525,10 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "Can I split costs through GASTZILLA?",
         answer:
-          "No. GASTZILLA collects the replies and who's doing what. You split the costs among yourselves as usual, but you'll know exactly how many ways.",
+          "No. GASTZILLA collects the replies and who's doing what. You split the costs among yourselves as usual, but you'll know exactly how many ways. With a custom checkbox like “Share sent” you'll see on the guest list who has already paid.",
       },
     ],
-    updated: UPDATED,
+    updated: "2026-12-13",
   },
   {
     id: "baby-shower",
@@ -1301,7 +1301,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "Can I book or take payment for the trip through GASTZILLA?",
         answer:
-          "No. GASTZILLA only collects sign-ups. You organise the coach, hotel and payment yourself as usual, but with the right number of participants.",
+          "No. GASTZILLA only collects sign-ups. You organise the coach, hotel and payment yourself as usual, but with the right number of participants. Once they've transferred the deposit, participants tick a custom checkbox such as “Deposit paid”.",
       },
       {
         question: "Do participants need to register?",
@@ -1313,7 +1313,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "Suggest two to four possible dates and let the group vote via the link. You'll see when most people can come, and book the coach and accommodation for the favourite.",
       },
     ],
-    updated: UPDATED,
+    updated: "2026-12-13",
   },
   {
     id: "culture-outing",

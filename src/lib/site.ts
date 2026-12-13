@@ -34,4 +34,4 @@ export const ABOUT_UPDATED = "2026-12-07";
 
 // Help page with the help chat (same path in every language, like /about).
 export const HELP_PATH = "/hilfe";
-export const HELP_UPDATED = "2026-11-27";
+export const HELP_UPDATED = "2026-12-13";

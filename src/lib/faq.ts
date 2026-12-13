@@ -31,6 +31,11 @@ export const FAQ: FaqItem[] = [
       "Ja. Wer nicht kommen kann, hakt beim Eintragen „Ich sage ab“ an, auf Wunsch mit einer Nachricht. In der Gästeliste steht der Gast dann als „Abgesagt“, und du bekommst eine E-Mail. So weißt du nicht nur, wer kommt, sondern auch, wer sicher nicht kommt.",
   },
   {
+    question: "Kann ich abfragen, wer schon bezahlt hat oder mit dem Auto kommt?",
+    answer:
+      "Ja, mit eigenen Checkboxen: Beim Erstellen oder später in den Event-Einstellungen legst du bis zu fünf an und benennst sie selbst, etwa „Bereits bezahlt“ oder „Komme mit dem Auto“. Deine Gäste haken sie beim Eintragen an und können das später ändern. In der Gästeliste siehst du unter „Information“, wer was angehakt hat. Die Haken sehen alle, die den Einladungslink haben. Geld sammelt GASTZILLA nicht ein - der Haken ist nur ein Vermerk.",
+  },
+  {
     question: "Wer sieht die Gästeliste?",
     answer:
       "Alle, die den Einladungslink haben. Suchmaschinen finden deine Event-Seite nicht. Mit einem Passwort sieht sie außerdem nur, wer das Passwort kennt.",
@@ -77,6 +82,11 @@ const FAQ_EN: FaqItem[] = [
     question: "Can guests also decline?",
     answer:
       "Yes. Anyone who can't come ticks “I can't make it” when adding themselves, with a message if they like. They then show up on the guest list as “Declined”, and you get an email. So you know not only who's coming, but also who definitely isn't.",
+  },
+  {
+    question: "Can I ask who has already paid or is coming by car?",
+    answer:
+      "Yes, with your own checkboxes: when you create the event or later in the event settings, you add up to five and name them yourself, such as “Already paid” or “Coming by car”. Your guests tick them when they add themselves and can change them later. On the guest list you see under “Information” who ticked what. Everyone with the invitation link can see the ticks. GASTZILLA doesn't collect money - the tick is just a note.",
   },
   {
     question: "Who can see the guest list?",
@@ -126,6 +136,11 @@ const FAQ_RU: FaqItem[] = [
       "Да. Кто не может прийти, при записи отмечает «Не смогу прийти», по желанию с сообщением. В списке гостей он отображается как «Не придёт», а вы получаете письмо. Так вы знаете не только, кто придёт, но и кто точно не придёт.",
   },
   {
+    question: "Можно ли узнать, кто уже оплатил или приедет на машине?",
+    answer:
+      "Да, с помощью своих флажков: при создании или позже в настройках мероприятия вы добавляете до пяти флажков и сами их называете, например «Уже оплачено» или «Приеду на машине». Гости отмечают их при записи и могут позже изменить. В списке гостей в колонке «Информация» видно, кто что отметил. Отметки видят все, у кого есть ссылка-приглашение. Деньги GASTZILLA не собирает - отметка служит лишь пометкой.",
+  },
+  {
     question: "Кто видит список гостей?",
     answer:
       "Все, у кого есть ссылка-приглашение. Поисковые системы вашу страницу мероприятия не находят. С паролем список видят только те, кто знает пароль.",
@@ -156,6 +171,7 @@ export const FAQ_IDS = [
   "guest-account",
   "date-poll",
   "decline",
+  "guest-checkboxes",
   "who-sees-list",
   "password",
   "invitation-text",

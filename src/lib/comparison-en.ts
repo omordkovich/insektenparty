@@ -45,6 +45,7 @@ export const COMPARISON_EN: Comparison = {
       points: [
         "you're inviting people to a party or get-together and want to know who's really coming",
         "guests should add plus-ones, their arrival time or what they're bringing",
+        "you want to ask with your own checkboxes who has already paid or is coming by car, for example (up to five, guests tick them themselves)",
         "some guests aren't in your group chat - they only need the link, no account and no app",
         "you want to agree on the date first (two to four suggestions) and have the votes turn straight into the guest list",
         "your invitation should suit the occasion instead of looking like a poll - with its own invitation page in a matching design: colour designs are free, plus paid premium designs",
@@ -94,5 +95,5 @@ export const COMPARISON_EN: Comparison = {
   ],
   disclaimer:
     "As of October 2026. WhatsApp is a trademark of WhatsApp LLC, Doodle a trademark of Doodle AG. Information about other services without guarantee - their features may change.",
-  updated: "2026-12-07",
+  updated: "2026-12-13",
 };

@@ -58,7 +58,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "add-guests",
     question: "Wie kommen Gäste auf die Gästeliste?",
     answer:
-      "Deine Gäste tragen sich selbst ein: Sie öffnen den Einladungslink und sagen zu oder ab, ganz ohne Konto. Begleitpersonen geben sie mit Namen an, sie zählen mit. Du kannst Gäste auch selbst eintragen - über „+ Gast hinzufügen“ in der Gästeliste deiner Event-Seite.",
+      "Deine Gäste tragen sich selbst ein: Sie öffnen den Einladungslink und sagen zu oder ab, ganz ohne Konto. Begleitpersonen geben sie mit Namen an, sie zählen mit. Hast du in den Event-Einstellungen eigene Checkboxen angelegt (bis zu fünf, z. B. „Bereits bezahlt“), haken deine Gäste sie dabei an - in der Gästeliste siehst du das unter „Information“. Du kannst Gäste auch selbst eintragen - über „+ Gast hinzufügen“ in der Gästeliste deiner Event-Seite.",
     inCatalog: true,
   },
   {
