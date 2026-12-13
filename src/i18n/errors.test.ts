@@ -14,7 +14,7 @@ describe("translateError", () => {
 
 describe("translateError - values", () => {
   it("fills in ICU values and plurals", () => {
-    expect(translateError("en", err("signInRequired"))).toBe("Please sign in.");
+    expect(translateError("en", err("signInRequired"))).toBe("Please log in.");
     expect(translateError("de", err("nameTooShort", { min: 2 }))).toBe("Name muss mindestens 2 Zeichen lang sein.");
     expect(translateError("en", err("seatsLeft", { free: 1 }))).toBe("There's only 1 place left.");
     expect(translateError("en", err("fieldTooLong", { field: "locationLabel", max: 200 }))).toBe(

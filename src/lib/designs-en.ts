@@ -11,10 +11,10 @@ export const DESIGNS_HUB_EN: DesignsHub = {
   title: "Designs for your online invitation",
   metaTitle: "Invitation designs for every occasion - GASTZILLA",
   description: `Free colour designs and premium designs for your online invitation: Halloween, kids' parties, weddings and more; premium ones ${themePrice} each.`,
-  intro: `Colour designs are free in every event. Unlock a premium design on its own for ${themePrice}, or unlock a whole event for ${eventPrice} and get every design with it.`,
+  intro: `Colour designs are free with every event. Unlock a premium design on its own for ${themePrice}, or unlock a whole event for ${eventPrice} and get every design with it.`,
 };
 
-const UPDATED = "2026-11-20";
+const UPDATED = "2026-12-13";
 
 export const DESIGNS_EN: DesignContent[] = [
   {
@@ -23,9 +23,9 @@ export const DESIGNS_EN: DesignContent[] = [
     metaDescription:
       "Plain white with a soft grey gradient and dark text: the free colour design for weddings, christenings, funerals and family gatherings.",
     title: "White: a simple, free design for your invitation",
-    teaser: "Light, calm and timeless, free in every event.",
+    teaser: "Light, calm and timeless, always free.",
     description: [
-      "A white background with a soft grey gradient, dark text and the GASTZILLA logo as a pale disc let your words take centre stage. It suits a wedding or christening, a funeral and a family gathering, and it is free in every event, including the first one.",
+      "A white background with a soft grey gradient, dark text and the GASTZILLA logo on a pale disc let your words take centre stage. It suits a wedding or christening, a funeral and a family gathering, and it is free with every event, including your first.",
     ],
     updated: UPDATED,
   },
@@ -35,9 +35,9 @@ export const DESIGNS_EN: DesignContent[] = [
     metaDescription:
       "Deep black with light text: the free colour design for funerals, New Year’s Eve, Halloween and an elegant office party.",
     title: "Black: an elegant, free design for your invitation",
-    teaser: "Dark and refined with light text, free in every event.",
+    teaser: "Dark and refined with light text, free for any event.",
     description: [
-      "A background from charcoal to black, light text and the GASTZILLA logo as a dark disc look calm and elegant. It suits a funeral, New Year’s Eve, Halloween and an evening office party, free in every event.",
+      "A background from charcoal to black, light text and the GASTZILLA logo on a dark disc look calm and elegant. It suits a funeral, New Year’s Eve, Halloween and an evening office party, free with every event.",
     ],
     updated: UPDATED,
   },
@@ -47,9 +47,9 @@ export const DESIGNS_EN: DesignContent[] = [
     metaDescription:
       "Deep forest green with mint accents: the free colour design for barbecues, group sports, group trips and family gatherings outdoors.",
     title: "Green: a fresh, free design for your invitation",
-    teaser: "Deep forest green with mint accents, free in every event.",
+    teaser: "Deep forest green with mint accents, always free.",
     description: [
-      "A dark forest green, mint accents and the GASTZILLA logo as a green disc bring the outdoors to your invitation without any pictures. It suits a barbecue, a sports meet-up, a group trip and a family gathering in the open air, free in every event.",
+      "A dark forest green, mint accents and the GASTZILLA logo on a green disc bring the outdoors to your invitation without any pictures. It suits a barbecue, a sports meet-up, a group trip and a family gathering in the open air, free for any event.",
     ],
     updated: UPDATED,
   },
@@ -59,9 +59,9 @@ export const DESIGNS_EN: DesignContent[] = [
     metaDescription:
       "Midnight blue with light blue accents: the free colour design for Oktoberfest, group trips, cultural outings and rehearsals.",
     title: "Blue: a calm, free design for your invitation",
-    teaser: "Midnight blue with light blue accents, free in every event.",
+    teaser: "Midnight blue with light blue accents, free with every event.",
     description: [
-      "A deep midnight blue, light blue accents and the GASTZILLA logo as a blue disc look clear and calm. It suits an Oktoberfest get-together, a group trip, a night at the theatre or a concert and a band or choir rehearsal, free in every event.",
+      "A deep midnight blue, light blue accents and the GASTZILLA logo on a blue disc look clear and calm. It suits an Oktoberfest get-together, a group trip, a night at the theatre or a concert and a band or choir rehearsal, always free.",
     ],
     updated: UPDATED,
   },
@@ -71,9 +71,9 @@ export const DESIGNS_EN: DesignContent[] = [
     metaDescription:
       "Dark wine red with coral accents: the free colour design for Advent and Christmas parties, carnival, nights out and birthdays.",
     title: "Red: a bold, free design for your invitation",
-    teaser: "Dark wine red with coral accents, free in every event.",
+    teaser: "Dark wine red with coral accents, free for any event.",
     description: [
-      "A dark wine red, coral accents and the GASTZILLA logo as a red disc give your invitation warmth and punch. It suits a Christmas party in Advent, a carnival party, a night out and a birthday, free in every event.",
+      "A dark wine red, coral accents and the GASTZILLA logo on a red disc give your invitation warmth and punch. It suits a Christmas party in Advent, a carnival party, a night out and a birthday, free with every event.",
     ],
     updated: UPDATED,
   },
@@ -83,9 +83,9 @@ export const DESIGNS_EN: DesignContent[] = [
     metaDescription:
       "Blush to hot pink with dark text: the free colour design for baby showers, hen dos, kids’ parties and birthdays.",
     title: "Pink: a cheerful, free design for your invitation",
-    teaser: "From blush to hot pink, free in every event.",
+    teaser: "From blush to hot pink, always free.",
     description: [
-      "A gradient from blush to hot pink, dark berry text and the GASTZILLA logo as a pink disc make your invitation cheerful and playful. It suits a baby shower, a hen do, a kids’ party and a birthday, free in every event.",
+      "A gradient from blush to hot pink, dark berry text and the GASTZILLA logo on a pink disc make your invitation cheerful and playful. It suits a baby shower, a hen do, a kids’ party and a birthday, free for any event.",
     ],
     updated: UPDATED,
   },
@@ -95,9 +95,9 @@ export const DESIGNS_EN: DesignContent[] = [
     metaDescription:
       "Bright orange to rust with light text: the free colour design for Halloween, barbecues, school fairs and playdates.",
     title: "Orange: a bright, free design for your invitation",
-    teaser: "Bright orange to rust, free in every event.",
+    teaser: "Bright orange to rust, free with every event.",
     description: [
-      "A gradient from bright orange to rust, light text and the GASTZILLA logo as an orange disc feel as warm as an autumn evening. It suits a Halloween party, a barbecue, a nursery or school fair and a playdate, free in every event.",
+      "A gradient from bright orange to rust, light text and the GASTZILLA logo on an orange disc feel as warm as an autumn evening. It suits a Halloween party, a barbecue, a nursery or school fair and a playdate, always free.",
     ],
     updated: UPDATED,
   },
@@ -107,9 +107,9 @@ export const DESIGNS_EN: DesignContent[] = [
     metaDescription:
       "Sunny yellow to gold with dark brown text: the free colour design for kids’ parties, the first day of school, playdates and barbecues.",
     title: "Yellow: a sunny, free design for your invitation",
-    teaser: "Sunny yellow to gold, free in every event.",
+    teaser: "Sunny yellow to gold, free for any event.",
     description: [
-      "A gradient from sunny yellow to gold, dark brown text and the GASTZILLA logo as a yellow disc put everyone in a good mood. It suits a kids’ party, the first day of school, a playdate and a summer barbecue, free in every event.",
+      "A gradient from sunny yellow to gold, dark brown text and the GASTZILLA logo on a yellow disc put everyone in a good mood. It suits a kids’ party, the first day of school, a playdate and a summer barbecue, free with every event.",
     ],
     updated: UPDATED,
   },
@@ -205,7 +205,7 @@ export const DESIGNS_EN: DesignContent[] = [
     title: "Art Deco: a design for your 1920s party invitation",
     teaser: "Gold lines, a peacock feather and a champagne coupe in Roaring Twenties style.",
     description: [
-      "Gold lines on black, a shell fan, a peacock feather and an emerald champagne coupe bring the Roaring Twenties to your invitation. The design suits a Gatsby or 1920s theme party, New Year’s Eve, a milestone birthday and an elegant wedding.",
+      "Gold lines on black, a shell fan, a peacock feather and an emerald champagne coupe bring the Roaring Twenties to your invitation. Perfect for a Gatsby or 1920s theme party, New Year’s Eve, a milestone birthday and an elegant wedding.",
     ],
     updated: UPDATED,
   },
@@ -253,7 +253,7 @@ export const DESIGNS_EN: DesignContent[] = [
     title: "Birthday Presents: a colourful design for your birthday invitation",
     teaser: "A colourful cake with candles, piles of presents and streamers.",
     description: [
-      "A colourful cake with lit candles and strawberries, tall stacks of wrapped presents and streamers with a gold star say at once: it is somebody’s birthday. The design suits a kids’ party as well as a birthday celebration with the whole family.",
+      "A colourful cake with lit candles and strawberries, tall stacks of wrapped presents and streamers with a gold star say at once: it is somebody’s birthday. Great for a kids’ party as well as a birthday celebration with the whole family.",
     ],
     updated: UPDATED,
   },
@@ -325,7 +325,7 @@ export const DESIGNS_EN: DesignContent[] = [
     title: "Teddy: a cosy design for baby showers and kids’ parties",
     teaser: "A teddy with a bow, piles of cuddly toys, star and moon cushions.",
     description: [
-      "A teddy bear with a pale blue bow, piles of cuddly toys and two cushions shaped like a star and a moon look soft and calm. The design suits a baby shower, a christening, a first birthday and a playdate for the little ones.",
+      "A teddy bear with a pale blue bow, piles of cuddly toys and two cushions shaped like a star and a moon look soft and calm. It works well for a baby shower, a christening, a first birthday and a playdate for the little ones.",
     ],
     updated: UPDATED,
   },
@@ -361,7 +361,7 @@ export const DESIGNS_EN: DesignContent[] = [
     title: "Carnival: a colourful design for your carnival party invitation",
     teaser: "A jester’s hat, a colourful parade, streamers and sweets.",
     description: [
-      "A jester’s hat in blue, yellow and green, a parade full of costumes, streamers, sweets and confetti bring carnival season to your invitation. The design suits a carnival or fancy dress party and carnival celebrations at nursery or school.",
+      "A jester’s hat in blue, yellow and green, a parade full of costumes, streamers, sweets and confetti bring carnival season to your invitation. Perfect for a carnival or fancy dress party and carnival celebrations at nursery or school.",
     ],
     updated: UPDATED,
   },
@@ -409,7 +409,7 @@ export const DESIGNS_EN: DesignContent[] = [
     title: "First Day of School: a design for the start of school celebration",
     teaser: "A school cone with a bow, woodland animals with school things and birds.",
     description: [
-      "A pastel school cone with a big bow, woodland animals with books and pencils and two little birds are painted in watercolour. The design suits a celebration after the first day of school, a school fair and a family get-together around the big day.",
+      "A pastel school cone with a big bow, woodland animals with books and pencils and two little birds are painted in watercolour. Great for a celebration after the first day of school, a school fair and a family get-together around the big day.",
     ],
     updated: UPDATED,
   },
@@ -433,7 +433,7 @@ export const DESIGNS_EN: DesignContent[] = [
     title: "Football: a design for your football birthday invitation",
     teaser: "A football, players, a trophy and boots mid-kick.",
     description: [
-      "A football, players in a tackle, a keeper in mid-air, a gold trophy and two boots striking the ball bring stadium atmosphere to your invitation. The design suits a football kids’ party, a team celebration, a kickabout in the park or watching the match over a barbecue.",
+      "A football, players in a tackle, a keeper in mid-air, a gold trophy and two boots striking the ball bring stadium atmosphere to your invitation. It works well for a football kids’ party, a team celebration, a kickabout in the park or watching the match over a barbecue.",
     ],
     updated: UPDATED,
   },
@@ -481,7 +481,7 @@ export const DESIGNS_EN: DesignContent[] = [
     title: "Bowling: a design for your bowling night invitation",
     teaser: "A bowling ball, the ball return, a lane and pins.",
     description: [
-      "A shiny black bowling ball, the ball return, a lane with a rolling ball and two pins with red stripes make everyone want the next strike. The design suits a bowling night with friends, a team event, a club outing and a kids’ party at the bowling alley.",
+      "A shiny black bowling ball, the ball return, a lane with a rolling ball and two pins with red stripes make everyone want the next strike. Perfect for a bowling night with friends, a team event, a club outing and a kids’ party at the bowling alley.",
     ],
     updated: UPDATED,
   },
@@ -505,7 +505,7 @@ export const DESIGNS_EN: DesignContent[] = [
     title: "Gaming: a design for your gaming night invitation",
     teaser: "A joystick, an arcade cabinet, controllers and a beanbag in neon light.",
     description: [
-      "A joystick with a red ball, an arcade cabinet with neon stripes, two controllers and a gamer on a beanbag with crisps and cola put your invitation in the glow of a games room at night. The design suits a gaming night with friends, a gamer’s birthday, a kids’ party around the console and a retro theme party.",
+      "A joystick with a red ball, an arcade cabinet with neon stripes, two controllers and a gamer on a beanbag with crisps and cola put your invitation in the glow of a games room at night. Great for a gaming night with friends, a gamer’s birthday, a kids’ party around the console and a retro theme party.",
     ],
     updated: UPDATED,
   },
@@ -541,7 +541,7 @@ export const DESIGNS_EN: DesignContent[] = [
     title: "Horses: a design for your riding party invitation",
     teaser: "A riding helmet, a showjumper, horses in a meadow and two horseshoes.",
     description: [
-      "A riding helmet as the logo, a young rider jumping a fence on her horse straight towards you, three horses in a sunny meadow and two horseshoes make it clear what the party is about. The design suits a riding party, a horse lover’s birthday, a kids’ party at the stables and a club show.",
+      "A riding helmet as the logo, a young rider jumping a fence on her horse straight towards you, three horses in a sunny meadow and two horseshoes make it clear what the party is about. It works well for a riding party, a horse lover’s birthday, a kids’ party at the stables and a club show.",
     ],
     updated: UPDATED,
   },

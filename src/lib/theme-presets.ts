@@ -150,8 +150,8 @@ const THEME_LABELS_RU: Record<ThemeKey, string> = {
   gelb: "Жёлтый",
   ballons: "Воздушные шары",
   foam: "Пенная вечеринка",
-  halloweenclay: "Хеллоуин: пластилин",
-  halloweengraveyard: "Хеллоуин: кладбище",
+  halloweenclay: "Пластилиновый Хеллоуин",
+  halloweengraveyard: "Хеллоуин на кладбище",
   halloweenkids: "Хеллоуин для детей",
   christmaskids: "Рождество для детей",
   christmassnow: "Рождественский снег",
@@ -207,7 +207,9 @@ const CARD_WORD_BREAKS: Record<string, string> = {
   Weihnachtsschnee: "Weihnachts\u00ADschnee",
   Schaumparty: "Schaum\u00ADparty",
   Spielzeugautos: "Spielzeug\u00ADautos",
-  Рождественский: "Рождест\u00ADвенский",
+  // Non-ASCII words as quoted keys, not as bare identifiers.
+  "Рождественский": "Рождест\u00ADвенский",
+  "Пластилиновый": "Пласти\u00ADлиновый",
 };
 
 /** Design name for the narrow design cards, with soft hyphens. */

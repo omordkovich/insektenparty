@@ -19,14 +19,14 @@ describe("owner notifications", () => {
 
   it("writes them in English for an English account", () => {
     expect(buildGuestChangeMessage("created", "Max", "Summer party", "en")).toEqual({
-      subject: "New guest at your event “Summer party”",
-      text: "“Max” signed up as a guest for your event “Summer party”.",
+      subject: "New RSVP for “Summer party”",
+      text: "“Max” has RSVP'd to your event “Summer party”.",
     });
     expect(buildGuestChangeMessage("declined", "Max", "Summer party", "en").subject).toBe(
-      "A guest can't make it to your event “Summer party”",
+      "Someone can't make it to “Summer party”",
     );
     expect(buildPollVoteMessage("created", "Anna", "Sat 11/07", "Summer party", "en").text).toBe(
-      "“Anna” voted in the date poll for “Summer party”: Sat 11/07.",
+      "“Anna” has voted in the date poll for “Summer party”: Sat 11/07.",
     );
   });
 });
@@ -46,7 +46,7 @@ describe("sendFeedbackRequestMail", () => {
     const mail = vi.mocked(sendEmail).mock.calls[0][0];
     expect(mail.to).toBe("anna@example.de");
     expect(getUserContact).toHaveBeenCalledWith("owner-1");
-    expect(mail.subject).toBe("How do you like GASTZILLA?");
+    expect(mail.subject).toBe("How are you getting on with GASTZILLA?");
     expect(mail.text).toMatch(/\/en\/feedback\?t=/);
     expect(mail.text).toMatch(/\/en\/feedback\/abmelden\?t=/);
     expect(mail.html).toBeDefined();

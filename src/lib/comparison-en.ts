@@ -14,8 +14,8 @@ export const COMPARISON_EN: Comparison = {
   teaser:
     "When a WhatsApp poll is enough, when Doodle fits and when an invitation page with a guest list is the better choice.",
   intro: [
-    "In short: a WhatsApp poll is enough for a quick question in a fixed group, and Doodle is built for finding a date. GASTZILLA combines both with a guest list - first agree on the date, then reply yes or no through the same link, with plus-ones, arrival time and things to bring. And unlike a poll or a scheduling tool, your invitation looks the way your occasion deserves.",
-    "Here you can see when each tool fits - and where GASTZILLA deliberately stops.",
+    "In short: a WhatsApp poll is fine for a quick question in a group that already exists, and Doodle is built for finding a date. GASTZILLA does both and adds a guest list - agree on the date first, then everyone RSVPs through the same link, with plus-ones, arrival times and what they're bringing. And unlike a poll or a scheduling tool, your invitation actually looks the part.",
+    "Here's when each one makes sense - and where GASTZILLA deliberately draws the line.",
   ],
   optionsTitle: "Which one fits when?",
   options: [
@@ -27,7 +27,7 @@ export const COMPARISON_EN: Comparison = {
         "you only want to settle one quick question, such as “Friday or Saturday?”",
         "one answer per person is enough - without plus-ones, arrival time or things to bring",
       ],
-      note: "Everything that comes after - who brings someone along, who brings what, who drops out - goes back to single messages, and the poll scrolls further up the chat.",
+      note: "Everything that follows - who's bringing someone, who's bringing what, who drops out - ends up in individual messages again, and the poll gets buried further up the chat.",
     },
     {
       name: "Doodle",
@@ -37,23 +37,23 @@ export const COMPARISON_EN: Comparison = {
         "you want to offer more than four possible dates",
         "you don't need a guest list with yeses and nos once the date is found",
       ],
-      note: "Doodle is built for finding a date. You don't collect your guests' plus-ones, arrival times and things to bring there in a guest list.",
+      note: "Doodle is built for finding a date. It doesn't give you a guest list with plus-ones, arrival times and who's bringing what.",
     },
     {
       name: "GASTZILLA",
       heading: "GASTZILLA fits if …",
       points: [
         "you're inviting people to a party or get-together and want to know who's really coming",
-        "your invitation should suit the occasion instead of looking like a poll - with its own invitation page in a matching design: colour designs are free, plus paid premium designs",
+        "your invitation should look the part, not like a poll - with its own invitation page in a matching design: colour designs are free, premium designs are a paid extra",
         "guests should add plus-ones, their arrival time or what they're bringing",
-        "you want to ask your guests your own questions, to suit the occasion - about dietary wishes, somewhere to stay or children, for example (up to five yes/no questions, guests tick them themselves)",
+        "you want to ask your own questions that fit the occasion - dietary needs, somewhere to stay, kids coming along (up to five yes/no questions; guests tick them themselves)",
         "some guests aren't in your group chat - they only need the link, no account and no app",
         "you want to agree on the date first (two to four suggestions) and have the votes turn straight into the guest list",
-        "you'd rather not write the invitation text yourself - title, date, place and link are already in, you adjust the greeting and sign-off",
+        "you'd rather not write the invitation yourself - title, date, place and link are filled in, you just tweak the greeting and sign-off",
         "you'd like an email for every yes or no instead of counting replies in the chat",
         "privacy matters to you - no ads, no tracking cookies, data stored in the EU, with a password if you like",
       ],
-      note: "As the host, you create a free account. Your first event with a fixed date is free; the date poll is a paid extra.",
+      note: "As the host, you create a free account. Your first event with a fixed date is free; date polls are a paid extra.",
     },
   ],
   pollLink: "How the date poll works on GASTZILLA →",
@@ -63,7 +63,6 @@ export const COMPARISON_EN: Comparison = {
     "No table or seat reservations and no seating plan",
     "No automatic reminders to guests - you share news yourself via the link",
     "No recurring dates - every get-together is an event of its own",
-    "No cap on acceptances - full places aren't closed automatically",
     "No team accounts - an event is managed by whoever created it",
   ],
   faq: [

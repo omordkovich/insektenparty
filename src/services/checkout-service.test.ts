@@ -1324,7 +1324,7 @@ describe("withdrawPurchase", () => {
       expect.objectContaining({ to: "info@gastzilla.de", text: expect.stringContaining("⚠️ Grund: Funktioniert nicht") }),
     );
     expect(sendEmail).toHaveBeenCalledWith(
-      expect.objectContaining({ to: "anna@example.com", text: expect.stringContaining("Reason: Does not work") }),
+      expect.objectContaining({ to: "anna@example.com", text: expect.stringContaining("Reason: It doesn't work") }),
     );
   });
 

@@ -16,7 +16,7 @@ describe("buildFeedbackRequestMail", () => {
 
   it("writes English for an English account", () => {
     const mail = buildFeedbackRequestMail({ feedbackLink: FEEDBACK, unsubscribeLink: UNSUB }, "en");
-    expect(mail.subject).toBe("How do you like GASTZILLA?");
+    expect(mail.subject).toBe("How are you getting on with GASTZILLA?");
     expect(mail.html).toContain("Give feedback");
   });
 

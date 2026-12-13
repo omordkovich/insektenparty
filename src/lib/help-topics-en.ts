@@ -15,7 +15,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "sign-in-problems",
     question: "I can't log in - what can I do?",
     answer:
-      "First check that you've confirmed your email address with the link in the confirmation email. The link is valid for 1 hour; after that an unconfirmed registration is deleted automatically and you simply sign up again. If you've forgotten your password, click “Forgot your password?” when logging in. If you signed up with Google, log in with “Continue with Google”.",
+      "First check that you've confirmed your email address with the link in the confirmation email. The link expires after an hour - after that, an unconfirmed sign-up is deleted automatically and you can simply sign up again. If you've forgotten your password, click “Forgot your password?” when logging in. If you signed up with Google, log in with “Continue with Google”.",
     inCatalog: true,
   },
   {
@@ -29,7 +29,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "confirmation-mail",
     question: "The confirmation email hasn't arrived.",
     answer:
-      "Please also check your spam or promotions folder. The confirmation link is valid for 1 hour. After that the unconfirmed registration is deleted automatically and you can sign up again with the same email address.",
+      "Check your spam or promotions folder too. The confirmation link expires after an hour; after that, the unconfirmed sign-up is deleted automatically and you can sign up again with the same email address.",
     inCatalog: false,
   },
   {
@@ -43,7 +43,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "edit-event",
     question: "How do I edit my event?",
     answer:
-      "Open your event page - you'll find it on the start page under “My events”. You edit the heading, welcome text, location, date and contact details right on the page with the pencil. You change the design, password and number of participants in the event settings via the gear at the logo.",
+      "Open your event page - you'll find it on the start page under “My events”. You edit the heading, welcome text, location, date and contact details right on the page with the pencil. The design, password and number of participants are in the event settings - tap the gear icon next to the logo.",
     inCatalog: true,
   },
   {
@@ -57,7 +57,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "add-guests",
     question: "How do guests get onto the guest list?",
     answer:
-      "Your guests add themselves: they open the invitation link and accept or decline, without an account. They add companions by name, and companions are counted. If you added your own questions in the event settings (up to five yes/no questions, e.g. “I'm vegetarian”), your guests tick what applies at the same time - you see it on the guest list under “Information”. You can also add guests yourself with “+ Add guest” in the guest list on your event page.",
+      "Your guests add themselves: they open the invitation link and accept or decline, without an account. They add companions by name, and companions are counted. If you've added your own questions in the event settings (up to five yes/no questions, e.g. “I'm vegetarian”), guests tick whatever applies when they reply - you'll see it on the guest list under “Information”. You can also add guests yourself with “+ Add guest” in the guest list on your event page.",
     inCatalog: true,
   },
   {
@@ -78,21 +78,21 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "date-poll-how",
     question: "How do I start a date poll?",
     answer:
-      "When creating the event, or later under “Edit date”, choose the date type “Let guests vote on the date” and enter 2 to 4 dates, time optional. Your guests vote via the link. You confirm the favourite with one click, and the votes become acceptances and declines. The date poll is a paid extra of an unlocked event.",
+      "When creating the event, or later under “Edit date”, choose the date type “Let guests vote on the date” and enter 2 to 4 dates, time optional. Your guests vote via the link. Pick the winner with one click and the votes turn into yes and no replies. The date poll is a paid extra of an unlocked event.",
     inCatalog: false,
   },
   {
     id: "designs",
     question: "Which designs are there?",
     answer: (locale) =>
-      `The colour designs are free in every event. There are also premium designs with graphics: a single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)} and works for all events in your account, and an unlocked event includes all designs. You'll find every design on the “Designs” page; you change your event's design via the gear at the logo.`,
+      `The colour designs are free in every event. There are also premium designs with graphics: a single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)} and works for all events in your account, and an unlocked event includes all designs. You'll find every design on the “Designs” page; to change your event's design, tap the gear icon next to the logo.`,
     inCatalog: false,
   },
   {
     id: "buy-extras",
     question: "What do the extras cost and how do I pay?",
     answer: (locale) =>
-      `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - with all designs, date polls, leaving the date open and dates up to 12 months ahead. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, an event page without the GASTZILLA note ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Payment is still being set up - soon you'll be able to buy the extras right here.`,
+      `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - with all designs, date polls, leaving the date open and dates up to 12 months ahead. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, removing the GASTZILLA badge from your event page ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. You can buy them right in GASTZILLA - when you create an event, in its settings or on the design pages.`,
     inCatalog: true,
   },
   {
@@ -106,7 +106,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "refund",
     question: "Can I withdraw from a purchase or get a refund?",
     answer:
-      "All extras are unlocked right after payment - an additional event is created immediately. Because you agreed at checkout that we unlock straight away, your right of withdrawal usually expires with that; the details are in the withdrawal policy (the “Withdrawal” page, linked at the bottom of every page). We review every withdrawal. If we refund the price, we remove the extra again: a bought event is deleted with its guest list, a premium design is replaced by a free colour design, and the GASTZILLA note appears again. You can declare a withdrawal within 14 days of the purchase under “My account” → “My purchases” → “Withdraw from contract” - you also find your invoices there. For questions about a purchase, email us at info@gastzilla.de.",
+      "All extras are unlocked right after payment - an additional event is created immediately. Because you agreed at checkout that we unlock straight away, your right of withdrawal usually expires with that; the details are in the withdrawal policy (the “Withdrawal” page, linked at the bottom of every page). We review every withdrawal. If we refund the price, we remove the extra again: a bought event is deleted with its guest list, a premium design is replaced by a free colour design, and the GASTZILLA badge appears again. You can declare a withdrawal within 14 days of the purchase under “My account” → “My purchases” → “Withdraw from contract” - where you'll also find your invoices. For questions about a purchase, email us at info@gastzilla.de.",
     inCatalog: false,
   },
   {
@@ -120,7 +120,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "delete-account",
     question: "How do I delete my account?",
     answer:
-      "Open “My account” at the top and click “Delete account”, then “Delete account for good”. This deletes your login, all your events, all guest lists and any unlocked designs and event credits. It can't be undone, and the invitation links stop working.",
+      "Open “My account” at the top and click “Delete account”, then “Delete account permanently”. This deletes your login, all your events, all guest lists and any unlocked designs and event credits. It can't be undone, and the invitation links stop working.",
     inCatalog: true,
   },
   {

@@ -93,7 +93,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "buy-extras",
     question: "Was kosten die Extras und wie bezahle ich?",
     answer: (locale) =>
-      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen und Termin bis 12 Monate im Voraus. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne GASTZILLA-Hinweis ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Die Bezahlung ist noch im Aufbau - bald kannst du die Extras direkt hier kaufen.`,
+      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen und Termin bis 12 Monate im Voraus. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne GASTZILLA-Hinweis ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Kaufen kannst du sie direkt in GASTZILLA: beim Erstellen oder in den Einstellungen deines Events und auf den Design-Seiten.`,
     inCatalog: true,
   },
   {

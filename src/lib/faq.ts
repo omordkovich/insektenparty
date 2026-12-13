@@ -9,7 +9,7 @@ export const FAQ: FaqItem[] = [
   {
     question: "Ist GASTZILLA kostenlos?",
     answer:
-      "Dein erstes Event ist kostenlos: Jedes Konto bekommt einmalig ein Event mit festem Termin, der höchstens drei Monate nach dem Erstellen liegt, mit Gästeliste, Einladungstext, Passwortschutz und den Farbdesigns. Terminabstimmung, ein noch offener Termin, Termine bis zwölf Monate nach dem Erstellen und eine Event-Seite ohne GASTZILLA-Hinweis sind kostenpflichtige Extras, ebenso die Premium-Designs. Weitere Events kannst du bald dazukaufen.",
+      "Dein erstes Event ist kostenlos: Jedes Konto bekommt einmalig ein Event mit festem Termin, der höchstens drei Monate nach dem Erstellen liegt, mit Gästeliste, Einladungstext, Passwortschutz und den Farbdesigns. Terminabstimmung, ein noch offener Termin, Termine bis zwölf Monate nach dem Erstellen und eine Event-Seite ohne GASTZILLA-Hinweis sind kostenpflichtige Extras, ebenso die Premium-Designs. Weitere Events kannst du jederzeit dazukaufen.",
   },
   {
     question: "Wie lange bleibt mein Event gespeichert?",
@@ -62,98 +62,98 @@ const FAQ_EN: FaqItem[] = [
   {
     question: "Is GASTZILLA free?",
     answer:
-      "Your first event is free: every account gets one event with a fixed date no more than three months after you create it, with guest list, invitation text, password protection and the colour designs. Date polls, a date that's still open, dates up to twelve months ahead and an event page without the GASTZILLA note are paid extras, as are the premium designs. You'll soon be able to buy more events.",
+      "Your first event is on us: every account gets one free event with a fixed date up to three months ahead, including the guest list, invitation text, password protection and the colour designs. Date polls, leaving the date open, dates up to twelve months ahead, removing the GASTZILLA badge and the premium designs are paid extras. You can buy more events whenever you need them.",
   },
   {
     question: "How long is my event stored?",
     answer:
-      "Until 90 days after the event. Then GASTZILLA deletes the event, guest list and poll automatically. What counts is the last day of the event; with a date poll the latest option, and without a date six months after you created it. From 30 days after the event, the invitation link only shows that the invitation has expired. About a week before deletion we remind you by email.",
+      "Until 90 days after the event - then GASTZILLA deletes the event, guest list and poll automatically. The clock starts on the last day of the event; with a date poll it's the latest option, and if there's no date at all, six months after you created it. From 30 days after the event, the invitation link just says the invitation has expired. We'll email you a reminder about a week before anything is deleted.",
   },
   {
     question: "Do my guests need an account?",
-    answer: "No, they just open the invitation link and add themselves.",
+    answer: "No - they just open the invitation link and add themselves.",
   },
   {
     question: "Can I agree on a date with my guests?",
     answer:
-      "Yes. If the date isn't fixed yet, you suggest two to four dates, with or without a time. Your guests tick what suits them via the link. You fix the favourite with one click, and all votes automatically turn into yes and no replies on the guest list. Then you get a ready-made text to tell everyone the date via WhatsApp, email and more. Date polls are one of the paid extras.",
+      "Yes. If the date isn't set yet, suggest two to four options, with or without times. Guests tick the ones that suit them via the link. Pick the winner with one click and every vote turns into a yes or no on the guest list - plus you get a ready-made message to share the date over WhatsApp, email and the rest. Date polls are a paid extra.",
   },
   {
-    question: "Can guests also decline?",
+    question: "Can guests decline?",
     answer:
-      "Yes. Anyone who can't come ticks “I can't make it” when adding themselves, with a message if they like. They then show up on the guest list as “Declined”, and you get an email. So you know not only who's coming, but also who definitely isn't.",
+      "Yes. Anyone who can't come ticks “I can't make it” when they reply, and can add a message. They show up on the guest list as “Declined” and you get an email - so you know not just who's coming, but who definitely isn't.",
   },
   {
-    question: "Can I ask my guests my own questions?",
+    question: "Can I add my own questions to the RSVP?",
     answer:
-      "Yes. When you create the event or later in the event settings, you add up to five yes/no questions of your own, to suit the occasion: whether someone is vegetarian, needs somewhere to sleep, is bringing children or has already sent their share. Your guests tick what applies when they reply and can change it later. On the guest list you see under “Information” at a glance who ticked what - visible to everyone with the invitation link. GASTZILLA doesn't collect money; the tick is just a note.",
+      "Yes. When you set up the event - or later in its settings - you can add up to five yes/no questions that fit the occasion: whether someone's vegetarian, needs a bed for the night, is bringing the kids or has already chipped in. Guests tick whatever applies when they RSVP and can change it later. Under “Information” on the guest list you can see at a glance who ticked what, and so can anyone with the invitation link. GASTZILLA doesn't handle money; a tick is just a note.",
   },
   {
     question: "Who can see the guest list?",
     answer:
-      "Everyone who has the invitation link. Search engines can't find your event page. With a password, only people who know the password can see it.",
+      "Anyone with the invitation link. Search engines can't find your event page, and if you add a password, only people who know it can see the list.",
   },
   {
-    question: "Can I protect my event with a password?",
+    question: "Can I password-protect my event?",
     answer:
-      "Yes. Tick “Password-protected” when you create the event or later in the event settings, and choose a password. Without it, visitors only see the title, not the guest list, date or location. The password is added to the invitation text automatically, and anyone who doesn't have it can ask you for it on the event page.",
+      "Yes. Tick “Password-protected” when you create the event, or later in its settings, and choose a password. Without it, visitors only see the title - not the guest list, date or location. The password is added to your invitation text automatically, and anyone who doesn't have it can ask you for it on the event page.",
   },
   {
-    question: "Do I have to write the invitation text myself?",
+    question: "Do I have to write the invitation myself?",
     answer:
-      "No. On your event page GASTZILLA puts together an invitation text with title, date, location and link. You adjust the greeting and sign-off as you like and copy or share the text with one click. After a date poll there's a ready-made text, too, that tells everyone the chosen date.",
+      "No. GASTZILLA writes an invitation for you on your event page, with the title, date, location and link already in. Tweak the greeting and sign-off if you like, then copy or share it in one click. After a date poll, there's a ready-made message announcing the chosen date too.",
   },
   {
-    question: "Are there ads?",
-    answer: "No. GASTZILLA has no ads and doesn't use tracking cookies.",
+    question: "Are there any ads?",
+    answer: "No. GASTZILLA is ad-free and doesn't use tracking cookies.",
   },
 ];
 
 // The same questions for the Russian start page (/ru).
 const FAQ_RU: FaqItem[] = [
   {
-    question: "GASTZILLA бесплатный?",
+    question: "GASTZILLA - это бесплатно?",
     answer:
-      "Первое мероприятие - бесплатно: каждый аккаунт один раз получает мероприятие с фиксированной датой не позже чем через три месяца после создания, со списком гостей, текстом приглашения, защитой паролем и цветными дизайнами. Выбор даты голосованием, пока не определённая дата, даты на срок до двенадцати месяцев вперёд и страница мероприятия без пометки GASTZILLA - платные опции, как и премиум-дизайны. Скоро можно будет докупать дополнительные мероприятия.",
+      "Первое мероприятие - за наш счёт: каждый аккаунт один раз получает бесплатное мероприятие с точной датой не дальше чем через три месяца, со списком гостей, текстом приглашения, защитой паролем и цветными дизайнами. Голосование за дату, открытая дата, дата на срок до двенадцати месяцев, страница без пометки GASTZILLA и премиум-дизайны - платные опции. Дополнительные мероприятия можно докупить в любой момент.",
   },
   {
     question: "Как долго хранится моё мероприятие?",
     answer:
-      "До 90 дней после мероприятия. Затем GASTZILLA автоматически удаляет мероприятие, список гостей и голосование. Считается последний день мероприятия, при голосовании - самый поздний вариант даты, а без даты - шесть месяцев после создания. Уже через 30 дней после мероприятия ссылка-приглашение показывает только, что приглашение истекло. Примерно за неделю до удаления мы напомним вам об этом по e-mail.",
+      "90 дней после мероприятия - потом GASTZILLA автоматически удаляет само мероприятие, список гостей и голосование. Отсчёт идёт от последнего дня мероприятия; при голосовании - от самой поздней даты, а если даты нет вовсе - через шесть месяцев после создания. Через 30 дней после мероприятия ссылка показывает только, что приглашение больше не действует. Примерно за неделю до удаления мы напомним об этом по e-mail.",
   },
   {
-    question: "Нужен ли гостям аккаунт?",
-    answer: "Нет, они просто открывают ссылку-приглашение и записываются.",
+    question: "Нужно ли гостям регистрироваться?",
+    answer: "Нет - они просто открывают ссылку-приглашение и отвечают.",
   },
   {
     question: "Можно ли выбрать дату вместе с гостями?",
     answer:
-      "Да. Если дата ещё не определена, вы предлагаете от двух до четырёх вариантов, со временем или без. Гости отмечают по ссылке, что им подходит. Лучший вариант вы утверждаете одним кликом, и все голоса автоматически превращаются в ответы «приду» и «не приду» в списке гостей. После этого вы получаете готовый текст, чтобы сообщить всем дату через WhatsApp, e-mail и другие сервисы. Выбор даты - платная опция.",
+      "Да. Если дата ещё не решена, предложите от двух до четырёх вариантов - со временем или без. Гости по ссылке отмечают, что им подходит. Победивший вариант вы выбираете одним кликом, и все голоса сами превращаются в ответы «приду» и «не приду» в списке гостей. А ещё вы получаете готовое сообщение, чтобы разослать дату через WhatsApp, e-mail и другие сервисы. Голосование за дату - платная опция.",
   },
   {
-    question: "Могут ли гости отказаться?",
+    question: "Можно ли отказаться от приглашения?",
     answer:
-      "Да. Кто не может прийти, при записи отмечает «Не смогу прийти», по желанию с сообщением. В списке гостей он отображается как «Не придёт», а вы получаете письмо. Так вы знаете не только, кто придёт, но и кто точно не придёт.",
+      "Да. Кто не сможет прийти, отмечает «Не смогу прийти» и при желании пишет пару слов. В списке гостей он появится как «Не придёт», а вам придёт письмо - так вы знаете не только, кто придёт, но и кто точно не сможет.",
   },
   {
     question: "Можно ли задать гостям свои вопросы?",
     answer:
-      "Да. При создании или позже в настройках мероприятия вы добавляете до пяти своих вопросов с ответом «да» или «нет» - под ваш повод: кто вегетарианец, кому нужен ночлег, кто придёт с детьми или уже перевёл свою долю. Гости при ответе отмечают, что к ним относится, и могут позже это изменить. В списке гостей в колонке «Информация» сразу видно, кто что отметил, - это видят все, у кого есть ссылка-приглашение. Деньги GASTZILLA не собирает, отметка служит лишь пометкой.",
+      "Да. При создании мероприятия или позже в настройках можно добавить до пяти вопросов с ответом «да/нет» - под ваш повод: кто не ест мясо, кому нужен ночлег, кто придёт с детьми или уже скинулся на подарок. Гости отмечают нужное, когда отвечают, и могут потом это поменять. В списке гостей, в колонке «Информация», сразу видно, кто что отметил, - это видят все, у кого есть ссылка. Деньги GASTZILLA не собирает: галочка - просто пометка.",
   },
   {
     question: "Кто видит список гостей?",
     answer:
-      "Все, у кого есть ссылка-приглашение. Поисковые системы вашу страницу мероприятия не находят. С паролем список видят только те, кто знает пароль.",
+      "Все, у кого есть ссылка-приглашение. Поисковики вашу страницу не найдут, а если поставить пароль, список увидят только те, кто его знает.",
   },
   {
     question: "Можно ли защитить мероприятие паролем?",
     answer:
-      "Да. Отметьте «Защитить паролем» при создании или позже в настройках мероприятия и задайте пароль. Без пароля посетители видят только название, но не список гостей, дату и место. Пароль автоматически добавляется в текст приглашения, а кто его не знает, может запросить его у вас на странице мероприятия.",
+      "Да. Отметьте «Защитить паролем» при создании мероприятия или позже в настройках и придумайте пароль. Без него посетители видят только название - ни списка гостей, ни даты, ни места. Пароль сам попадает в текст приглашения, а кто его не знает, может попросить его у вас прямо на странице мероприятия.",
   },
   {
-    question: "Нужно ли писать текст приглашения самому?",
+    question: "Нужно ли самому писать текст приглашения?",
     answer:
-      "Нет. На странице мероприятия GASTZILLA автоматически составляет текст приглашения с названием, датой, местом и ссылкой. Приветствие и подпись вы меняете по желанию и копируете или отправляете текст одним кликом. После голосования за дату тоже есть готовый текст, который сообщает всем выбранную дату.",
+      "Нет. GASTZILLA сам составит приглашение на странице мероприятия - с названием, датой, местом и ссылкой. Приветствие и подпись можно поменять, а потом скопировать или отправить текст одним кликом. После голосования за дату тоже есть готовое сообщение с выбранной датой.",
   },
   {
     question: "Есть ли реклама?",

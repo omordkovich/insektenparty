@@ -15,8 +15,6 @@ export const OCCASIONS_HUB_EN: OccasionsHub = {
     "Whatever you're celebrating, GASTZILLA gives every occasion its own invitation page in a matching design. Your guests reply yes or no via the link, no account, no app and no RSVP chaos in the group chat. If the date isn't fixed yet, they simply vote on it first.",
 };
 
-const UPDATED = "2026-11-14";
-
 export const OCCASIONS_EN: OccasionContent[] = [
   {
     id: "kids-birthday",
@@ -28,7 +26,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Parents RSVP via the link, with drop-off and pick-up times, siblings and snacks.",
     intro: [
       "At a kids' birthday party the replies usually come from everywhere: a few in the class group chat, a few by text, one at the school gate. So who's actually coming, who's bringing a little brother, and when is everyone being picked up?",
-      "With GASTZILLA you create an invitation page for the party in a few minutes and send the link to the parents. They add their child themselves, no account or app needed, and you have every reply in one list. The invitation page gets a cheerful, playful design that makes children and parents look forward to the party.",
+      "With GASTZILLA you create an invitation page for the party in a few minutes and send the link to the parents. They RSVP for their child themselves - no account, no app - and every reply lands on one list. Pick a fun, playful design and the invite alone will get kids - and parents - excited.",
     ],
     benefitsTitle: "Why GASTZILLA works for a kids' birthday party",
     benefits: [
@@ -38,11 +36,11 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Siblings and grown-ups too",
-        text: "Is a parent or a sibling coming along? Companions are added by name right in the reply and counted.",
+        text: "Is a parent or a sibling coming along? Parents add them by name when they reply, and they're included in the headcount.",
       },
       {
         title: "Cake, cupcakes and juice sorted",
-        text: "Whoever brings cake, cupcakes or juice notes it down. Everyone can see it, so you don't end up with five pasta salads.",
+        text: "Parents can say if they're bringing cake, cupcakes or juice - everyone can see the list, so you don't end up with five pasta salads.",
       },
       {
         title: "One link for the class chat",
@@ -72,7 +70,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "How many children should you invite to a birthday party?",
         answer:
-          "A popular rule of thumb: as many children as the age the birthday child is turning. GASTZILLA shows you at any time how many have said yes, siblings and companions included.",
+          "A popular rule of thumb: as many children as the age the birthday child is turning. GASTZILLA shows you at any time how many have said yes, including siblings and grown-ups tagging along.",
       },
       {
         question: "Can other parents see who's coming to the party?",
@@ -92,7 +90,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Several kids, one afternoon: parents add drop-off and pick-up times themselves.",
     intro: [
       "When several children meet up to play, after nursery, at the playground or at your place, the arrangements usually run through lots of separate parent chats: who's coming, when's drop-off, who's picking up when, and can the little sibling come too?",
-      "With GASTZILLA you create a page for the playdate in a few minutes and send the link to the parents. They add their child themselves, no account or app needed, and everyone knows who's coming. A playful design turns even the invitation into a little adventure.",
+      "With GASTZILLA you create a page for the playdate in a few minutes and send the link to the parents. They sign their child up themselves, no account or app required, and everyone knows who's coming. A playful design makes even the invite feel like the start of an adventure.",
     ],
     benefitsTitle: "Why GASTZILLA works for a playdate",
     benefits: [
@@ -102,7 +100,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Add siblings too",
-        text: "Is the little brother or a parent coming along? Companions are added by name in the reply and counted.",
+        text: "Is the little brother or a parent coming along? Just add them by name in the reply - they count towards the total.",
       },
       {
         title: "The important bits included",
@@ -110,7 +108,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Snacks without doubles",
-        text: "Whoever brings fruit, muffins or drinks notes it down. Everyone sees it, and nothing turns up twice.",
+        text: "Bringing fruit, muffins or drinks? Pop it on the list so nothing turns up twice.",
       },
     ],
     invitationText: [
@@ -156,7 +154,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "A party for the first day of school or a back-to-school get-together: who's coming after school?",
     intro: [
       "The first day of school is a big day, for the new pupil and the whole family. In Germany it's celebrated as Einschulung: after the welcome ceremony at school, family and friends often carry on with coffee and cake at home or in a restaurant. Who's coming to the ceremony, who's only coming afterwards, and who's bringing a cake?",
-      "Classes, parents and friends also like to meet at the start of the new school year, to get to know each other or for a barbecue. With GASTZILLA you create an invitation page in a few minutes and share the link. Everyone adds themselves, no account or app needed. A lovingly made design for the start of school makes the invitation part of the big day.",
+      "Classes, parents and friends also like to meet at the start of the new school year, to get to know each other or for a barbecue. With GASTZILLA you create an invitation page in a few minutes and share the link. Everyone replies themselves, no sign-up or app required. A design made for the first day of school makes the invite part of the big occasion.",
     ],
     benefitsTitle: "Why GASTZILLA works for the first day of school",
     benefits: [
@@ -166,11 +164,11 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Cakes and little gifts coordinated",
-        text: "Whoever brings a cake or a little something for the school cone notes it down. Everyone sees it, and nothing turns up twice.",
+        text: "Guests can say if they're bringing a cake or a little something for the school cone, so you don't get three of the same.",
       },
       {
         title: "Grandparents and godparents included",
-        text: "Companions are added by name and counted. So you know how many seats you need at home or in the restaurant.",
+        text: "Everyone adds who's coming with them, so you know how many seats you need at home or in the restaurant.",
       },
       {
         title: "Getting to know the new class",
@@ -195,7 +193,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "How many people can come to the school ceremony?",
         answer:
-          "Each school decides: often only a few companions per child because seating is limited. The party afterwards is up to you: with GASTZILLA grandparents, godparents and friends add themselves.",
+          "Each school decides: often only a few companions per child because seating is limited. The party afterwards is up to you: with GASTZILLA, grandparents, godparents and friends RSVP themselves.",
       },
       {
         question: "When should I send invitations for a first-day-of-school party?",
@@ -220,17 +218,17 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Leavers' party, summer fair, lantern walk or open day: sign-ups and the cake stall via one link.",
     intro: [
       "Whether it's a leavers' party for the preschoolers, an end-of-primary celebration, a summer fair, a lantern walk, a parents' evening or an open day: whoever organises an event at a nursery or school collects sign-ups, helpers and cake donations, usually via notes on the noticeboard and lots of messages.",
-      "With GASTZILLA, nursery staff, teachers or the parents' association create a page for the event in a few minutes and share the link. Families add themselves, no account or app needed. Whether it's a lantern walk or a summer fair, a design that suits the event makes the invitation nicer than any letter home.",
+      "With GASTZILLA, nursery staff, teachers or the parents' association create a page for the event in a few minutes and share the link. Families sign up themselves - no account or app required. Lantern walk or summer fair, a design that fits the event makes your invite far nicer than another letter home.",
     ],
     benefitsTitle: "Why GASTZILLA works for school and nursery events",
     benefits: [
       {
         title: "A cake stall without the paperwork",
-        text: "Families note what they're contributing to the buffet: cake, salad or drinks. Everyone sees it, and the buffet stays nicely mixed.",
+        text: "Families say what they're bringing for the buffet - cake, salad or drinks - and can see what's already covered, so you get a good mix.",
       },
       {
         title: "Know how many are coming",
-        text: "Siblings, parents and grandparents are added and counted. So you can plan benches, food and drinks.",
+        text: "Siblings, parents and grandparents go on the list and into the headcount. So you can plan benches, food and drinks.",
       },
       {
         title: "One link for every family",
@@ -284,7 +282,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Prom, leavers' party or graduation celebration: who's coming, with how many guests, and who's helping?",
     intro: [
       "Exams are done: time to celebrate! Whether it's a prom or leavers' ball with families and teachers, a last-day-of-school party, a graduation party at home or a celebration with friends: whoever organises it needs to know who's coming, how many guests each person brings and who's helping to set up.",
-      "With GASTZILLA you create a page for your celebration in a few minutes and share the link in your year group chat. Everyone adds themselves, no account or app needed. A design with a party feel suits the end of school far better than a dry group email.",
+      "With GASTZILLA you create a page for your celebration in a few minutes and share the link in your year group chat. Everyone signs up themselves - no account, no app. A design with real party vibes beats a dry group email every time.",
     ],
     benefitsTitle: "Why GASTZILLA works for a graduation party",
     benefits: [
@@ -294,7 +292,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Helpers for decorations and set-up",
-        text: "Whoever takes care of decorations, music, drinks or set-up notes it down. Everyone sees it, and nothing gets forgotten.",
+        text: "Volunteers for decorations, music, drinks or set-up put their name down, so nothing falls through the cracks.",
       },
       {
         title: "A schedule for the big day",
@@ -348,7 +346,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "18th, 30th or 60th: RSVPs, plus-ones and birthday wishes in one list.",
     intro: [
       "Whether it's a small get-together or a big milestone birthday: a week before, you start wondering who's actually coming. Some said yes in the group chat, others by voice note, and from some you've heard nothing at all.",
-      "With GASTZILLA you create an invitation page for your birthday in a few minutes and share the link. Your guests add themselves, no account or app needed, and you have every reply in one list. Pick a design that suits your party - festive, playful or simple - so the invitation already builds excitement.",
+      "With GASTZILLA you create an invitation page for your birthday in a few minutes and share the link. Guests RSVP themselves - no account, no app - and every reply lands on one list. Choose a design to match the mood - glam, playful or understated - and the countdown starts with the invite.",
     ],
     benefitsTitle: "Why GASTZILLA works for your birthday",
     benefits: [
@@ -366,7 +364,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Fill the buffet together",
-        text: "Whoever brings a cake, a salad or drinks notes it down. Everyone sees it, and nothing turns up twice.",
+        text: "Guests can say if they're bringing cake, a salad or drinks, and everyone can see what's covered - so nothing turns up twice.",
       },
     ],
     invitationText: [
@@ -412,13 +410,13 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "RSVPs with plus-ones, names and a personal message, all in one list.",
     intro: [
       "At a wedding you want to focus on the lovely things, not on replies trickling in by phone, WhatsApp and scraps of paper. Who's bringing a partner, who's bringing the kids, and how many of you will there really be in the end?",
-      "With GASTZILLA you create an invitation page for your wedding, engagement party or rehearsal dinner and send just one link. Your guests add themselves, no account or app needed, and you always have the current guest list. An elegant, romantic design gives your invitation the setting your big day deserves.",
+      "With GASTZILLA you create an invitation page for your wedding, engagement party or rehearsal dinner and send just one link. Guests RSVP themselves, no account or app required, and your guest list is always up to date. An elegant, romantic design sets the tone for your big day from the very first click.",
     ],
     benefitsTitle: "Why GASTZILLA works for your wedding",
     benefits: [
       {
         title: "Plus-ones by name",
-        text: "Guests add partners, children or other companions by name. So you know exactly who's coming, handy for your seating plan and place cards.",
+        text: "Guests add partners, children or anyone else they're bringing by name, so you know exactly who's coming - handy for your seating plan and place cards.",
       },
       {
         title: "Personal messages",
@@ -456,7 +454,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "Can guests add their plus-one?",
         answer:
-          "Yes. Partners, children or other companions are added by name when guests reply, and counted, handy for your seating plan and place cards.",
+          "Yes. Guests add partners, children or anyone else coming with them by name when they reply, and they're included in the count - handy for your seating plan and place cards.",
       },
       {
         question: "Who can see our wedding guest list?",
@@ -476,7 +474,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "A night out or a whole weekend: who's in, and who's sorting the T-shirts, games and drinks?",
     intro: [
       "Hen do or stag do, bachelor or bachelorette party, one night in town or a whole weekend away: for a great send-off, the best man, the maid of honour and friends have lots to coordinate. Who's in, who's joining later, and who's sorting the T-shirts, games or decorations?",
-      "With GASTZILLA you create a page for the party in a few minutes and share the link with the group. Everyone adds themselves, no account or app needed, and you keep the overview. A design with a wink gets the group in the mood before the big night.",
+      "With GASTZILLA you create a page for the party in a few minutes and share the link with the group. Everyone signs up themselves - no account, no app - and you stay on top of who's in. A cheeky design gets the gang in the mood long before the big night.",
     ],
     benefitsTitle: "Why GASTZILLA works for a hen or stag do",
     benefits: [
@@ -486,7 +484,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Share out the jobs",
-        text: "T-shirts, games, decorations or drinks: everyone notes what they're taking on. Everyone sees it, and nothing gets forgotten.",
+        text: "T-shirts, games, decorations or drinks: everyone puts their name next to what they're taking care of, so nothing gets forgotten.",
       },
       {
         title: "One night or a whole weekend",
@@ -494,7 +492,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Find the date together",
-        text: "With lots of diaries, the date is the hardest part. Suggest up to four weekends, everyone votes via the link, and you fix the favourite with one click.",
+        text: "With lots of diaries, the date is the hardest part. Suggest up to four weekends, let everyone vote via the link, then lock in the winner with one click.",
       },
     ],
     invitationText: [
@@ -540,13 +538,13 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Baby shower or gender reveal: RSVPs, gift coordination and guesses via one link.",
     intro: [
       "Whether it's a baby shower for the parents-to-be or a gender reveal party where everyone finally finds out if it's a boy or a girl: as the host you want to know who's coming, and make sure five guests don't bring the same babygrow.",
-      "With GASTZILLA you create an invitation page in a few minutes and share the link. Friends and family add themselves, no account or app needed. A soft, loving design matches the excitement about the baby.",
+      "With GASTZILLA you create an invitation page in a few minutes and share the link. Friends and family RSVP themselves, no sign-up or app required. A soft, sweet design matches the excitement of welcoming a new baby.",
     ],
     benefitsTitle: "Why GASTZILLA works for a baby shower",
     benefits: [
       {
         title: "Gifts without duplicates",
-        text: "Whoever brings something, a gift, a cake or decorations, notes it down. Everyone sees it, and nothing gets given twice.",
+        text: "Guests say what they're bringing - a gift, a cake or decorations - and can see what others have picked, so nobody doubles up.",
       },
       {
         title: "Boy or girl? Collect the guesses",
@@ -554,7 +552,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Partners and children counted",
-        text: "Partners and children are added by name and counted. So you know how many guests are coming.",
+        text: "Partners and children are added by name and included in the headcount. So you know how many guests are coming.",
       },
     ],
     invitationText: [
@@ -596,11 +594,11 @@ export const OCCASIONS_EN: OccasionContent[] = [
     title: "Create an invitation for a christening, communion or confirmation",
     metaTitle: "Christening, Communion & Confirmation Invites - GASTZILLA",
     description:
-      "Christening, first communion, confirmation or bar mitzvah: family and godparents RSVP via a link without an account and add their companions.",
+      "Christening, first communion, confirmation or bar mitzvah: family and godparents RSVP via a link without an account and add who's coming with them.",
     teaser: "Christening, communion, confirmation or bar mitzvah: who's coming to the service, who to the party?",
     intro: [
       "Whether it's a christening, first communion, confirmation, a bar or bat mitzvah or a Jugendweihe: these celebrations bring the whole family together, often with godparents, grandparents and friends travelling from far away. Who's coming to the service, who's only coming to the party afterwards, and how many people should you book the restaurant table for?",
-      "With GASTZILLA you create an invitation page in a few minutes and share the link. Everyone adds themselves, no account or app needed, and you have all the replies in one list. A calm, light design gives the invitation to a christening or communion a fitting setting.",
+      "With GASTZILLA you create an invitation page in a few minutes and share the link. Everyone replies themselves, no account or app required, and all the answers end up on one list. A calm, light design gives your christening or communion invite a gentle, fitting feel.",
     ],
     benefitsTitle: "Why GASTZILLA works for a christening or communion",
     benefits: [
@@ -610,11 +608,11 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Book for the right number",
-        text: "Partners and children are added by name and counted. So you know how many people to plan for at the restaurant or with the caterer.",
+        text: "Partners and children are added by name and included in the headcount. So you know how many people to plan for at the restaurant or with the caterer.",
       },
       {
         title: "Gifts and cakes coordinated",
-        text: "Whoever brings a gift or a cake notes it down. Everyone sees it, and nothing gets given twice.",
+        text: "Guests can say if they're bringing a gift or a cake, so nothing gets given twice.",
       },
       {
         title: "Easy for every generation",
@@ -664,7 +662,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Funeral, burial or the gathering afterwards: know calmly who's coming.",
     intro: [
       "When someone you love dies, there's little time and a lot to organise: the funeral, the burial or interment of ashes, often followed by a wake or reception. You need to know who's coming, and many phone calls and messages are an extra burden at this time.",
-      "With GASTZILLA you create a simple page with the place and time and share the link with family, friends and acquaintances. They let you know themselves whether they're coming, no account or app needed. If you wish, you can protect the page with a password. A simple, dignified design gives the invitation a calm and fitting setting.",
+      "With GASTZILLA you create a simple page with the place and time and share the link with family, friends and acquaintances. They let you know themselves whether they can attend, without needing an account or an app. If you wish, you can protect the page with a password. A simple, dignified design keeps the invitation calm and respectful.",
     ],
     benefitsTitle: "How GASTZILLA helps with a funeral",
     benefits: [
@@ -701,7 +699,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "Who do you invite to a funeral and the wake?",
         answer:
-          "Usually anyone who wishes to say goodbye can attend the funeral service; the place and time are often in the death notice. Many families invite more selectively to the wake or reception afterwards, such as family, close friends and companions. You then send the reply link only to those guests.",
+          "Usually anyone who wishes to say goodbye can attend the funeral service; the place and time are often in the death notice. Many families invite more selectively to the wake or reception afterwards, such as family, close friends and their partners. You then send the reply link only to those guests.",
       },
       {
         question: "How early should you arrive at a funeral?",
@@ -726,7 +724,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Christmas party, summer party or team event: colleagues' RSVPs without survey chaos.",
     intro: [
       "Whether it's the office Christmas party, a summer party or a team event: whoever organises it usually chases replies, by email, in the team chat and in the corridor. In the end nobody quite knows how many people to order for.",
-      "With GASTZILLA you create an invitation page in a few minutes and share the link with the team. Colleagues add themselves, no account, no app, and nobody has to analyse a survey. A stylish design makes your office party invitation look like an occasion, not a memo.",
+      "With GASTZILLA you create an invitation page in a few minutes and share the link with the team. Colleagues reply themselves - no account, no app - and nobody has to crunch survey results. A stylish design makes the invite feel like a proper event, not another internal memo.",
     ],
     benefitsTitle: "Why GASTZILLA works for an office party",
     benefits: [
@@ -736,7 +734,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Numbers you can plan with",
-        text: "Companions are counted and arrival times are listed. So you know how many people to plan food and drinks for.",
+        text: "Plus-ones count towards the total, and arrival times are right there on the list. So you know how many people to plan food and drinks for.",
       },
       {
         title: "Buffet and team breakfast coordinated",
@@ -790,13 +788,13 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Guests note what they're bringing: salad, food for the grill or drinks.",
     intro: [
       "A BBQ lives on everyone bringing something. And that's exactly where it gets chaotic: three pasta salads, no bread, and everyone left the drinks to someone else. On top of that, replies get lost somewhere in the group chat.",
-      "With GASTZILLA you create an invitation page for a barbecue, garden party or summer party and share the link. Your guests add themselves and note what they're bringing, no account or app needed. A relaxed, summery design gets everyone in the mood for the grill and garden as soon as they open it.",
+      "With GASTZILLA you create an invitation page for a barbecue, garden party or summer party and share the link. Guests RSVP and say what they're bringing, all without an account or app. A laid-back summery design has everyone thinking of burgers and garden chairs the moment they open it.",
     ],
     benefitsTitle: "Why GASTZILLA works for a BBQ",
     benefits: [
       {
         title: "What everyone's bringing, at a glance",
-        text: "Every guest notes what they're bringing. Everyone sees it, so you get salad, bread and drinks instead of five potato salads.",
+        text: "Every guest notes what they're bringing. Everyone can see the list, so you get salad, bread and drinks instead of five potato salads.",
       },
       {
         title: "Come and go as it suits",
@@ -804,7 +802,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Bring family and friends",
-        text: "Companions are added and counted. So you know how many sausages and chairs you need.",
+        text: "Anyone they're bringing goes on the list too, and into the headcount. So you know how many sausages and chairs you need.",
       },
       {
         title: "One link for every channel",
@@ -849,7 +847,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Party, carnival session, 11 November or Rose Monday: RSVPs, costumes and food via one link.",
     intro: [
       "Alaaf and Helau! Whether it's the start of the season on 11 November, a trip to a carnival session, Weiberfastnacht or Rose Monday in Cologne, Düsseldorf or Mainz: when carnival kicks off, everything needs to be ready. Who's coming, how many session tickets do you need, who's meeting before the parade, and who's bringing beer, doughnuts or meatballs? In the group chat it quickly gets lost between costume photos.",
-      "With GASTZILLA you create an invitation page for your carnival party or session trip in a few minutes and share the link. Your guests add themselves, no account or app needed, and you see every reply in one list. An exuberant carnival design gets everyone in the party spirit before the parade starts.",
+      "With GASTZILLA you create an invitation page for your carnival party or session trip in a few minutes and share the link. Guests reply themselves, no sign-up or app required, and you see every answer on one list. A riotous carnival design gets everyone in the party spirit before the parade even starts.",
     ],
     benefitsTitle: "Why GASTZILLA works for carnival",
     benefits: [
@@ -859,7 +857,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Off to the carnival session together",
-        text: "Everyone signs up with their companions, so you know in time how many tickets to get for the session.",
+        text: "Everyone signs up along with whoever they're bringing, so you know in time how many tickets to get for the session.",
       },
       {
         title: "Meet before and after the parade",
@@ -867,7 +865,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Food and drinks for the party",
-        text: "Whoever brings doughnuts, meatballs or drinks notes it down. Everyone sees it, and the buffet works out.",
+        text: "Guests say if they're bringing doughnuts, meatballs or drinks, so the buffet comes together nicely.",
       },
     ],
     invitationText: [
@@ -907,17 +905,17 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "An Oktoberfest party at home or a trip to the Wiesn: RSVPs, pretzels and meeting point via one link.",
     intro: [
       "O'zapft is! Whether it's an Oktoberfest party in the garden or basement, a trip to the Wiesn in Munich, the Cannstatter Wasen or an Oktoberfest in your town: to make sure the table in the beer tent is big enough and there are enough pretzels, you need to know who's coming.",
-      "With GASTZILLA you create an invitation page for your Oktoberfest party or Wiesn trip in a few minutes and share the link. Everyone adds themselves, no account or app needed, and you have all the replies in one list. A fitting design makes your Oktoberfest invitation more festive than any group message.",
+      "With GASTZILLA you create an invitation page for your Oktoberfest party or Wiesn trip in a few minutes and share the link. Everyone replies themselves, no account or app required, and all the answers end up on one list. The right design makes your Oktoberfest invite far more festive than a message in the group chat.",
     ],
     benefitsTitle: "Why GASTZILLA works for Oktoberfest",
     benefits: [
       {
         title: "Book the right table in the tent",
-        text: "Everyone signs up and names their companions. So you know how many people to reserve a table in the tent for.",
+        text: "Everyone signs up and adds who's coming with them by name. So you know how many people to reserve a table in the tent for.",
       },
       {
         title: "Pretzels, Obatzda and Weisswurst",
-        text: "At a party at home, everyone notes what they're bringing. Everyone sees it, and you won't run out of mustard or pretzels.",
+        text: "At a party at home, everyone notes what they're bringing. With it all on one list, you won't run out of mustard or pretzels.",
       },
       {
         title: "Meeting point outside the tent",
@@ -967,7 +965,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "RSVPs, costume reveals and spooky snacks: all via one link.",
     intro: [
       "A great Halloween party needs costumes, pumpkins and spooky snacks, and an overview of who's actually coming. That's easily lost when replies are scattered across every chat.",
-      "With GASTZILLA you create an invitation page for your Halloween party and share the link. Your guests add themselves, no account or app needed, and you see every reply in one list. Dark and atmospheric or cute for kids: a Halloween design brings the goosebumps from the invitation on.",
+      "With GASTZILLA you create an invitation page for your Halloween party and share the link. Guests reply themselves, no sign-up or app required, and you see every answer on one list. Dark and spooky or cute for the little ones - a Halloween design brings the shivers right from the invite.",
     ],
     benefitsTitle: "Why GASTZILLA works for a Halloween party",
     benefits: [
@@ -981,7 +979,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Plan the spooky buffet",
-        text: "Whoever brings pumpkin soup, monster muffins or drinks notes it down. Everyone sees what's already covered.",
+        text: "Guests can sign up to bring pumpkin soup, monster muffins or drinks. Everyone sees what's already covered.",
       },
       {
         title: "One link for the whole crew",
@@ -1026,7 +1024,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Advent coffee, mulled wine by the fire or the Christmas market: who's coming when and who's bringing what?",
     intro: [
       "Whether it's Advent coffee with the neighbours, baking biscuits with friends, a mulled wine evening around the fire pit or a stroll round the Christmas market: the Advent season is busy. Who's joining after work, where are you meeting, and who's bringing biscuits or mugs?",
-      "With GASTZILLA you create an invitation page for your Advent gathering, mulled wine evening or Christmas market trip in a few minutes and share the link. Your guests add themselves, no account or app needed. A wintry, festive design brings Christmas spirit with the invitation.",
+      "With GASTZILLA you create an invitation page for your Advent gathering, mulled wine evening or Christmas market trip in a few minutes and share the link. Guests reply themselves, without an account or app. A wintry, festive design brings the Christmas spirit along with the invite.",
     ],
     benefitsTitle: "Why GASTZILLA works for the Advent season",
     benefits: [
@@ -1036,7 +1034,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Biscuits, mugs, children's punch",
-        text: "Everyone notes what they're bringing. Everyone sees it, and you won't run out of mugs or punch for the kids.",
+        text: "Everyone notes what they're bringing. It's all on one list, so you won't run out of mugs or punch for the kids.",
       },
       {
         title: "Off to the Christmas market together",
@@ -1065,7 +1063,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "Does it work for an Advent party at a club or in the neighbourhood?",
         answer:
-          "Yes. One link is enough for everyone: neighbours, club members or friends add themselves, without an account or app.",
+          "Yes. One link is enough for everyone: neighbours, club members or friends reply themselves, without an account or app.",
       },
       {
         question: "How far in advance should I invite to an Advent party?",
@@ -1084,13 +1082,13 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Christmas, Easter, Iftar, Hanukkah, Thanksgiving & more: who's coming and who's bringing which dish?",
     intro: [
       "Whether it's Christmas or Easter, Iftar during Ramadan or Eid, Hanukkah or Passover, Diwali, Nowruz or Thanksgiving: when the whole family comes together, there's a lot to coordinate. Who's coming on which day, who's bringing which dish, and how many seats do you need at the table? By the time it's all settled, the family chat and the phone are running hot.",
-      "With GASTZILLA you create an invitation page for your family celebration and share the link. Everyone adds themselves, no account or app needed, whether grandparents, cousins or family friends. A festive design makes the invitation to your family get-together something people enjoy opening.",
+      "With GASTZILLA you create an invitation page for your family celebration and share the link. Everyone replies themselves - grandparents, cousins and family friends alike - without needing an account or app. A festive design turns your family get-together invite into something people actually want to open.",
     ],
     benefitsTitle: "Why GASTZILLA works for family gatherings",
     benefits: [
       {
         title: "Who's bringing which dish?",
-        text: "Everyone notes what they're contributing: starter, main course, dessert or drinks. Everyone sees it, and in the end nothing's missing and nothing's doubled.",
+        text: "Everyone notes what they're contributing: starter, main course, dessert or drinks. Everyone can see what's covered, so nothing's missing and nothing's doubled.",
       },
       {
         title: "On time for dinner or over several days",
@@ -1098,7 +1096,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "The whole family in view",
-        text: "Partners and children are added by name and counted. So you know how many seats you need at the table.",
+        text: "Partners and children are added by name and included in the headcount. So you know how many seats you need at the table.",
       },
       {
         title: "Wishes and dietary notes",
@@ -1133,7 +1131,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "How do we find a date that suits the whole family?",
         answer:
-          "Let the family vote: you suggest two to four dates, and everyone ticks what works via the link. You fix the date with the most votes; everyone who voted then appears directly in the guest list.",
+          "Let the family vote: you suggest two to four dates, and everyone ticks what works via the link. You lock in the date with the most votes; everyone who voted then appears directly in the guest list.",
       },
     ],
     updated: "2026-12-13",
@@ -1148,7 +1146,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Who's celebrating with you, who's bringing the raclette cheese and who's staying for New Year's breakfast?",
     intro: [
       "New Year's Eve plans often only come together at the last minute. Who's celebrating with you, who's only coming after dinner, and who's bringing fizz, raclette cheese or fondue bread? Nobody keeps track of that in the group chat.",
-      "With GASTZILLA you create an invitation page for your New Year's Eve party in a few minutes and share the link. Your guests add themselves, no account or app needed, and you see every reply in one list. A glamorous design sets the mood for fireworks and a toast from the invitation on.",
+      "With GASTZILLA you create an invitation page for your New Year's Eve party in a few minutes and share the link. Guests reply themselves, no sign-up or app required, and you see every answer on one list. A glamorous design gets everyone ready for fireworks and fizz before the night even begins.",
     ],
     benefitsTitle: "Why GASTZILLA works for a New Year's Eve party",
     benefits: [
@@ -1158,7 +1156,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Raclette, fondue or buffet",
-        text: "Everyone notes what they're bringing. Everyone sees it, so there's enough cheese, bread and fizz, but no five potato salads.",
+        text: "Everyone notes what they're bringing. Everyone can see the list, so there's plenty of cheese, bread and fizz - and not five potato salads.",
       },
       {
         title: "Invite at short notice",
@@ -1208,7 +1206,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "80s, bad taste or Hawaiian: RSVPs, outfit reveals and food via one link.",
     intro: [
       "Whether it's the 80s, bad taste, Hawaiian or a casino night: a theme party has a lot to sort out. Who's coming, who's coming as what, and who's bringing the matching snacks? In the group chat it all gets lost quickly.",
-      "With GASTZILLA you create an invitation page for your theme party, describe the theme in the greeting and share the link. Your guests add themselves, no account or app needed. At a theme party the theme starts with the invitation: pick a design that matches it.",
+      "With GASTZILLA you create an invitation page for your theme party, describe the theme in the greeting and share the link. Guests reply themselves, without an account or app. At a theme party, the theme starts with the invite - pick a design that matches.",
     ],
     benefitsTitle: "Why GASTZILLA works for a theme party",
     benefits: [
@@ -1222,7 +1220,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Snacks and drinks to match",
-        text: "Whoever brings something notes it down. Everyone sees it, and the buffet fits the theme in the end.",
+        text: "Guests say what they're bringing, so the buffet ends up matching the theme too.",
       },
     ],
     invitationText: [
@@ -1258,17 +1256,17 @@ export const OCCASIONS_EN: OccasionContent[] = [
     title: "Organise a group trip or club outing: sign-ups by link",
     metaTitle: "Organise a Group Trip or Club Outing - GASTZILLA",
     description:
-      "Coach trip to Paris or Amsterdam, weekend away or club outing: participants sign up via a link without an account, with companions. Free & ad-free.",
-    teaser: "Coach trip to Paris, weekend away or club outing: sign-ups with companions in one list.",
+      "Coach trip to Paris or Amsterdam, weekend away or club outing: people sign up via a link, no account needed, and add who's coming with them. Free & ad-free.",
+    teaser: "Coach trip to Paris, weekend away or club outing: everyone who's coming, plus-ones included, on one list.",
     intro: [
       "Whether it's a coach trip to Paris or Amsterdam, a weekend away with friends or your club's annual outing: on a group trip everything depends on the number of participants. How big does the coach need to be, how many rooms do you need, and who's bringing a partner? Collect sign-ups by chat and phone, and you'll end up counting by hand again.",
-      "With GASTZILLA you create a page for your trip, with dates, departure point and contact details, and share the link. Everyone signs up themselves, no account or app needed, and you always have the current list of participants. A clear design keeps the invitation tidy, so all the trip details are easy to find.",
+      "With GASTZILLA you create a page for your trip, with dates, departure point and contact details, and share the link. Everyone signs up themselves - no account, no app - and your list of who's going is always up to date. A clean design keeps the invite tidy, so the key trip details are easy to spot.",
     ],
     benefitsTitle: "Why GASTZILLA works for a group trip",
     benefits: [
       {
         title: "Numbers for coach and hotel",
-        text: "Everyone signs up and adds companions by name. So you know how many coach seats and rooms you need.",
+        text: "Everyone signs up and adds anyone travelling with them by name. So you know how many coach seats and rooms you need.",
       },
       {
         title: "Travel dates and departure point",
@@ -1325,13 +1323,13 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Cinema, theatre, opera, museum or concert: see who's coming and how many tickets you need.",
     intro: [
       "Going to the cinema, theatre or opera together, a museum visit, a concert or a home game at the stadium: the idea comes quickly. Then the asking starts: who's coming, who's bringing someone, and how many tickets do you need to get?",
-      "With GASTZILLA you create a page for your visit in a few minutes and share the link. Everyone adds themselves, no account or app needed, and you see straight away how many people to expect. An atmospheric design turns the invitation to the cinema, theatre or a concert into a little preview.",
+      "With GASTZILLA you create a page for your visit in a few minutes and share the link. Everyone replies themselves, no account or app required, and you can see straight away how many are coming. An atmospheric design turns your invite to the cinema, theatre or a gig into a little trailer.",
     ],
     benefitsTitle: "Why GASTZILLA works for a cultural outing",
     benefits: [
       {
         title: "Know how many tickets you need",
-        text: "Everyone signs up and names their companions. The list always shows how many tickets or places on a group tour you need.",
+        text: "Everyone signs up and adds who's coming with them by name. The list always shows how many tickets or places on a group tour you need.",
       },
       {
         title: "Meeting point before the show",
@@ -1385,7 +1383,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Band, orchestra or choir rehearsal, rehearsal weekend or gig: who's in and who's bringing what?",
     intro: [
       "Whether it's band practice in the rehearsal room, orchestra or choir practice, a rehearsal weekend or a gig at the town festival: for the session to be worth it, the right people need to be there. Is the bass missing, the second violin or half the sopranos? In the group chat you often only find out at the last minute.",
-      "With GASTZILLA you create a page for the date in a few minutes and share the link. Everyone adds themselves, no account or app needed, and everyone can see who's coming. A calm, clear design keeps the rehearsal invitation easy to read.",
+      "With GASTZILLA you create a page for the date in a few minutes and share the link. Everyone signs up themselves, no account or app required, and the whole group can see who's coming. A calm, clean design keeps the rehearsal invite easy to read.",
     ],
     benefitsTitle: "Why GASTZILLA works for rehearsals and gigs",
     benefits: [
@@ -1429,7 +1427,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "How do we find a rehearsal date that suits everyone?",
         answer:
-          "Suggest up to four rehearsal dates. Everyone ticks what works; if someone important is missing, you see it immediately and fix the date when the line-up is complete.",
+          "Suggest up to four rehearsal dates. Everyone ticks what works; if someone important is missing, you see it immediately and lock in the date once the line-up is complete.",
       },
     ],
     updated: "2026-12-13",
@@ -1444,13 +1442,13 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Restaurant, cocktail bar, local pub, club, bowling or escape room: see who's in.",
     intro: [
       "Going out for dinner, an evening at a cocktail bar, a round at your local, then on to a club, or a game of bowling, pool or darts, an escape room with friends: a night out is quickly suggested. But who's really coming, and how many people do you need to book a table, a lane or a room for?",
-      "With GASTZILLA you create a page for your evening in a few minutes and share the link. Everyone adds themselves, no account or app needed, and you see straight away how many people to expect. A design with a night-out feel gets everyone looking forward to the evening.",
+      "With GASTZILLA you create a page for your evening in a few minutes and share the link. Everyone replies themselves, no account or app required, and you can see straight away how many are coming. A design with a proper night-out feel gets everyone looking forward to the evening.",
     ],
     benefitsTitle: "Why GASTZILLA works for a night out",
     benefits: [
       {
         title: "Reserve and book for the right number",
-        text: "Everyone signs up and names their companions. So you know how many people to book for at the restaurant, bowling alley or escape room, where the exact team size matters.",
+        text: "Everyone signs up and adds who's coming with them by name. So you know how many people to book for at the restaurant, bowling alley or escape room, where the exact team size matters.",
       },
       {
         title: "Join later, leave earlier",
@@ -1504,7 +1502,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Running group, climbing, five-a-side, hockey or off to the mountains: see whether enough people are coming.",
     intro: [
       "Whether it's marathon training as a group, climbing and bouldering at the wall, five-a-side in the park, basketball, handball or hockey practice, or heading to the mountains with snowboards and skis: before you can start, enough people need to be in. In the group chat that's often unclear until the last minute.",
-      "With GASTZILLA you create a page for your session in a few minutes and share the link. Everyone adds themselves, no account or app needed, and everyone can see at a glance who's in. A sporty design suits the meet-up, whether it's a kickabout, bowling or a ride.",
+      "With GASTZILLA you create a page for your session in a few minutes and share the link. Everyone replies themselves - no account, no app - and the whole team can see at a glance who's in. A sporty design suits the meet-up, whether it's five-a-side, bowling or a ride out.",
     ],
     benefitsTitle: "Why GASTZILLA works for sport together",
     benefits: [
@@ -1551,7 +1549,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "How do we find a date when enough people can play?",
         answer:
-          "Suggest two to four dates and let everyone vote. You see for each date how many can make it, and fix the one where enough players come together.",
+          "Suggest two to four dates and let everyone vote. You see for each date how many can make it, and lock in the one where you've got enough players.",
       },
     ],
     updated: "2026-12-13",
@@ -1566,7 +1564,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Board games, tabletop RPGs or miniatures: who's playing and who's bringing which game?",
     intro: [
       "A good games night stands or falls with the group: some games need exactly four players, the RPG campaign needs the whole party. And then there's the question of who's bringing which game, which army or which snacks.",
-      "With GASTZILLA you create a page for your board game, tabletop RPG or wargaming night in a few minutes and share the link. Everyone adds themselves, no account or app needed, and everyone can see who's in. A design with a games-night feel gets everyone in the mood before the first move.",
+      "With GASTZILLA you create a page for your board game, tabletop RPG or wargaming night in a few minutes and share the link. Players reply themselves, no account or app required, and everyone can see who's in. A design with proper games-night atmosphere sets the scene before the first dice roll.",
     ],
     benefitsTitle: "Why GASTZILLA works for a board game night",
     benefits: [
@@ -1576,7 +1574,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Who's bringing which game?",
-        text: "Games, expansions, miniatures or snacks: everyone notes what they're bringing. Everyone sees it, and nobody lugs along the same game.",
+        text: "Games, expansions, miniatures or snacks: everyone notes what they're bringing. Everyone can see the list, so nobody lugs along the same game.",
       },
       {
         title: "Wishes and arrangements",
@@ -1630,7 +1628,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "Console night or LAN party: who's playing and who's bringing controllers and cables?",
     intro: [
       "Whether it's couch co-op, a Mario Kart tournament or a weekend LAN party: before you start, you need to know who's coming, who's bringing their PC and whether there are enough controllers. In the group chat, arrangements like that get lost quickly.",
-      "With GASTZILLA you create a page for your gaming night or LAN party in a few minutes and share the link. Everyone adds themselves, no account or app needed, and you keep the overview. A retro gaming-style design gets everyone hyped before they log in.",
+      "With GASTZILLA you create a page for your gaming night or LAN party in a few minutes and share the link. Everyone signs up themselves - no account, no app - and you stay on top of who's in. A retro gaming design gets everyone hyped before they even log in.",
     ],
     benefitsTitle: "Why GASTZILLA works for a gaming night",
     benefits: [
@@ -1648,7 +1646,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Find a date for the LAN party",
-        text: "Suggest possible weekends and let everyone vote. Whoever said yes appears on the guest list as soon as you fix the date.",
+        text: "Suggest possible weekends and let everyone vote. Whoever said yes appears on the guest list as soon as you lock in the date.",
       },
     ],
     invitationText: [
@@ -1694,7 +1692,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
     teaser: "No date yet? Guests vote via the link on which date works; then they RSVP straight away.",
     intro: [
       "Before you can invite anyone, you often need a date first: when are most people free? In the group chat, the question about the right date quickly ends in dozens of messages, and in the end nobody knows who can make it when.",
-      "With GASTZILLA you suggest two to four dates, with or without a time, and share the link. Your guests tick what works for them or choose “None of these work”, no account or app needed. You see straight away which date is ahead, fix it with one click, and everyone who voted appears directly as a yes or no in the guest list. Finally, you get a ready-made text to tell everyone the date via WhatsApp, email and more.",
+      "With GASTZILLA you suggest two to four dates, with or without a time, and share the link. Guests tick what works for them or choose “None of these work” - no account or app required. You see straight away which date is ahead, fix it with one click, and everyone who voted appears directly as a yes or no in the guest list. Finally, you get a ready-made text to tell everyone the date via WhatsApp, email and more.",
     ],
     benefitsTitle: "Why a date poll with GASTZILLA is worth it",
     benefits: [
@@ -1731,7 +1729,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "How do I tell everyone the date once it's fixed?",
         answer:
-          "As soon as you fix the date, GASTZILLA suggests a text: that you've decided on this date together, with the date, place and link, and a request to complete their details in the guest list. Adjust the greeting and sign-off, then copy the text or share it directly via WhatsApp, email and more.",
+          "As soon as you lock in the date, GASTZILLA suggests a message: that you've decided on this date together, with the date, place and link, and a request to complete their details in the guest list. Adjust the greeting and sign-off, then copy the text or share it directly via WhatsApp, email and more.",
       },
       {
         question: "Is the date poll free?",
@@ -1739,11 +1737,11 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "No, the date poll is a paid extra on GASTZILLA. Your first event with a fixed date is free, with guest list, invitation text and sharing included.",
       },
       {
-        question: "What happens when I fix the date?",
+        question: "What happens when I lock in the date?",
         answer:
-          "The poll ends. Anyone who ticked the date appears as a yes in the guest list, everyone else as a no. Guests can then complete their entry as usual, adding companions or things to bring, for example.",
+          "The poll ends. Anyone who ticked the date appears as a yes in the guest list, everyone else as a no. Guests can then complete their entry as usual, adding plus-ones or what they're bringing, for example.",
       },
     ],
-    updated: UPDATED,
+    updated: "2026-12-13",
   },
 ];

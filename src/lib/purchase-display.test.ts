@@ -10,7 +10,7 @@ describe("PURCHASE_PRODUCT_KEYS", () => {
   it.each([
     ["de", de, "Weiteres Event", "Event freischalten"],
     ["en", en, "Additional event", "Unlock event"],
-    ["ru", ru, "Дополнительное мероприятие", "Открытие мероприятия"],
+    ["ru", ru, "Дополнительное мероприятие", "Разблокировка мероприятия"],
   ])("labels paid_event and event_upgrade the right way round (%s)", (_locale, messages, paidEvent, upgrade) => {
     const auth = messages.auth as Record<string, string>;
     expect(auth[PURCHASE_PRODUCT_KEYS.paid_event]).toBe(paidEvent);

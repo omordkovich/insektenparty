@@ -99,7 +99,6 @@ const COMPARISON_DE: Comparison = {
     "Keine Tisch- oder Platzreservierung und kein Sitzplan",
     "Keine automatischen Erinnerungen an Gäste - Neuigkeiten teilst du selbst per Link",
     "Keine wiederkehrenden Termine - jedes Treffen ist ein eigenes Event",
-    "Keine Obergrenze für Zusagen - volle Plätze werden nicht automatisch gesperrt",
     "Keine Team-Konten - ein Event verwaltet, wer es angelegt hat",
   ],
   faq: [

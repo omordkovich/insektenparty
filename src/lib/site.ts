@@ -25,8 +25,8 @@ export const SITE_DESCRIPTION =
 // llms.txt).
 export const SITE_DESCRIPTIONS: Record<Locale, string> = {
   de: SITE_DESCRIPTION,
-  en: "Online invitation for a birthday, wedding and more, in a design that suits the occasion: share the link, guests reply themselves - no account, no ads.",
-  ru: "Онлайн-приглашение на день рождения, свадьбу и не только - в дизайне под ваш повод: отправьте ссылку, гости ответят сами. Без регистрации гостей и без рекламы.",
+  en: "Beautiful online invitations for birthdays, weddings and more: send a link, guests RSVP themselves - no account needed, no ads. Your first event is free.",
+  ru: "Красивые онлайн-приглашения на день рождения, свадьбу и любой праздник: отправьте ссылку - гости ответят сами, без регистрации. Без рекламы.",
 };
 
 // Last real text change of "Über uns" (sitemap, schema, visible date).
