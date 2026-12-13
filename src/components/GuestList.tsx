@@ -21,6 +21,8 @@ type GuestListProps = {
   actionsDisabled?: boolean;
   /** The event is over: nobody can add, change or delete entries. */
   readOnly?: boolean;
+  /** The event has "Checkboxen für Gäste": every entry has information to show. */
+  hasCheckboxes?: boolean;
 };
 
 export function GuestList({
@@ -38,6 +40,7 @@ export function GuestList({
   capacityText = null,
   actionsDisabled = false,
   readOnly = false,
+  hasCheckboxes = false,
 }: GuestListProps) {
   const t = useTranslations("guest");
   return (
@@ -95,7 +98,7 @@ export function GuestList({
                     <th className="px-2 py-2 font-bold">{t("arrivalTime")}</th>
                     <th className="px-2 py-2 font-bold">{t("bleibtBis")}</th>
                     <th className="px-2 py-2 font-bold">{t("ichBringeWasMit")}</th>
-                    <th className="px-2 py-2 font-bold">{t("nachricht")}</th>
+                    <th className="px-2 py-2 font-bold">{t("information")}</th>
                     <th className="px-2 py-2" aria-hidden="true" />
                   </tr>
                 </thead>
@@ -113,6 +116,7 @@ export function GuestList({
                       onShowDeclined={onShowDeclined}
                       disabled={actionsDisabled}
                       readOnly={readOnly}
+                      hasCheckboxes={hasCheckboxes}
                     />
                   ))}
                 </tbody>

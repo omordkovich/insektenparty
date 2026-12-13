@@ -2,6 +2,7 @@ import {
   boolean,
   date,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
   smallint,
@@ -11,6 +12,7 @@ import {
   varchar,
   time,
 } from "drizzle-orm/pg-core";
+import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 
 export const events = pgTable("events", {
   id: uuid("id").defaultRandom().primaryKey().notNull(),
@@ -46,6 +48,9 @@ export const events = pgTable("events", {
   dateMode: text("date_mode").notNull().default("fixed"),
   // "Teilnehmerzahl begrenzen": max. people incl. companions; null = no limit.
   maxGuests: integer("max_guests"),
+  // "Checkboxen für Gäste": up to 5 { id, label } (see lib/guest-checkboxes);
+  // the check lives in the migration.
+  guestCheckboxes: jsonb("guest_checkboxes").$type<GuestCheckbox[]>().notNull().default([]),
   // "free" | "paid" (see lib/event-plan.ts); the check lives in the migration.
   plan: text("plan").notNull().default("free"),
   // "de" | "en" | "ru" (see src/i18n/config.ts): the language of the event page;
@@ -95,6 +100,9 @@ export const guests = pgTable("guests", {
   message: varchar("message", { length: 1000 }),
   // "Ich sage ab": times, extra people and "Ich bringe was mit" stay empty.
   declined: boolean("declined").notNull().default(false),
+  // Ids of the event's guest checkboxes this guest ticked; ids of removed
+  // checkboxes may linger and are never shown.
+  checkedBoxes: text("checked_boxes").array().notNull().default([]),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

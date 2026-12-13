@@ -3,6 +3,7 @@ import { err, type ErrorKey, type ErrorMessage } from "@/i18n/errors";
 import { z } from "zod";
 import { proposalSchedule, type Proposal } from "@/lib/date-poll";
 import { MAX_GUEST_CAPACITY } from "@/lib/guest-capacity";
+import { MAX_GUEST_CHECKBOXES } from "@/lib/guest-checkboxes";
 import { THEME_LABELS, type ThemeKey } from "@/lib/theme-presets";
 
 // All input validation, shared by the forms (browser) and the API routes
@@ -138,6 +139,9 @@ export type GuestInput = {
   message: string | null;
   /** "Ich sage ab": everything about coming is then empty (see declinedGuestSchema). */
   declined: boolean;
+  /** Ids of the event's guest checkboxes this guest ticked (see lib/guest-checkboxes);
+   *  the service drops ids the event no longer has. */
+  checkedBoxes: string[];
 };
 
 export type ValidationResult = { ok: true; data: GuestInput } | { ok: false; error: ErrorMessage };
@@ -187,6 +191,14 @@ const messageSchema = z
   .min(1, msg("messageRequired"))
   .max(MESSAGE_MAX_LENGTH, msg("messageTooLong", { max: MESSAGE_MAX_LENGTH }));
 
+// Ticked guest checkboxes (ids); missing = none. Duplicates are dropped.
+const CHECKED_BOXES_INVALID = msg("checkedBoxesInvalid");
+const checkedBoxesSchema = z
+  .array(z.string({ error: CHECKED_BOXES_INVALID }).max(64, CHECKED_BOXES_INVALID), { error: CHECKED_BOXES_INVALID })
+  .max(MAX_GUEST_CHECKBOXES, CHECKED_BOXES_INVALID)
+  .optional()
+  .transform((ids) => [...new Set(ids ?? [])]);
+
 const guestBaseSchema = z.object(
   {
     name: guestNameSchema,
@@ -208,6 +220,7 @@ const guestBaseSchema = z.object(
     bringingDescription: z.unknown(),
     hasMessage: z.unknown().transform((value) => value === true),
     message: z.unknown(),
+    checkedBoxes: checkedBoxesSchema,
   },
   { error: msg("invalidRequest") },
 );
@@ -295,6 +308,7 @@ export const guestInputSchema = guestBaseSchema.transform((guest, ctx): GuestInp
     hasMessage: guest.hasMessage,
     message,
     declined: false,
+    checkedBoxes: guest.checkedBoxes,
   };
 });
 
@@ -307,6 +321,7 @@ export const declinedGuestSchema = z
       name: guestNameSchema,
       hasMessage: z.unknown().transform((value) => value === true),
       message: z.unknown(),
+      checkedBoxes: checkedBoxesSchema,
     },
     { error: msg("invalidRequest") },
   )
@@ -327,6 +342,7 @@ export const declinedGuestSchema = z
       hasMessage: guest.hasMessage,
       message,
       declined: true,
+      checkedBoxes: guest.checkedBoxes,
     };
   });
 

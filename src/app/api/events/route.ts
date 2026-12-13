@@ -37,6 +37,7 @@ export async function POST(request: Request) {
       date: (body as { date?: unknown })?.date,
       paid: (body as { paid?: unknown })?.paid,
       language: (body as { language?: unknown })?.language,
+      guestCheckboxes: (body as { guestCheckboxes?: unknown })?.guestCheckboxes,
     });
 
     if (!result.ok) {

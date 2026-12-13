@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { EventConfig } from "@/lib/event-config";
+import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 import type { UnlockContext } from "@/lib/products";
 import type { ThemeKey } from "@/lib/theme-presets";
 import { FloatingAccents } from "./FloatingAccents";
@@ -18,6 +19,7 @@ type HeaderProps = {
     unlockedThemes: ThemeKey[];
     accessPassword: string | null;
     maxGuests: number | null;
+    guestCheckboxes: GuestCheckbox[];
     language: Locale;
     unlock: UnlockContext;
   };
@@ -51,6 +53,7 @@ export function Header({ config, logoHref, themeEdit, readOnly = false }: Header
             unlockedThemes={themeEdit.unlockedThemes}
             accessPassword={themeEdit.accessPassword}
             maxGuests={themeEdit.maxGuests}
+            guestCheckboxes={themeEdit.guestCheckboxes}
             language={themeEdit.language}
             unlock={themeEdit.unlock}
             className="absolute bottom-2 left-full ml-3"

@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type SubmitEvent } from "react";
 import { useTranslations } from "next-intl";
 import { seatsLeftError, seatsOf } from "@/lib/guest-capacity";
+import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 import type { GuestDto } from "@/lib/types";
 import {
   BRINGING_DESCRIPTION_MAX_LENGTH,
@@ -26,6 +27,8 @@ type GuestModalProps = {
   isOwner?: boolean;
   /** Seat limit: max. people, seats taken (all entries) and this entry's own. */
   capacity?: { max: number; occupied: number; own: number } | null;
+  /** The event's "Checkboxen für Gäste"; none = nothing extra in the form. */
+  guestCheckboxes?: GuestCheckbox[];
   onClose: () => void;
   onSaved: () => Promise<void> | void;
 };
@@ -45,6 +48,8 @@ type FormState = {
   hasMessage: boolean;
   message: string;
   declined: boolean;
+  /** Ids of the ticked guest checkboxes. */
+  checkedBoxes: string[];
 };
 
 function getInitialForm(
@@ -69,6 +74,7 @@ function getInitialForm(
       hasMessage: guest.hasMessage,
       message: guest.message ?? "",
       declined: guest.declined,
+      checkedBoxes: guest.checkedBoxes,
     };
   }
 
@@ -86,6 +92,7 @@ function getInitialForm(
     hasMessage: false,
     message: "",
     declined: false,
+    checkedBoxes: [],
   };
 }
 
@@ -124,6 +131,7 @@ export function GuestModal({
   defaultArrivalTime = "09:00",
   isOwner = false,
   capacity = null,
+  guestCheckboxes = [],
   onClose,
   onSaved,
 }: GuestModalProps) {
@@ -184,6 +192,8 @@ export function GuestModal({
       hasMessage: form.hasMessage,
       message: form.message,
       declined: form.declined,
+      // Only the event's current checkboxes (an old tick may linger).
+      checkedBoxes: form.checkedBoxes.filter((id) => guestCheckboxes.some((box) => box.id === id)),
     });
 
     if (!validation.ok) {
@@ -565,6 +575,35 @@ export function GuestModal({
           ) : null}
           {form.hasMessage ? <CharCounter length={form.message.length} max={MESSAGE_MAX_LENGTH} /> : null}
         </div>
+
+        {/* The owner's own checkboxes ("Bereits bezahlt" ...). Not in the
+            greyed-out part: whoever declines may still have paid. */}
+        {guestCheckboxes.length > 0 ? (
+          <div className="space-y-3">
+            {guestCheckboxes.map((box) => (
+              <label key={box.id} className="flex items-center gap-2 text-sm font-bold">
+                <input
+                  name="checkedBoxes"
+                  value={box.id}
+                  type="checkbox"
+                  checked={form.checkedBoxes.includes(box.id)}
+                  disabled={saving}
+                  onChange={(event) => {
+                    const checked = event.target.checked;
+                    setForm((current) => ({
+                      ...current,
+                      checkedBoxes: checked
+                        ? [...current.checkedBoxes, box.id]
+                        : current.checkedBoxes.filter((id) => id !== box.id),
+                    }));
+                  }}
+                  className="h-5 w-5 shrink-0 rounded border-leaf/40"
+                />
+                {box.label}
+              </label>
+            ))}
+          </div>
+        ) : null}
 
         {!isOwner ? (
           <RecaptchaCheckbox onTokenChange={setRecaptchaToken} resetSignal={recaptchaReset} />

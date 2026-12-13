@@ -38,6 +38,7 @@ const event = {
   contactPhone: null,
   contactEmail: null,
   maxGuests: null,
+  guestCheckboxes: [{ id: "11111111-1111-4111-8111-111111111111", label: "Bereits bezahlt" }],
   badgeHidden: false,
   createdAt: new Date("2026-12-01T10:00:00Z"),
 };
@@ -88,6 +89,14 @@ describe("getEventView", () => {
       locale: "de",
       eventId: "event-1",
       title: "Sommerfest",
+    });
+  });
+
+  it("gives guests the event's guest checkboxes", async () => {
+    viewer();
+    expect(await getEventView(event.slug)).toMatchObject({
+      status: "ok",
+      guestCheckboxes: [{ id: "11111111-1111-4111-8111-111111111111", label: "Bereits bezahlt" }],
     });
   });
 

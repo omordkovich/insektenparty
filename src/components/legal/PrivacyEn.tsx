@@ -224,6 +224,7 @@ export function PrivacyEn() {
           <li>optional, if you accept: until when you stay</li>
           <li>optional, if you accept: what you bring</li>
           <li>optional: a message to the host</li>
+          <li>optional: ticks for checkboxes set by the host (e.g. “Already paid”)</li>
         </List>
         <p>
           <strong>Important:</strong> The guest list is visible on the event

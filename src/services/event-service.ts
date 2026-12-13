@@ -3,6 +3,7 @@ import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import { formatDateRangeLabel, formatTimeLabel } from "@/lib/calendar";
 import { todayInBerlin } from "@/lib/date-poll";
 import { checkPlanRules, dateWindowError, latestAllowedDate } from "@/lib/event-plan";
+import { validateGuestCheckboxes, type GuestCheckbox } from "@/lib/guest-checkboxes";
 import { buildSlug, generateSlug, slugKeyOf, slugNamePart } from "@/lib/slug";
 import type { ThemeKey } from "@/lib/theme-presets";
 import {
@@ -84,6 +85,7 @@ export async function createEventForOwner(
     date?: unknown;
     paid?: unknown;
     language?: unknown;
+    guestCheckboxes?: unknown;
   },
 ): Promise<EventServiceResult<{ slug: string }>> {
   const themeValidation = validateTheme(input.theme);
@@ -105,6 +107,11 @@ export async function createEventForOwner(
   const languageValidation = validateEventLanguage(input.language ?? DEFAULT_LOCALE);
   if (!languageValidation.ok) {
     return { ok: false, status: 400, error: languageValidation.error };
+  }
+
+  const checkboxesValidation = validateGuestCheckboxes(input.guestCheckboxes);
+  if (!checkboxesValidation.ok) {
+    return { ok: false, status: 400, error: checkboxesValidation.error };
   }
 
   // The event starts without a date; the chosen mode is applied right after
@@ -149,6 +156,7 @@ export async function createEventForOwner(
         dateMode: "unknown",
         plan,
         language: languageValidation.value,
+        guestCheckboxes: checkboxesValidation.value,
       });
     } catch (error) {
       if (isOneFreeEventViolation(error)) created = "no_quota";
@@ -193,11 +201,21 @@ export async function updateEventForOwner(
   let passwordUpdate: string | null | undefined;
   // undefined = not part of this request; null = no seat limit.
   let capacityUpdate: number | null | undefined;
+  // undefined = not part of this request; otherwise the whole new list.
+  let checkboxesUpdate: GuestCheckbox[] | undefined;
   // Only the date/time fields present in the request; merged with the
   // stored ones below so the rules between them can be checked.
   const scheduleChanges: Partial<EventSchedule> = {};
 
   for (const [key, rawValue] of Object.entries(body)) {
+    if (key === "guestCheckboxes") {
+      const validation = validateGuestCheckboxes(rawValue);
+      if (!validation.ok) {
+        return { ok: false, status: 400, error: validation.error };
+      }
+      checkboxesUpdate = validation.value;
+      continue;
+    }
     if (key === "maxGuests") {
       const validation = validateMaxGuests(rawValue);
       if (!validation.ok) {
@@ -315,7 +333,8 @@ export async function updateEventForOwner(
     themeUpdate !== undefined ||
     languageUpdate !== undefined ||
     passwordUpdate !== undefined ||
-    capacityUpdate !== undefined;
+    capacityUpdate !== undefined ||
+    checkboxesUpdate !== undefined;
 
   if (!hasAnyUpdate) {
     return { ok: false, status: 400, error: err("noValidField") };
@@ -367,6 +386,7 @@ export async function updateEventForOwner(
     ...(schedule ?? {}),
     ...(passwordUpdate !== undefined ? { accessPassword: passwordUpdate } : {}),
     ...(capacityUpdate !== undefined ? { maxGuests: capacityUpdate } : {}),
+    ...(checkboxesUpdate !== undefined ? { guestCheckboxes: checkboxesUpdate } : {}),
   });
 
   if (!updated) {

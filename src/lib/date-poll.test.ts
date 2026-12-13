@@ -80,7 +80,7 @@ describe("answers", () => {
       ["Ja", false, "20:00"],
       ["Nein", true, null],
     ]);
-    expect(guests[0]).toMatchObject({ additionalGuests: 0, bringingSomething: false, hasMessage: false });
+    expect(guests[0]).toMatchObject({ additionalGuests: 0, bringingSomething: false, hasMessage: false, checkedBoxes: [] });
     const untimed = transferredGuests({ ...optionB, startTime: null, endTime: null }, votes);
     expect(untimed[0]).toMatchObject({ name: "Ja", declined: false, arrivalTime: null });
   });

@@ -45,6 +45,7 @@ function guestValues(input: GuestInput) {
     hasMessage: input.hasMessage,
     message: input.message,
     declined: input.declined,
+    checkedBoxes: input.checkedBoxes,
   };
 }
 
@@ -89,15 +90,18 @@ export async function updateGuest(
   guestId: string,
   input: GuestInput,
   guard: CapacityGuard,
+  // A client that doesn't know the guest checkboxes must not wipe the ticks.
+  options: { keepCheckedBoxes: boolean } = { keepCheckedBoxes: false },
 ): Promise<GuestWriteResult> {
   return getDb().transaction(async (tx) => {
     const snapshot = await readCapacity(tx, eventId, guestId);
     if (!snapshot.previous) return { ok: false, reason: "notFound" };
     const refused = guard(snapshot);
     if (refused) return { ok: false, reason: "refused", error: refused };
+    const { checkedBoxes, ...values } = guestValues(input);
     const [row] = await tx
       .update(guests)
-      .set({ ...guestValues(input), updatedAt: new Date() })
+      .set({ ...values, ...(options.keepCheckedBoxes ? {} : { checkedBoxes }), updatedAt: new Date() })
       .where(and(eq(guests.id, guestId), eq(guests.eventId, eventId)))
       .returning();
     return row ? { ok: true, row } : { ok: false, reason: "notFound" };

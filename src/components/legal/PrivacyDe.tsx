@@ -237,6 +237,7 @@ export function PrivacyDe() {
           <li>optional bei einer Zusage: bis wann du bleibst</li>
           <li>optional bei einer Zusage: was du mitbringst</li>
           <li>optional: eine Nachricht an den Veranstalter</li>
+          <li>optional: Haken bei Checkboxen, die der Veranstalter festgelegt hat (z. B. „Bereits bezahlt“)</li>
         </List>
         <p>
           <strong>Wichtig:</strong> Die Gästeliste ist auf der Event-Seite für

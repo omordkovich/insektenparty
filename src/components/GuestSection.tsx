@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { capacityLabel, occupiedSeats, seatsOf } from "@/lib/guest-capacity";
+import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 import { isIdle, shouldPoll } from "@/lib/polling";
 import type { GuestDto } from "@/lib/types";
 import { AdditionalGuestsDialog } from "./AdditionalGuestsDialog";
@@ -67,6 +68,8 @@ type GuestSectionProps = {
   maxGuests?: number | null;
   /** The event is over: the list is shown, nothing can be changed. */
   readOnly?: boolean;
+  /** The event's "Checkboxen für Gäste" (form and info dialog). */
+  guestCheckboxes?: GuestCheckbox[];
 };
 
 export function GuestSection({
@@ -76,6 +79,7 @@ export function GuestSection({
   isOwner = false,
   maxGuests = null,
   readOnly = false,
+  guestCheckboxes = [],
 }: GuestSectionProps) {
   const locale = useLocale();
   const t = useTranslations("guest");
@@ -229,6 +233,7 @@ export function GuestSection({
         onShowDeclined={setDeclinedGuest}
         capacityText={maxGuests !== null && !loading && !readOnly ? capacityLabel(maxGuests, occupied, locale) : null}
         readOnly={readOnly}
+        hasCheckboxes={guestCheckboxes.length > 0}
       />
 
       {modal.isOpen ? (
@@ -243,6 +248,7 @@ export function GuestSection({
           apiBasePath={apiBasePath}
           defaultArrivalTime={defaultArrivalTime}
           isOwner={isOwner}
+          guestCheckboxes={guestCheckboxes}
           capacity={
             maxGuests !== null
               ? {
@@ -288,6 +294,7 @@ export function GuestSection({
         <MessageDetailsDialog
           key={messageGuest.id}
           guest={messageGuest}
+          guestCheckboxes={guestCheckboxes}
           onCloseAction={() => setMessageGuest(null)}
         />
       ) : null}
@@ -304,6 +311,7 @@ export function GuestSection({
         <DeclinedDetailsDialog
           key={declinedGuest.id}
           guest={declinedGuest}
+          guestCheckboxes={guestCheckboxes}
           onCloseAction={() => setDeclinedGuest(null)}
         />
       ) : null}

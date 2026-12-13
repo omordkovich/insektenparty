@@ -1,16 +1,21 @@
 import { useId } from "react";
 import { useTranslations } from "next-intl";
+import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 import type { GuestDto } from "@/lib/types";
+import { GuestCheckboxSummary } from "./GuestCheckboxSummary";
 import { Modal } from "./Modal";
 
 type DeclinedDetailsDialogProps = {
   guest: GuestDto;
+  /** The event's "Checkboxen für Gäste", shown with this guest's ticks. */
+  guestCheckboxes?: GuestCheckbox[];
   onCloseAction: () => void;
 };
 
 // Opened from "Abgesagt" in the guest list. A declined guest has no
-// separate message button, so their message (if any) is shown here.
-export function DeclinedDetailsDialog({ guest, onCloseAction }: DeclinedDetailsDialogProps) {
+// separate information button, so their message (if any) and the guest
+// checkboxes are shown here.
+export function DeclinedDetailsDialog({ guest, guestCheckboxes = [], onCloseAction }: DeclinedDetailsDialogProps) {
   const t = useTranslations("guest");
   const titleId = useId();
 
@@ -26,6 +31,8 @@ export function DeclinedDetailsDialog({ guest, onCloseAction }: DeclinedDetailsD
           <p className="mt-1 whitespace-pre-wrap">{guest.message}</p>
         </>
       ) : null}
+
+      <GuestCheckboxSummary boxes={guestCheckboxes} checked={guest.checkedBoxes} />
     </Modal>
   );
 }

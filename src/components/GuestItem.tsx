@@ -15,6 +15,8 @@ type GuestItemProps = {
   disabled?: boolean;
   /** The event is over: no edit / delete buttons. */
   readOnly?: boolean;
+  /** The event has "Checkboxen für Gäste": the information icon always opens. */
+  hasCheckboxes?: boolean;
 };
 
 export function GuestItem({
@@ -28,6 +30,7 @@ export function GuestItem({
   onShowDeclined,
   disabled = false,
   readOnly = false,
+  hasCheckboxes = false,
 }: GuestItemProps) {
   const locale = useLocale();
   const t = useTranslations("guest");
@@ -56,7 +59,7 @@ export function GuestItem({
       {guest.declined ? (
         <>
           {/* Instead of the clock, gift and message icons (mobile) and the
-              time, t("ichBringeWasMit") and message columns (desktop): a
+              time, t("ichBringeWasMit") and information columns (desktop): a
               greyed-out "Abgesagt" that opens the guest's message, if any. */}
           <td className="block sm:hidden">
             <button
@@ -128,13 +131,14 @@ export function GuestItem({
             )}
           </td>
           <td className="block sm:table-cell sm:px-2 sm:py-3 sm:align-middle">
-            {guest.hasMessage ? (
+            {/* "Information": the message and the event's guest checkboxes. */}
+            {guest.hasMessage || hasCheckboxes ? (
               <button
                 type="button"
                 onClick={() => onShowMessage(guest)}
                 disabled={disabled}
-                aria-label={t("nachrichtVonNameAnzeigen", { name: guest.name })}
-                title={t("hatEineNachrichtHinterlassen")}
+                aria-label={t("informationVonNameAnzeigen", { name: guest.name })}
+                title={guest.hasMessage ? t("hatEineNachrichtHinterlassen") : t("informationAnzeigen")}
                 className="block text-leaf transition hover:text-leaf-dark disabled:opacity-50"
               >
                 <MessageIcon />

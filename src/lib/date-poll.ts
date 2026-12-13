@@ -151,6 +151,7 @@ export function transferredGuests(option: PollOption, votes: PollVote[]): GuestI
       hasMessage: false,
       message: null,
       declined: !coming,
+      checkedBoxes: [],
     });
   }
   return guests;

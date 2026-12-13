@@ -2,9 +2,10 @@ import { err, type ErrorMessage } from "@/i18n/errors";
 import { checkGuestCapacity } from "@/lib/guest-capacity";
 import { getRecaptchaToken, verifyRecaptchaToken } from "@/lib/recaptcha";
 import type { GuestDto } from "@/lib/types";
-import { normalizeArrivalTime, validateGuestInput } from "@/lib/validation";
+import { normalizeArrivalTime, validateGuestInput, type GuestInput } from "@/lib/validation";
+import { filterCheckedBoxes } from "@/lib/guest-checkboxes";
 import { getEventDateMode } from "@/repositories/date-poll-repository";
-import { getEventOwnerId } from "@/repositories/event-repository";
+import { getEventGuestCheckboxes, getEventOwnerId } from "@/repositories/event-repository";
 import {
   createGuest,
   deleteGuest,
@@ -56,9 +57,17 @@ function toGuestDto(row: GuestRow): GuestDto {
     hasMessage: row.hasMessage,
     message: row.message,
     declined: row.declined,
+    checkedBoxes: row.checkedBoxes,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };
+}
+
+// Only ticks of checkboxes the event still has count: the owner may have
+// removed one while a guest had the form open.
+async function withEventCheckboxes(eventId: string, input: GuestInput): Promise<GuestInput> {
+  const boxes = await getEventGuestCheckboxes(eventId);
+  return { ...input, checkedBoxes: filterCheckedBoxes(input.checkedBoxes, boxes) };
 }
 
 export async function listGuestsForEvent(eventId: string): Promise<GuestDto[]> {
@@ -96,7 +105,8 @@ export async function createGuestForEvent(
     return { ok: false, status: 400, error: validation.error };
   }
 
-  const result = await createGuest(eventId, validation.data, capacityGuard(validation.data));
+  const input = await withEventCheckboxes(eventId, validation.data);
+  const result = await createGuest(eventId, input, capacityGuard(input));
   if (!result.ok) {
     return result.reason === "refused"
       ? { ok: false, status: 409, error: result.error }
@@ -136,12 +146,11 @@ export async function updateGuestForEvent(
     return { ok: false, status: 400, error: validation.error };
   }
 
-  const result = await updateGuest(
-    eventId,
-    guestId,
-    validation.data,
-    capacityGuard(validation.data),
-  );
+  const input = await withEventCheckboxes(eventId, validation.data);
+  // No "checkedBoxes" at all (an old open page, an app that doesn't know the
+  // field): the stored ticks stay; an empty list still clears them.
+  const keepCheckedBoxes = !(typeof body === "object" && body !== null && "checkedBoxes" in body);
+  const result = await updateGuest(eventId, guestId, input, capacityGuard(input), { keepCheckedBoxes });
   if (!result.ok) {
     return result.reason === "refused"
       ? { ok: false, status: 409, error: result.error }

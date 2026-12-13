@@ -6,6 +6,7 @@ import type { DateSettings } from "@/lib/date-poll-form";
 import type { EventConfig } from "@/lib/event-config";
 import { isEventPlan, latestAllowedDate, type EventPlan } from "@/lib/event-plan";
 import { unlockedThemesFor } from "@/lib/features";
+import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 import type { InvitationBase } from "@/lib/invitation-text";
 import { paymentMode } from "@/lib/payments";
 import type { UnlockContext } from "@/lib/products";
@@ -40,6 +41,8 @@ export type EventViewData = {
   /** Over or expired: everything is shown, nothing can be changed. */
   readOnly: boolean;
   maxGuests: number | null;
+  /** "Checkboxen für Gäste" (see lib/guest-checkboxes). */
+  guestCheckboxes: GuestCheckbox[];
   badgeHidden: boolean;
   config: EventConfig;
   /** Owner only. */
@@ -187,6 +190,7 @@ export async function getEventView(address: string): Promise<EventView> {
     isOwner,
     readOnly,
     maxGuests: event.maxGuests,
+    guestCheckboxes: event.guestCheckboxes,
     badgeHidden: event.badgeHidden,
     config,
     accessPassword,

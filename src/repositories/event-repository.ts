@@ -5,6 +5,7 @@ import { getDb } from "@/db";
 import { datePollOptions, events, userEntitlements } from "@/db/schema";
 import { isDateMode, todayInBerlin } from "@/lib/date-poll";
 import type { LifecycleInput } from "@/lib/event-lifecycle";
+import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 import { isEventPlan, type EventPlan } from "@/lib/event-plan";
 import { FREE_EVENT_FEATURE } from "@/lib/features";
 import type { LifecycleMail } from "@/lib/lifecycle-mails";
@@ -63,6 +64,15 @@ export async function getEventOwnerId(id: string): Promise<string | null | undef
     .from(events)
     .where(eq(events.id, id));
   return event ? event.ownerId : undefined;
+}
+
+// The event's "Checkboxen für Gäste" ([] for an unknown event).
+export async function getEventGuestCheckboxes(id: string): Promise<GuestCheckbox[]> {
+  const [event] = await getDb()
+    .select({ guestCheckboxes: events.guestCheckboxes })
+    .from(events)
+    .where(eq(events.id, id));
+  return event?.guestCheckboxes ?? [];
 }
 
 // Owner, plan and the Berlin day the event was created - what the date
@@ -299,6 +309,7 @@ export async function createEvent(input: {
   dateMode: string;
   plan: EventPlan;
   language: Locale;
+  guestCheckboxes: GuestCheckbox[];
 }): Promise<{ id: string; slug: string } | "no_quota"> {
   return getDb().transaction(async (tx) => {
     await lockUserLedger(tx, input.ownerId);
@@ -342,6 +353,7 @@ export async function createEvent(input: {
         contactPhone: "",
         contactEmail: "",
         accessPassword: input.accessPassword,
+        guestCheckboxes: input.guestCheckboxes,
         dateMode: input.dateMode,
         plan: input.plan,
         language: input.language,

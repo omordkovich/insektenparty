@@ -55,6 +55,7 @@ describe("validateGuestInput", () => {
         hasMessage: false,
         message: null,
         declined: false,
+        checkedBoxes: [],
       },
     });
   });
@@ -214,6 +215,7 @@ describe("validateGuestInput", () => {
         hasMessage: true,
         message: "Viel Spaß!",
         declined: true,
+        checkedBoxes: [],
       },
     });
   });
@@ -239,6 +241,26 @@ describe("validateGuestInput", () => {
   it("only counts an explicit true as declined", () => {
     const result = validateGuestInput({ ...validGuest, declined: "true" });
     expect(result.ok && result.data.declined).toBe(false);
+  });
+
+  it("takes the ticked guest checkboxes without duplicates", () => {
+    const A = "11111111-1111-4111-8111-111111111111";
+    expect(validateGuestInput({ ...validGuest, checkedBoxes: [A, A] })).toMatchObject({
+      ok: true,
+      data: { checkedBoxes: [A] },
+    });
+    expect(guestError({ checkedBoxes: "x" })).toEqual(err("checkedBoxesInvalid"));
+    expect(guestError({ checkedBoxes: [1] })).toEqual(err("checkedBoxesInvalid"));
+    expect(guestError({ checkedBoxes: ["a", "b", "c", "d", "e", "f"] })).toEqual(err("checkedBoxesInvalid"));
+  });
+
+  it("keeps the ticked guest checkboxes of a declined guest", () => {
+    const A = "11111111-1111-4111-8111-111111111111";
+    expect(validateGuestInput({ name: "Anna", declined: true, hasMessage: false, message: "", checkedBoxes: [A] })).toMatchObject({
+      ok: true,
+      data: { declined: true, checkedBoxes: [A] },
+    });
+    expect(guestError({ declined: true, checkedBoxes: "x" })).toEqual(err("checkedBoxesInvalid"));
   });
 });
 

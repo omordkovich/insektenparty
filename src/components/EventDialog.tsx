@@ -13,6 +13,7 @@ import type { UnlockContext } from "@/lib/products";
 import { startHref } from "@/lib/start-intent";
 import { THEME_ASSETS, THEME_CLASS_NAMES, THEME_LABELS, themeCardLabel, type ThemeKey } from "@/lib/theme-presets";
 import { MAX_GUEST_CAPACITY } from "@/lib/guest-capacity";
+import { validateGuestCheckboxes, type GuestCheckbox } from "@/lib/guest-checkboxes";
 import {
   EVENT_TEXT_MAX_LENGTH,
   validateEventPasswordPair,
@@ -23,6 +24,7 @@ import { Button } from "./Button";
 import { DateModeFields } from "./DateModeFields";
 import { LockIcon } from "./EditIcons";
 import { EventPasswordFields } from "./EventPasswordFields";
+import { GuestCheckboxFields } from "./GuestCheckboxFields";
 import { LegalLink } from "./LegalLink";
 import { Modal } from "./Modal";
 import { UnlockDialog, type UnlockScope } from "./UnlockDialog";
@@ -56,6 +58,7 @@ type EventDialogProps = (
         theme: ThemeKey;
         accessPassword: string | null;
         maxGuests: number | null;
+        guestCheckboxes: GuestCheckbox[];
         language: Locale;
       };
       /** The designs this event may use (all of them for a paid event). */
@@ -119,6 +122,8 @@ export function EventDialog(props: EventDialogProps) {
   const originalMaxGuests = mode === "settings" ? props.event.maxGuests : null;
   const [limitGuests, setLimitGuests] = useState(originalMaxGuests !== null);
   const [maxGuestsInput, setMaxGuestsInput] = useState(originalMaxGuests !== null ? String(originalMaxGuests) : "");
+  const originalCheckboxes = mode === "settings" ? props.event.guestCheckboxes : [];
+  const [guestCheckboxes, setGuestCheckboxes] = useState<GuestCheckbox[]>(originalCheckboxes);
 
   const createPlan: EventPlan | null =
     mode === "create" ? (paidUnlocked ? "paid" : props.createPlan) : null;
@@ -181,6 +186,14 @@ export function EventDialog(props: EventDialogProps) {
       accessPassword = passwordResult.value;
     }
 
+    // Empty rows are just unused; the rest is checked like on the server.
+    const checkboxesResult = validateGuestCheckboxes(guestCheckboxes.filter((box) => box.label.trim() !== ""));
+    if (!checkboxesResult.ok) {
+      setError(errorText(checkboxesResult.error));
+      return;
+    }
+    const checkboxes = checkboxesResult.value;
+
     let maxGuests: number | null = null;
     if (mode === "settings" && limitGuests) {
       const capacityResult = validateMaxGuests(maxGuestsInput);
@@ -196,6 +209,7 @@ export function EventDialog(props: EventDialogProps) {
       theme?: ThemeKey;
       accessPassword?: string | null;
       maxGuests?: number | null;
+      guestCheckboxes?: GuestCheckbox[];
       language?: Locale;
     } = {};
     if (mode === "settings") {
@@ -203,6 +217,7 @@ export function EventDialog(props: EventDialogProps) {
       if (language !== originalLanguage) changes.language = language;
       if (accessPassword !== originalPassword) changes.accessPassword = accessPassword;
       if (maxGuests !== originalMaxGuests) changes.maxGuests = maxGuests;
+      if (JSON.stringify(checkboxes) !== JSON.stringify(originalCheckboxes)) changes.guestCheckboxes = checkboxes;
       if (Object.keys(changes).length === 0) {
         onCloseAction();
         return;
@@ -226,6 +241,7 @@ export function EventDialog(props: EventDialogProps) {
             date,
             paid: createPlan === "paid",
             language,
+            guestCheckboxes: checkboxes,
           }),
         });
 
@@ -479,6 +495,15 @@ export function EventDialog(props: EventDialogProps) {
           ) : null}
         </div>
       ) : null}
+
+      <GuestCheckboxFields
+        value={guestCheckboxes}
+        onChange={(next) => {
+          setGuestCheckboxes(next);
+          setError(null);
+        }}
+        disabled={saving}
+      />
 
       {mode === "create" ? (
         <p className="mt-4 text-xs text-muted">

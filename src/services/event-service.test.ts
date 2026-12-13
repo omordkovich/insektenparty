@@ -443,6 +443,55 @@ describe("seat limit in the settings", () => {
   });
 });
 
+describe("guest checkboxes", () => {
+  const A = "11111111-1111-4111-8111-111111111111";
+
+  beforeEach(() => {
+    vi.mocked(createEvent).mockReset();
+    vi.mocked(createEvent).mockImplementation(async (input) => ({ id: "event-id", slug: input.slug }));
+    vi.mocked(updateEvent).mockClear();
+    vi.mocked(getUserEntitlements).mockResolvedValue({
+      unlockedThemes: ["weiss"],
+      freeEventAvailable: true,
+      eventCredits: 0,
+    });
+  });
+
+  it("stores them when creating, none when missing", async () => {
+    await createEventForOwner("owner-id", {
+      theme: "weiss",
+      title: "Fest",
+      date: FIXED,
+      guestCheckboxes: [{ id: A, label: " Bereits bezahlt " }],
+    });
+    expect(vi.mocked(createEvent).mock.calls[0][0].guestCheckboxes).toEqual([{ id: A, label: "Bereits bezahlt" }]);
+
+    await createEventForOwner("owner-id", { theme: "weiss", title: "Fest", date: FIXED });
+    expect(vi.mocked(createEvent).mock.calls[1][0].guestCheckboxes).toEqual([]);
+  });
+
+  it("refuses invalid ones when creating without creating the event", async () => {
+    const six = Array.from({ length: 6 }, () => ({ id: crypto.randomUUID(), label: "x" }));
+    expect(
+      await createEventForOwner("owner-id", { theme: "weiss", title: "Fest", date: FIXED, guestCheckboxes: six }),
+    ).toEqual({ ok: false, status: 400, error: err("guestCheckboxesTooMany", { max: 5 }) });
+    expect(createEvent).not.toHaveBeenCalled();
+  });
+
+  it("replaces the whole list in the settings", async () => {
+    expect(await update({ guestCheckboxes: [{ id: A, label: "Auto" }] })).toMatchObject({
+      ok: true,
+      data: { guestCheckboxes: [{ id: A, label: "Auto" }] },
+    });
+    expect(await update({ guestCheckboxes: [] })).toMatchObject({ ok: true, data: { guestCheckboxes: [] } });
+    expect(await update({ guestCheckboxes: [{ id: A, label: "x".repeat(61) }] })).toEqual({
+      ok: false,
+      status: 400,
+      error: err("guestCheckboxLabelTooLong", { max: 60 }),
+    });
+  });
+});
+
 describe("createEventForOwner - plan and quota", () => {
   const POLL = {
     mode: "poll",

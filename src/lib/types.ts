@@ -13,6 +13,8 @@ export type GuestDto = {
   hasMessage: boolean;
   message: string | null;
   declined: boolean;
+  /** Ids of the event's guest checkboxes this guest ticked. */
+  checkedBoxes: string[];
   createdAt: string;
   updatedAt: string;
 };

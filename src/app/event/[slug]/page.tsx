@@ -75,6 +75,7 @@ export default async function EventPage({ params, searchParams }: EventPageProps
                 unlockedThemes: view.unlockedThemes,
                 accessPassword: view.accessPassword,
                 maxGuests: view.maxGuests,
+                guestCheckboxes: view.guestCheckboxes,
                 language: view.locale,
                 unlock,
               }
@@ -102,6 +103,7 @@ export default async function EventPage({ params, searchParams }: EventPageProps
             defaultArrivalTime={config.eventStartTime ?? config.defaultArrivalTime}
             isOwner={isOwner}
             maxGuests={view.maxGuests}
+            guestCheckboxes={view.guestCheckboxes}
             readOnly={readOnly}
           />
         ) : view.dateMode === "poll" ? (
