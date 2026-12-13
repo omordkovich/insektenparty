@@ -2,7 +2,12 @@ import { err, type ErrorMessage } from "@/i18n/errors";
 import { checkGuestCapacity } from "@/lib/guest-capacity";
 import { getRecaptchaToken, verifyRecaptchaToken } from "@/lib/recaptcha";
 import type { GuestDto } from "@/lib/types";
-import { normalizeArrivalTime, validateGuestInput, type GuestInput } from "@/lib/validation";
+import {
+  normalizeArrivalTime,
+  validateCheckedBoxesUpdate,
+  validateGuestInput,
+  type GuestInput,
+} from "@/lib/validation";
 import { filterCheckedBoxes } from "@/lib/guest-checkboxes";
 import { getEventDateMode } from "@/repositories/date-poll-repository";
 import { getEventGuestCheckboxes, getEventOwnerId } from "@/repositories/event-repository";
@@ -11,6 +16,7 @@ import {
   deleteGuest,
   getGuestsByEventId,
   updateGuest,
+  updateGuestCheckedBoxes,
   type CapacityGuard,
   type GuestRow,
 } from "@/repositories/guest-repository";
@@ -162,6 +168,37 @@ export async function updateGuestForEvent(
     await notifyOwnerOfGuestChange(eventId, updated.declined ? "declined" : "updated", updated.name);
   }
 
+  return { ok: true, data: toGuestDto(updated) };
+}
+
+// The owner ticks guest checkboxes (e.g. "Bereits bezahlt") straight in the
+// info dialog. Guests change their ticks through the edit form instead.
+export async function updateGuestCheckedBoxesForEvent(
+  eventId: string,
+  guestId: string,
+  body: unknown,
+  requesterId?: string,
+): Promise<GuestServiceResult<GuestDto>> {
+  const ownerId = await getEventOwnerId(eventId);
+  if (ownerId === undefined) {
+    return { ok: false, status: 404, error: err("eventNotFound") };
+  }
+  if (requesterId === undefined || requesterId !== ownerId) {
+    return { ok: false, status: 403, error: err("ownerOnly") };
+  }
+  const over = await denyIfOver(eventId);
+  if (over) return over;
+
+  const validation = validateCheckedBoxesUpdate(body);
+  if (!validation.ok) {
+    return { ok: false, status: 400, error: validation.error };
+  }
+
+  const boxes = await getEventGuestCheckboxes(eventId);
+  const updated = await updateGuestCheckedBoxes(eventId, guestId, filterCheckedBoxes(validation.value, boxes));
+  if (!updated) {
+    return { ok: false, status: 404, error: err("guestNotFound") };
+  }
   return { ok: true, data: toGuestDto(updated) };
 }
 

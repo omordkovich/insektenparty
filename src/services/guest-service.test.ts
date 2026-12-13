@@ -13,6 +13,7 @@ vi.mock("@/lib/recaptcha", () => ({
 vi.mock("@/repositories/guest-repository", () => ({
   createGuest: vi.fn(),
   updateGuest: vi.fn(),
+  updateGuestCheckedBoxes: vi.fn(),
   deleteGuest: vi.fn(),
   getGuestsByEventId: vi.fn(),
 }));
@@ -22,8 +23,12 @@ vi.mock("@/services/event-lifecycle-service", () => ({
   denyIfOver: vi.fn(async () => null),
 }));
 
-const { createGuestForEvent, deleteGuestForEvent, updateGuestForEvent } = await import("@/services/guest-service");
-const { createGuest, updateGuest, deleteGuest } = await import("@/repositories/guest-repository");
+const { createGuestForEvent, deleteGuestForEvent, updateGuestCheckedBoxesForEvent, updateGuestForEvent } =
+  await import("@/services/guest-service");
+const { createGuest, updateGuest, updateGuestCheckedBoxes, deleteGuest } = await import(
+  "@/repositories/guest-repository"
+);
+const { notifyOwnerOfGuestChange } = await import("@/services/notification-service");
 const { denyIfOver } = await import("@/services/event-lifecycle-service");
 const { getEventDateMode } = await import("@/repositories/date-poll-repository");
 const { getEventGuestCheckboxes } = await import("@/repositories/event-repository");
@@ -157,5 +162,64 @@ describe("guest checkboxes", () => {
       ok: true,
       data: { checkedBoxes: [] },
     });
+  });
+});
+
+describe("ticking guest checkboxes in the info dialog", () => {
+  const A = "11111111-1111-4111-8111-111111111111";
+  const B = "22222222-2222-4222-8222-222222222222";
+  const row = (checkedBoxes: string[]) =>
+    ({ id: "g1", name: "Anna", checkedBoxes, createdAt: new Date(), updatedAt: new Date() }) as never;
+
+  beforeEach(() => {
+    vi.mocked(getEventGuestCheckboxes).mockResolvedValue([
+      { id: A, label: "Bereits bezahlt" },
+      { id: B, label: "Komme mit dem Auto" },
+    ]);
+    vi.mocked(updateGuestCheckedBoxes).mockReset();
+    vi.mocked(updateGuestCheckedBoxes).mockImplementation(async (_eventId, _guestId, ids) => row(ids));
+    vi.mocked(notifyOwnerOfGuestChange).mockClear();
+  });
+
+  it("saves only the ticks, in the event's order, for the owner", async () => {
+    const result = await updateGuestCheckedBoxesForEvent("event-1", "g1", { checkedBoxes: [B, A, "gone"] }, "owner-1");
+    expect(vi.mocked(updateGuestCheckedBoxes)).toHaveBeenCalledWith("event-1", "g1", [A, B]);
+    expect(result).toMatchObject({ ok: true, data: { id: "g1", checkedBoxes: [A, B] } });
+    // The owner's own change: no e-mail to the owner.
+    expect(notifyOwnerOfGuestChange).not.toHaveBeenCalled();
+  });
+
+  it("refuses everyone but the owner without writing", async () => {
+    for (const requester of [undefined, "someone-else"]) {
+      expect(await updateGuestCheckedBoxesForEvent("event-1", "g1", { checkedBoxes: [A] }, requester)).toEqual({
+        ok: false,
+        status: 403,
+        error: err("ownerOnly"),
+      });
+    }
+    expect(updateGuestCheckedBoxes).not.toHaveBeenCalled();
+  });
+
+  it("refuses an invalid body, a missing guest and an event that is over", async () => {
+    expect(await updateGuestCheckedBoxesForEvent("event-1", "g1", {}, "owner-1")).toEqual({
+      ok: false,
+      status: 400,
+      error: err("checkedBoxesInvalid"),
+    });
+
+    vi.mocked(updateGuestCheckedBoxes).mockResolvedValueOnce(undefined);
+    expect(await updateGuestCheckedBoxesForEvent("event-1", "g9", { checkedBoxes: [] }, "owner-1")).toEqual({
+      ok: false,
+      status: 404,
+      error: err("guestNotFound"),
+    });
+
+    vi.mocked(denyIfOver).mockResolvedValueOnce({ ok: false, status: 409, error: err("eventOver") });
+    expect(await updateGuestCheckedBoxesForEvent("event-1", "g1", { checkedBoxes: [A] }, "owner-1")).toEqual({
+      ok: false,
+      status: 409,
+      error: err("eventOver"),
+    });
+    expect(updateGuestCheckedBoxes).toHaveBeenCalledTimes(1);
   });
 });

@@ -9,13 +9,20 @@ type DeclinedDetailsDialogProps = {
   guest: GuestDto;
   /** The event's "Checkboxen für Gäste", shown with this guest's ticks. */
   guestCheckboxes?: GuestCheckbox[];
+  /** Owner only: tick the checkboxes straight here (see GuestCheckboxSummary). */
+  onSaveCheckedBoxes?: (checked: string[]) => Promise<string | null>;
   onCloseAction: () => void;
 };
 
 // Opened from "Abgesagt" in the guest list. A declined guest has no
 // separate information button, so their message (if any) and the guest
 // checkboxes are shown here.
-export function DeclinedDetailsDialog({ guest, guestCheckboxes = [], onCloseAction }: DeclinedDetailsDialogProps) {
+export function DeclinedDetailsDialog({
+  guest,
+  guestCheckboxes = [],
+  onSaveCheckedBoxes,
+  onCloseAction,
+}: DeclinedDetailsDialogProps) {
   const t = useTranslations("guest");
   const titleId = useId();
 
@@ -32,7 +39,7 @@ export function DeclinedDetailsDialog({ guest, guestCheckboxes = [], onCloseActi
         </>
       ) : null}
 
-      <GuestCheckboxSummary boxes={guestCheckboxes} checked={guest.checkedBoxes} />
+      <GuestCheckboxSummary boxes={guestCheckboxes} checked={guest.checkedBoxes} onSave={onSaveCheckedBoxes} />
     </Modal>
   );
 }

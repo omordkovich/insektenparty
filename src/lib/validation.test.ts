@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { err } from "@/i18n/errors";
 import {
+  validateCheckedBoxesUpdate,
   validateEmail,
   validateEventDate,
   validateEventField,
@@ -252,6 +253,18 @@ describe("validateGuestInput", () => {
     expect(guestError({ checkedBoxes: "x" })).toEqual(err("checkedBoxesInvalid"));
     expect(guestError({ checkedBoxes: [1] })).toEqual(err("checkedBoxesInvalid"));
     expect(guestError({ checkedBoxes: ["a", "b", "c", "d", "e", "f"] })).toEqual(err("checkedBoxesInvalid"));
+  });
+
+  it("validates a ticks-only change from the info dialog", () => {
+    const A = "11111111-1111-4111-8111-111111111111";
+    expect(validateCheckedBoxesUpdate({ checkedBoxes: [A, A] })).toEqual({ ok: true, value: [A] });
+    expect(validateCheckedBoxesUpdate({ checkedBoxes: [] })).toEqual({ ok: true, value: [] });
+    const invalid = { ok: false, error: err("checkedBoxesInvalid") };
+    // Unlike the guest form, the list is required here: nothing to change otherwise.
+    expect(validateCheckedBoxesUpdate({})).toEqual(invalid);
+    expect(validateCheckedBoxesUpdate(null)).toEqual(invalid);
+    expect(validateCheckedBoxesUpdate({ checkedBoxes: "x" })).toEqual(invalid);
+    expect(validateCheckedBoxesUpdate({ checkedBoxes: ["a", "b", "c", "d", "e", "f"] })).toEqual(invalid);
   });
 
   it("keeps the ticked guest checkboxes of a declined guest", () => {

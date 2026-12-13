@@ -199,6 +199,14 @@ const checkedBoxesSchema = z
   .optional()
   .transform((ids) => [...new Set(ids ?? [])]);
 
+// Ticks-only change from the info dialog (owner): the list is required.
+export function validateCheckedBoxesUpdate(body: unknown): FieldResult<string[]> {
+  if (typeof body !== "object" || body === null || !("checkedBoxes" in body)) {
+    return { ok: false, error: err("checkedBoxesInvalid") };
+  }
+  return toFieldResult(checkedBoxesSchema.safeParse(body.checkedBoxes));
+}
+
 const guestBaseSchema = z.object(
   {
     name: guestNameSchema,

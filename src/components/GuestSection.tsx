@@ -217,6 +217,28 @@ export function GuestSection({
     setModal(closedModal);
   }
 
+  // The owner ticks guest checkboxes straight in the info dialogs; guests
+  // change theirs through the edit form. Resolves to an error text or null.
+  async function saveCheckedBoxes(guestId: string, checkedBoxes: string[]): Promise<string | null> {
+    try {
+      const response = await fetch(`${apiBasePath}/${guestId}/checked-boxes`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ checkedBoxes }),
+      });
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as { error?: string } | null;
+        return payload?.error ?? t("checkboxSaveFailed");
+      }
+      const updated = (await response.json()) as GuestDto;
+      setGuests((current) => current.map((guest) => (guest.id === updated.id ? updated : guest)));
+      return null;
+    } catch {
+      return t("checkboxSaveFailed");
+    }
+  }
+  const canTickCheckboxes = isOwner && !readOnly;
+
   return (
     <>
       <GuestList
@@ -295,6 +317,7 @@ export function GuestSection({
           key={messageGuest.id}
           guest={messageGuest}
           guestCheckboxes={guestCheckboxes}
+          onSaveCheckedBoxes={canTickCheckboxes ? (checked) => saveCheckedBoxes(messageGuest.id, checked) : undefined}
           onCloseAction={() => setMessageGuest(null)}
         />
       ) : null}
@@ -312,6 +335,7 @@ export function GuestSection({
           key={declinedGuest.id}
           guest={declinedGuest}
           guestCheckboxes={guestCheckboxes}
+          onSaveCheckedBoxes={canTickCheckboxes ? (checked) => saveCheckedBoxes(declinedGuest.id, checked) : undefined}
           onCloseAction={() => setDeclinedGuest(null)}
         />
       ) : null}

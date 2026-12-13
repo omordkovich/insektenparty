@@ -9,12 +9,19 @@ type MessageDetailsDialogProps = {
   guest: GuestDto;
   /** The event's "Checkboxen für Gäste", shown with this guest's ticks. */
   guestCheckboxes?: GuestCheckbox[];
+  /** Owner only: tick the checkboxes straight here (see GuestCheckboxSummary). */
+  onSaveCheckedBoxes?: (checked: string[]) => Promise<string | null>;
   onCloseAction: () => void;
 };
 
 // Opened from the "Information" column: the guest's message (if any) and
 // the event's guest checkboxes.
-export function MessageDetailsDialog({ guest, guestCheckboxes = [], onCloseAction }: MessageDetailsDialogProps) {
+export function MessageDetailsDialog({
+  guest,
+  guestCheckboxes = [],
+  onSaveCheckedBoxes,
+  onCloseAction,
+}: MessageDetailsDialogProps) {
   const t = useTranslations("guest");
   const titleId = useId();
 
@@ -31,7 +38,7 @@ export function MessageDetailsDialog({ guest, guestCheckboxes = [], onCloseActio
         </>
       ) : null}
 
-      <GuestCheckboxSummary boxes={guestCheckboxes} checked={guest.checkedBoxes} />
+      <GuestCheckboxSummary boxes={guestCheckboxes} checked={guest.checkedBoxes} onSave={onSaveCheckedBoxes} />
     </Modal>
   );
 }

@@ -108,6 +108,21 @@ export async function updateGuest(
   });
 }
 
+// Only the ticked guest checkboxes (owner, info dialog); the rest of the
+// entry and the seat count stay as they are.
+export async function updateGuestCheckedBoxes(
+  eventId: string,
+  guestId: string,
+  checkedBoxes: string[],
+): Promise<GuestRow | undefined> {
+  const [row] = await getDb()
+    .update(guests)
+    .set({ checkedBoxes, updatedAt: new Date() })
+    .where(and(eq(guests.id, guestId), eq(guests.eventId, eventId)))
+    .returning();
+  return row;
+}
+
 export async function deleteGuest(
   eventId: string,
   guestId: string,
