@@ -8,6 +8,7 @@ import { COMPARISON_PATH } from "@/lib/comparison";
 import { AuthButtons } from "./AuthButtons";
 import { cardClass } from "./card";
 import { FaqSection } from "./FaqSection";
+import { HeroImageBeside } from "./HeroImageBeside";
 import { HowItWorks } from "./HowItWorks";
 import { JsonLd } from "./JsonLd";
 import { ReviewsBanner } from "./ReviewsBanner";
@@ -35,19 +36,25 @@ export async function LandingContent({ hero }: { hero?: ReactNode }) {
     <div className="w-full max-w-3xl space-y-8">
       <JsonLd data={siteStructuredData(locale)} />
       {hero ?? (
-        <section className="text-center">
-          <h1 className="font-display text-3xl leading-tight text-leaf-dark sm:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-4 text-xl font-bold text-tagline sm:text-2xl">
-            {t("tagline")}
-          </p>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-muted">
-            {t("intro")}
-          </p>
-          <div className="mt-6 flex justify-center">
-            <AuthButtons registerLabel={t("startFree")} />
-          </div>
+        <section className="text-center md:text-left">
+          <HeroImageBeside
+            src="https://res.cloudinary.com/d6sufegz/image/upload/v1797258511/girl_main.webp"
+            width={1750}
+            height={2048}
+          >
+            <h1 className="font-display text-3xl leading-tight text-leaf-dark sm:text-5xl">
+              {t("title")}
+            </h1>
+            <p className="mt-4 text-xl font-bold text-tagline sm:text-2xl">
+              {t("tagline")}
+            </p>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-muted md:mx-0 md:max-w-none">
+              {t("intro")}
+            </p>
+            <div className="mt-6 flex justify-center md:justify-start">
+              <AuthButtons registerLabel={t("startFree")} />
+            </div>
+          </HeroImageBeside>
         </section>
       )}
 
