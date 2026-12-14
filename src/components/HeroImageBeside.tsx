@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 // How far the picture reaches up into the header area (px, md and up).
 const OVERLAP = 170;
@@ -24,14 +24,17 @@ type HeroImageBesideProps = {
 // is positioned, so logo and buttons stay above it and clickable) and down
 // to the next section. CSS can't derive the picture's size from the text's
 // height, so the text block is measured.
-// Phones: below the buttons instead, the text keeps the full width.
+// Phones: below the buttons instead, as wide as the column.
 export function HeroImageBeside({ src, width, height, children }: HeroImageBesideProps) {
   const textRef = useRef<HTMLDivElement>(null);
   const [textHeight, setTextHeight] = useState(0);
 
-  useEffect(() => {
+  // Layout effect: measured once before the first paint (no pop-in), then
+  // kept up to date by the observer.
+  useLayoutEffect(() => {
     const element = textRef.current;
     if (!element) return;
+    setTextHeight(element.getBoundingClientRect().height);
     const observer = new ResizeObserver(([entry]) => setTextHeight(entry.contentRect.height));
     observer.observe(element);
     return () => observer.disconnect();
@@ -54,9 +57,9 @@ export function HeroImageBeside({ src, width, height, children }: HeroImageBesid
         width={width}
         height={height}
         preload
-        sizes="(min-width: 768px) 460px, 60vw"
+        sizes="(min-width: 768px) 460px, 100vw"
         style={style}
-        className={`pointer-events-none mx-auto mt-6 block h-auto w-3/5 max-w-xs select-none md:mx-0 md:mt-(--hero-overlap) md:mb-(--hero-overlap-below) md:h-(--hero-height) md:w-full md:max-w-none md:min-w-0 md:flex-1 md:object-contain md:object-left-bottom ${textHeight ? "" : "md:hidden"}`}
+        className={`pointer-events-none mx-auto mt-6 block h-auto w-full select-none md:mx-0 md:mt-(--hero-overlap) md:mb-(--hero-overlap-below) md:h-(--hero-height) md:w-full md:max-w-none md:min-w-0 md:flex-1 md:object-contain md:object-left-bottom ${textHeight ? "" : "md:hidden"}`}
       />
     </div>
   );
