@@ -7,6 +7,7 @@ import { LockIcon } from "@/components/EditIcons";
 import { MadeWithBadge } from "@/components/MadeWithBadge";
 import { ShareQrCode } from "@/components/ShareQrCode";
 import type { EventConfig } from "@/lib/event-config";
+import type { InvitationFacts } from "@/lib/invitation-text";
 import type { UnlockContext } from "@/lib/products";
 import { buildQrCode } from "@/lib/qr";
 import { buildEventShareUrl } from "@/lib/share";
@@ -78,6 +79,17 @@ export function Footer({
     ? contactFields
     : contactFields.filter((field) => field.value.trim() !== "");
   const shareUrl = buildEventShareUrl(slug);
+  const qr = buildQrCode(shareUrl);
+  const invitationFacts: InvitationFacts = {
+    title: config.title,
+    dateLabel: config.dateLabel,
+    timeLabel: config.timeLabel,
+    location: config.locationLabel,
+    contactName: config.contact.name,
+    url: shareUrl,
+    password: accessPassword,
+    dateMode: config.dateMode,
+  };
 
   return (
     <footer className="page-shell py-6">
@@ -116,7 +128,7 @@ export function Footer({
           extraAction={
             <>
               {/* Everyone gets the QR code (next to "share"). */}
-              <ShareQrCode qr={buildQrCode(shareUrl)} url={shareUrl} slug={slug} title={config.title} />
+              <ShareQrCode qr={qr} url={shareUrl} slug={slug} title={config.title} />
               {isOwner ? (
                 <>
                   {accessPassword ? (
@@ -126,15 +138,12 @@ export function Footer({
                     <InvitationTextButton
                       eventId={eventId}
                       className="bg-surface"
-                      facts={{
-                        title: config.title,
-                        dateLabel: config.dateLabel,
-                        timeLabel: config.timeLabel,
-                        location: config.locationLabel,
-                        contactName: config.contact.name,
-                        url: shareUrl,
-                        password: accessPassword,
-                        dateMode: config.dateMode,
+                      facts={invitationFacts}
+                      card={{
+                        qr,
+                        slug,
+                        leftSrc: config.assets.plantsLeft,
+                        rightSrc: config.assets.plantsRight,
                       }}
                     />
                   )}

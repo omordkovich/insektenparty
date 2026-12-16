@@ -4,18 +4,20 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { InvitationFacts } from "@/lib/invitation-text";
 import { Button } from "./Button";
-import { InvitationTextDialog } from "./InvitationTextDialog";
+import { InvitationCardDialog, type InvitationCardInput } from "./InvitationCardDialog";
 
 type InvitationTextButtonProps = {
   eventId: string;
   facts: InvitationFacts;
+  /** QR code and design graphics for the invitation as a picture. */
+  card: InvitationCardInput;
   /** Same background as the neighbouring share/copy buttons. */
   className?: string;
 };
 
 // Owner-only icon button next to "Link kopieren" that opens the
-// invitation text overlay.
-export function InvitationTextButton({ eventId, facts, className = "" }: InvitationTextButtonProps) {
+// invitation: sent as a message or as a picture.
+export function InvitationTextButton({ eventId, facts, card, className = "" }: InvitationTextButtonProps) {
   const t = useTranslations("event");
   const [dialogOpen, setDialogOpen] = useState(false);
 
@@ -26,13 +28,18 @@ export function InvitationTextButton({ eventId, facts, className = "" }: Invitat
         size="icon"
         className={className}
         onClick={() => setDialogOpen(true)}
-        aria-label={t("createInvitationText")}
-        title={t("invitationText")}
+        aria-label={t("invitationCardCreate")}
+        title={t("invitationCardCreate")}
       >
         <TextIcon />
       </Button>
       {dialogOpen ? (
-        <InvitationTextDialog eventId={eventId} facts={facts} onCloseAction={() => setDialogOpen(false)} />
+        <InvitationCardDialog
+          eventId={eventId}
+          facts={facts}
+          card={card}
+          onCloseAction={() => setDialogOpen(false)}
+        />
       ) : null}
     </>
   );

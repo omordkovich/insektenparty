@@ -16,11 +16,13 @@ import {
   wrapText,
   type QrCode,
 } from "@/lib/qr-svg";
+import { loadImage } from "@/lib/canvas-image";
 import { G_LOGO_VIEWBOX, SPINNER_G, SPINNER_SPIKES } from "@/lib/logo-spinner";
 import { buildShareText } from "@/lib/share";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
 import { ShareDialog } from "./ShareDialog";
+import { QrIcon } from "./QrIcon";
 import { ShareIcon } from "./ShareButtons";
 
 type ShareQrCodeProps = {
@@ -185,17 +187,6 @@ function QrSvg({ qr, className }: { qr: QrCode; className: string }) {
   );
 }
 
-function QrIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="2" />
-      <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="2" />
-      <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="2" />
-      <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  );
-}
-
 type PngOptions = {
   color: string;
   background: string;
@@ -257,14 +248,5 @@ async function renderPng(
 
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no blob"))), "image/png");
-  });
-}
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("image did not load"));
-    image.src = src;
   });
 }

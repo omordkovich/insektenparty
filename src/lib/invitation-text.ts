@@ -141,19 +141,34 @@ export type InvitationLine =
   | { kind: "editable"; key: WordingKey }
   | { kind: "fixed"; text: string };
 
+/** The labels around the event facts ("Wann", "Wo", "Passwort ..."). */
+export function factLabels(locale: Locale): { when: string; where: string; password: string } {
+  const { when, where, password } = LABELS[locale];
+  return { when, where, password };
+}
+
+/** The date of the event as written after "Wann:" - date and time, or a
+ *  hint when it follows or is being voted on (`votingLabel` replaces the
+ *  default hint, e.g. on the card, which has a code instead of a link). */
+export function whenText(
+  facts: Pick<InvitationFacts, "dateMode" | "dateLabel" | "timeLabel">,
+  locale: Locale,
+  votingLabel?: string,
+): string {
+  const labels = LABELS[locale];
+  if (facts.dateMode === "unknown") return labels.dateFollows;
+  if (facts.dateMode === "poll") return votingLabel ?? labels.voting;
+  return [facts.dateLabel, facts.timeLabel]
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .join(", ");
+}
+
 // The text's structure: editable wording around the fixed event facts.
 // Facts that are not filled in are left out entirely; the link never is.
 export function invitationLines(facts: InvitationFacts, locale: Locale): InvitationLine[] {
   const labels = LABELS[locale];
-  const when =
-    facts.dateMode === "unknown"
-      ? labels.dateFollows
-      : facts.dateMode === "poll"
-        ? labels.voting
-        : [facts.dateLabel, facts.timeLabel]
-            .map((part) => part.trim())
-            .filter(Boolean)
-            .join(", ");
+  const when = whenText(facts, locale);
 
   const fixed = (text: string): InvitationLine[] =>
     text.trim() ? [{ kind: "fixed", text: text.trim() }] : [];
@@ -184,6 +199,7 @@ export function buildInvitationText(facts: InvitationFacts, wording: InvitationW
 export function parseStoredWording(
   raw: string | null,
   defaults: InvitationWording = WORDING.de.invitation,
+  maxLength: Record<WordingKey, number> = WORDING_MAX_LENGTH,
 ): InvitationWording {
   if (!raw) return defaults;
   try {
@@ -192,7 +208,7 @@ export function parseStoredWording(
     const stored = parsed as Record<string, unknown>;
     // Cut to the limit: older or hand-edited entries may be longer.
     const pick = (key: WordingKey) =>
-      typeof stored[key] === "string" ? (stored[key] as string).slice(0, WORDING_MAX_LENGTH[key]) : defaults[key];
+      typeof stored[key] === "string" ? (stored[key] as string).slice(0, maxLength[key]) : defaults[key];
     return {
       greeting: pick("greeting"),
       intro: pick("intro"),

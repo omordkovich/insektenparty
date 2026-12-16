@@ -6,6 +6,7 @@ import {
   type InvitationFacts,
   parseStoredWording,
   WORDING_MAX_LENGTH,
+  whenText,
   wordingStorageKey,
 } from "@/lib/invitation-text";
 
@@ -210,5 +211,37 @@ describe("invitation text in English", () => {
   it("says the date follows", () => {
     const text = buildInvitationText({ ...facts, dateMode: "unknown" }, wordingDefaults("en").invitation, "en");
     expect(text).toContain("When: date to follow");
+  });
+});
+
+describe("parseStoredWording with other limits", () => {
+  it("cuts to the limits it is given", () => {
+    const limits = { greeting: 40, intro: 120, callToAction: 120, closing: 80 };
+    const wording = parseStoredWording(
+      JSON.stringify({ greeting: "x".repeat(100) }),
+      wordingDefaults("de").invitation,
+      limits,
+    );
+    expect(wording.greeting).toHaveLength(40);
+  });
+});
+
+describe("whenText", () => {
+  it("joins date and time of a fixed date", () => {
+    expect(whenText({ dateMode: "fixed", dateLabel: "12.07.2027", timeLabel: "18:00" }, "de")).toBe(
+      "12.07.2027, 18:00",
+    );
+  });
+
+  it("says the date follows", () => {
+    expect(whenText({ dateMode: "unknown", dateLabel: "", timeLabel: "" }, "de")).toBe("Termin folgt");
+  });
+
+  it("takes another voting label", () => {
+    expect(whenText({ dateMode: "poll", dateLabel: "", timeLabel: "" }, "de", "X")).toBe("X");
+  });
+
+  it("is empty for a fixed date without labels", () => {
+    expect(whenText({ dateMode: "fixed", dateLabel: "", timeLabel: "" }, "de")).toBe("");
   });
 });
