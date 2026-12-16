@@ -37,6 +37,15 @@ describe("parseStartIntent", () => {
     expect(parseStartIntent({ design: "foam" })).toEqual({ theme: "foam", paid: false });
   });
 
+  it("reads \"Ohne GASTZILLA-Hinweis\" only with a paid event", () => {
+    expect(parseStartIntent({ design: "foam", event: "paid", badge: "hidden" })).toEqual({
+      theme: "foam",
+      paid: true,
+      noBadge: true,
+    });
+    expect(parseStartIntent({ design: "foam", badge: "hidden" })).toEqual({ theme: "foam", paid: false });
+  });
+
   it("accepts colour designs", () => {
     expect(parseStartIntent({ design: "weiss" })).toEqual({ theme: "weiss", paid: false });
   });
@@ -52,6 +61,8 @@ describe("startHref", () => {
   it("points at the start page of the language", () => {
     expect(startHref({ theme: "foam", paid: false }, "de")).toBe("/?design=foam");
     expect(startHref({ theme: "foam", paid: true }, "en")).toBe("/en?design=foam&event=paid");
+    expect(startHref({ theme: "foam", paid: true, noBadge: true }, "de")).toBe("/?design=foam&event=paid&badge=hidden");
+    expect(startHref({ theme: "foam", paid: false, noBadge: true }, "de")).toBe("/?design=foam");
   });
 });
 
@@ -66,6 +77,11 @@ describe("saved start intent", () => {
     saveStartIntent(intent, 0);
     expect(readStartIntent(59 * MINUTE)).toEqual(intent);
     expect(readStartIntent(61 * MINUTE)).toBeNull();
+  });
+
+  it("keeps \"Ohne GASTZILLA-Hinweis\" over a login", () => {
+    saveStartIntent({ theme: "disco", paid: true, noBadge: true }, 0);
+    expect(readStartIntent(0)).toEqual({ theme: "disco", paid: true, noBadge: true });
   });
 
   it("is gone after clearing", () => {

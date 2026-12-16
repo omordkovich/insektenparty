@@ -77,6 +77,7 @@ export default async function EventPage({ params, searchParams }: EventPageProps
                 maxGuests: view.maxGuests,
                 guestCheckboxes: view.guestCheckboxes,
                 language: view.locale,
+                badgeHidden: view.badgeHidden,
                 unlock,
               }
             : undefined

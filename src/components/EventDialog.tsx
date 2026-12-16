@@ -60,6 +60,9 @@ type EventDialogProps = (
         maxGuests: number | null;
         guestCheckboxes: GuestCheckbox[];
         language: Locale;
+        /** "Ohne GASTZILLA-Hinweis" already bought: not offered with the
+         *  whole event in the design dialog. */
+        badgeHidden?: boolean;
       };
       /** The designs this event may use (all of them for a paid event). */
       unlockedThemes: ThemeKey[];
@@ -555,6 +558,7 @@ export function EventDialog(props: EventDialogProps) {
           // the design is sold (createFirst).
           eventId={mode === "settings" ? props.event.id : undefined}
           createFirst={createFirst}
+          badgeHidden={mode === "settings" ? props.event.badgeHidden === true : undefined}
           eventCredits={props.unlock.eventCredits}
           paymentMode={props.unlock.paymentMode}
           // Create: after paying for the design, the start page reopens this

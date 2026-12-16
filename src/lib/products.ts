@@ -7,7 +7,7 @@ import type { PaymentMode } from "@/lib/payments";
 export const PRODUCTS = {
   paid_event: { label: "Event freischalten", priceCents: 299 },
   theme: { label: "Design freischalten", priceCents: 99 },
-  no_badge: { label: "Ohne GASTZILLA-Hinweis", priceCents: 99 },
+  no_badge: { label: "Ohne „made with Gastzilla“-Logo", priceCents: 99 },
 } as const;
 
 export type ProductKey = keyof typeof PRODUCTS;

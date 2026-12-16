@@ -177,7 +177,7 @@
     "purchaseProductPaidEvent": "Дополнительное мероприятие",
     "purchaseProductEventUpgrade": "Разблокировка мероприятия",
     "purchaseProductTheme": "Дизайн",
-    "purchaseProductNoBadge": "Без пометки GASTZILLA",
+    "purchaseProductNoBadge": "Без логотипа «made with Gastzilla»",
     "purchaseStatusPaid": "оплачено",
     "purchaseStatusRefunded": "возвращено",
     "purchaseStatusWithdrawn": "Отказ от договора получен {date}",
@@ -277,7 +277,7 @@
     "createPrivacyNote": "Страницу мероприятия видят все, у кого есть ссылка-приглашение (при защите паролем - и пароль), - включая контактные данные, которые вы там укажете. Подробнее - в <privacy>политике конфиденциальности</privacy>.",
     "allDesigns": "Все дизайны",
     "unlockDesign": "Разблокировать дизайн",
-    "noBadge": "Без пометки GASTZILLA",
+    "noBadge": "Без логотипа «made with Gastzilla»",
     "lineUnlockedEvent": "Разблокированное мероприятие",
     "lineTotal": "Итого",
     "onlyThisDesign": "Только этот дизайн - {price}",
@@ -382,7 +382,7 @@
     "wordingGreeting": "Приветствие",
     "wordingIntro": "Вступление",
     "wordingEdit": "Изменить: {label}",
-    "removeBadge": "Убрать пометку GASTZILLA"
+    "removeBadge": "Убрать логотип «made with Gastzilla»"
   },
   "guest": {
     "dieGastelisteKonnteNicht": "Не удалось загрузить список гостей.",
@@ -525,7 +525,7 @@
     "productPaidEvent": "Дополнительное мероприятие",
     "productEventUpgrade": "Разблокировка мероприятия",
     "productTheme": "Разблокировка дизайна",
-    "productNoBadge": "Без пометки GASTZILLA",
+    "productNoBadge": "Без логотипа «made with Gastzilla»",
     "withdrawalSubject": "Ваш отказ от договора получен ({orderNumber})",
     "withdrawalIntro": "Мы получили ваш отказ от договора.",
     "withdrawalReceivedLine": "Получен: {date}",
@@ -933,7 +933,7 @@
       "paid_event": "ещё одно мероприятие",
       "event_upgrade": "ваше мероприятие",
       "theme": "дизайн",
-      "no_badge": "страница мероприятия без пометки GASTZILLA"
+      "no_badge": "страница мероприятия без логотипа «made with Gastzilla»"
     }
   },
   "planChoice": {
@@ -952,8 +952,8 @@
     "included": "Есть",
     "notIncluded": "Нет",
     "freeKept": "Если разблокировать сейчас, бесплатное мероприятие останется у вас на потом.",
-    "noBadgeOption": "Без пометки GASTZILLA (+{price})",
-    "noBadgeHint": "Внизу страницы мероприятия не будет логотипа «made with Gastzilla».",
+    "noBadgeOption": "Без логотипа «made with Gastzilla» (+{price})",
+    "noBadgeHint": "Он исчезнет внизу страницы мероприятия - для всех гостей.",
     "startFree": "Начать бесплатно",
     "buyPaid": "Разблокировать за {price}"
   }

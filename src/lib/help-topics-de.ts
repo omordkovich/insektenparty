@@ -93,7 +93,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "buy-extras",
     question: "Was kosten die Extras und wie bezahle ich?",
     answer: (locale) =>
-      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen und Termin bis 12 Monate im Voraus. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne GASTZILLA-Hinweis ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Kaufen kannst du sie direkt in GASTZILLA: beim Erstellen oder in den Einstellungen deines Events und auf den Design-Seiten.`,
+      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen und Termin bis 12 Monate im Voraus. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne „made with Gastzilla“-Logo ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Kaufen kannst du sie direkt in GASTZILLA: beim Erstellen oder in den Einstellungen deines Events und auf den Design-Seiten.`,
     inCatalog: true,
   },
   {
@@ -107,7 +107,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "refund",
     question: "Kann ich einen Kauf widerrufen oder erstattet bekommen?",
     answer:
-      "Alle Erweiterungen werden direkt nach der Zahlung freigeschaltet - ein weiteres Event wird sofort angelegt. Weil du beim Kauf zugestimmt hast, dass wir sofort freischalten, erlischt dein Widerrufsrecht damit in der Regel; Einzelheiten stehen in der Widerrufsbelehrung (Seite „Widerruf“ unten auf jeder Seite). Wir prüfen jeden Widerruf. Erstatten wir den Kaufpreis, entfernen wir die Erweiterung wieder: Ein gekauftes Event wird mit Gästeliste gelöscht, ein Premium-Design durch ein kostenloses Farbdesign ersetzt, und der GASTZILLA-Hinweis erscheint wieder. Einen Widerruf kannst du innerhalb von 14 Tagen nach dem Kauf unter „Mein Konto“ → „Meine Käufe“ → „Vertrag widerrufen“ erklären - dort findest du auch deine Rechnungen. Bei Fragen zu einem Kauf schreib uns an info@gastzilla.de.",
+      "Alle Erweiterungen werden direkt nach der Zahlung freigeschaltet - ein weiteres Event wird sofort angelegt. Weil du beim Kauf zugestimmt hast, dass wir sofort freischalten, erlischt dein Widerrufsrecht damit in der Regel; Einzelheiten stehen in der Widerrufsbelehrung (Seite „Widerruf“ unten auf jeder Seite). Wir prüfen jeden Widerruf. Erstatten wir den Kaufpreis, entfernen wir die Erweiterung wieder: Ein gekauftes Event wird mit Gästeliste gelöscht, ein Premium-Design durch ein kostenloses Farbdesign ersetzt, und das „made with Gastzilla“-Logo erscheint wieder. Einen Widerruf kannst du innerhalb von 14 Tagen nach dem Kauf unter „Mein Konto“ → „Meine Käufe“ → „Vertrag widerrufen“ erklären - dort findest du auch deine Rechnungen. Bei Fragen zu einem Kauf schreib uns an info@gastzilla.de.",
     inCatalog: false,
   },
   {

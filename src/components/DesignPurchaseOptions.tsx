@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { cardClass } from "@/components/card";
 import type { PaymentMode } from "@/lib/payments";
 import { formatPrice, PAID_EVENT_FEATURE_KEYS, paymentMethodsText, PRODUCTS, vatNoteKey } from "@/lib/products";
@@ -31,10 +31,17 @@ type TestState = { busy: boolean; done: "theme" | "event" | null; failed: boolea
 export function DesignPurchaseOptions({ theme, free, paymentMode }: DesignPurchaseOptionsProps) {
   const t = useTranslations("designs");
   const tDialog = useTranslations("eventDialog");
+  const tPlan = useTranslations("planChoice");
   const locale = useLocale();
   const loggedIn = useLoggedIn();
   const [authIntent, setAuthIntent] = useState<StartIntent | null>(null);
   const [test, setTest] = useState<TestState>({ busy: false, done: null, failed: false });
+  // "Ohne GASTZILLA-Hinweis" with the whole event (Stripe only): the price
+  // follows the tick, and the wish travels on to the purchase dialog.
+  const [noBadge, setNoBadge] = useState(false);
+  const noBadgeId = useId();
+  const offersNoBadge = paymentMode === "stripe";
+  const wholeEventCents = PRODUCTS.paid_event.priceCents + (offersNoBadge && noBadge ? PRODUCTS.no_badge.priceCents : 0);
 
   async function start(intent: StartIntent) {
     saveStartIntent(intent);
@@ -78,7 +85,7 @@ export function DesignPurchaseOptions({ theme, free, paymentMode }: DesignPurcha
     },
     {
       kind: "event" as const,
-      heading: t("wholeEvent", { price: formatPrice(PRODUCTS.paid_event.priceCents, locale) }),
+      heading: t("wholeEvent", { price: formatPrice(wholeEventCents, locale) }),
       hasPrice: true,
       body: (
         <>
@@ -89,9 +96,29 @@ export function DesignPurchaseOptions({ theme, free, paymentMode }: DesignPurcha
               <li key={key}>{tDialog(key)}</li>
             ))}
           </ul>
+          {offersNoBadge ? (
+            <div className="mt-3 flex items-start gap-2 text-left text-sm">
+              <input
+                id={noBadgeId}
+                type="checkbox"
+                checked={noBadge}
+                onChange={(event) => setNoBadge(event.target.checked)}
+                aria-describedby={`${noBadgeId}-hint`}
+                className="mt-0.5 h-5 w-5 shrink-0 rounded border-leaf/40"
+              />
+              <div>
+                <label htmlFor={noBadgeId} className="font-semibold">
+                  {tPlan("noBadgeOption", { price: formatPrice(PRODUCTS.no_badge.priceCents, locale) })}
+                </label>
+                <p id={`${noBadgeId}-hint`} className="text-xs text-muted">
+                  {tPlan("noBadgeHint")}
+                </p>
+              </div>
+            </div>
+          ) : null}
         </>
       ),
-      intent: { theme, paid: true },
+      intent: offersNoBadge && noBadge ? { theme, paid: true, noBadge: true as const } : { theme, paid: true },
     },
   ];
 

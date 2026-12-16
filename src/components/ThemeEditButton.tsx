@@ -18,6 +18,7 @@ type ThemeEditButtonProps = {
   maxGuests: number | null;
   guestCheckboxes: GuestCheckbox[];
   language: Locale;
+  badgeHidden: boolean;
   unlock: UnlockContext;
   className?: string;
 };
@@ -31,6 +32,7 @@ export function ThemeEditButton({
   maxGuests,
   guestCheckboxes,
   language,
+  badgeHidden,
   unlock,
   className = "",
 }: ThemeEditButtonProps) {
@@ -51,7 +53,7 @@ export function ThemeEditButton({
       {open ? (
         <EventDialog
           mode="settings"
-          event={{ id: eventId, theme, accessPassword, maxGuests, guestCheckboxes, language }}
+          event={{ id: eventId, theme, accessPassword, maxGuests, guestCheckboxes, language, badgeHidden }}
           unlockedThemes={unlockedThemes}
           unlock={unlock}
           onCloseAction={() => setOpen(false)}

@@ -192,7 +192,7 @@ export const purchases = pgTable("purchases", {
   refundedAt: timestamp("refunded_at", { withTimezone: true }),
   withdrawalRequestedAt: timestamp("withdrawal_requested_at", { withTimezone: true }),
   withdrawalReason: text("withdrawal_reason"),
-  // paid_event only: "Ohne GASTZILLA-Hinweis" bought with it (two items, one payment).
+  // paid_event / event_upgrade: "Ohne GASTZILLA-Hinweis" bought with it (two items, one payment).
   withNoBadge: boolean("with_no_badge").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });

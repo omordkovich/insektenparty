@@ -160,18 +160,28 @@ export async function isPurchaseCreditConsumed(purchaseId: string): Promise<bool
   return row !== undefined;
 }
 
-// "Ohne GASTZILLA-Hinweis" bought with a new paid event: hides the badge of
-// the event the purchase just created (found by its slug, the buyer's own)
-// and books it on the purchase, so a refund shows the badge again. False
-// when the event is gone or its badge is already hidden.
-export async function hidePurchasedEventBadge(purchaseId: string, buyerId: string, eventSlug: string): Promise<boolean> {
+// "Ohne GASTZILLA-Hinweis" bought with a whole event: hides the badge of the
+// event the purchase created (by its slug) or unlocked (by its id) - the
+// buyer's own only - and books it on the purchase, so a refund shows the
+// badge again. False when the event is gone or its badge is already hidden.
+export async function hidePurchasedEventBadge(
+  purchaseId: string,
+  buyerId: string,
+  target: { slug: string } | { eventId: string },
+): Promise<boolean> {
   return getDb().transaction(async (tx) => {
     await lockUserLedger(tx, buyerId);
     const at = new Date();
     const [hidden] = await tx
       .update(events)
       .set({ badgeHidden: true, updatedAt: at })
-      .where(and(eq(events.slug, eventSlug), eq(events.ownerId, buyerId), eq(events.badgeHidden, false)))
+      .where(
+        and(
+          "slug" in target ? eq(events.slug, target.slug) : eq(events.id, target.eventId),
+          eq(events.ownerId, buyerId),
+          eq(events.badgeHidden, false),
+        ),
+      )
       .returning({ id: events.id });
     if (!hidden) return false;
     await tx.insert(userEntitlements).values({

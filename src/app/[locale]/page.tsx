@@ -41,6 +41,7 @@ type HomeProps = LocaleParams & {
     // "Mit diesem Design starten" on a design page (src/lib/start-intent.ts).
     design?: string | string[];
     event?: string | string[];
+    badge?: string | string[];
     // Back from Stripe: the checkout session id or "abgebrochen".
     kauf?: string | string[];
     // "Meine Käufe" link of the purchase mails (AccountButton opens it).
@@ -51,7 +52,7 @@ type HomeProps = LocaleParams & {
 export default async function Home({ params, searchParams }: HomeProps) {
   await pageLocale(params);
   const t = await getTranslations("home");
-  const { link_expired, auth_error: authError, design, event, kauf, konto } = await searchParams;
+  const { link_expired, auth_error: authError, design, event, badge, kauf, konto } = await searchParams;
   const linkExpired: LinkExpiredKind | null =
     link_expired === "recovery" ? "recovery" : link_expired === "signup" ? "signup" : null;
 
@@ -72,13 +73,14 @@ export default async function Home({ params, searchParams }: HomeProps) {
   }
   // "Weiteres Event" was created with the payment: straight to it (outside
   // the try - redirect() throws on purpose).
-  if (checkoutResult?.status === "paid" && checkoutResult.eventSlug) {
-    redirect(`/event/${encodeURIComponent(checkoutResult.eventSlug)}?kauf=neu`);
+  const createdSlug = checkoutResult?.status === "paid" ? checkoutResult?.eventSlug : null;
+  if (createdSlug) {
+    redirect(`/event/${encodeURIComponent(createdSlug)}?kauf=neu`);
   }
 
   // While a payment is still being confirmed, the create dialog would only
   // ask to pay again: it is not opened from the URL then.
-  const startIntent = checkoutResult?.status === "pending" ? null : parseStartIntent({ design, event });
+  const startIntent = checkoutResult?.status === "pending" ? null : parseStartIntent({ design, event, badge });
 
   // Stage and deletion day of every event, worked out here on the server.
   const today = todayInBerlin();

@@ -177,7 +177,7 @@
     "purchaseProductPaidEvent": "Additional event",
     "purchaseProductEventUpgrade": "Unlock event",
     "purchaseProductTheme": "Design",
-    "purchaseProductNoBadge": "No GASTZILLA badge",
+    "purchaseProductNoBadge": "No “made with Gastzilla” logo",
     "purchaseStatusPaid": "paid",
     "purchaseStatusRefunded": "refunded",
     "purchaseStatusWithdrawn": "Withdrawal received on {date}",
@@ -277,7 +277,7 @@
     "createPrivacyNote": "The event page is visible to everyone who has the invitation link (with password protection: and the password) - including the contact details you enter there. More in the <privacy>privacy policy</privacy>.",
     "allDesigns": "All designs",
     "unlockDesign": "Unlock design",
-    "noBadge": "No GASTZILLA badge",
+    "noBadge": "No “made with Gastzilla” logo",
     "lineUnlockedEvent": "Unlocked event",
     "lineTotal": "Total",
     "onlyThisDesign": "Just this design - {price}",
@@ -382,7 +382,7 @@
     "wordingGreeting": "Greeting",
     "wordingIntro": "Introduction",
     "wordingEdit": "Edit {label}",
-    "removeBadge": "Remove the GASTZILLA badge"
+    "removeBadge": "Remove the “made with Gastzilla” logo"
   },
   "guest": {
     "dieGastelisteKonnteNicht": "The guest list couldn't be loaded.",
@@ -525,7 +525,7 @@
     "productPaidEvent": "Additional event",
     "productEventUpgrade": "Unlock event",
     "productTheme": "Unlock design",
-    "productNoBadge": "No GASTZILLA badge",
+    "productNoBadge": "No “made with Gastzilla” logo",
     "withdrawalSubject": "We have received your withdrawal ({orderNumber})",
     "withdrawalIntro": "We have received your withdrawal.",
     "withdrawalReceivedLine": "Received on: {date}",
@@ -933,7 +933,7 @@
       "paid_event": "Your additional event",
       "event_upgrade": "Your event",
       "theme": "The design",
-      "no_badge": "Your event page without the GASTZILLA badge"
+      "no_badge": "Your event page without the “made with Gastzilla” logo"
     }
   },
   "planChoice": {
@@ -952,8 +952,8 @@
     "included": "Included",
     "notIncluded": "Not included",
     "freeKept": "Unlock now and you keep your free event for later.",
-    "noBadgeOption": "Remove the GASTZILLA badge (+{price})",
-    "noBadgeHint": "Your event page goes without the “made with Gastzilla” logo at the bottom.",
+    "noBadgeOption": "Remove the “made with Gastzilla” logo (+{price})",
+    "noBadgeHint": "It no longer shows at the bottom of your event page, for any visitor.",
     "startFree": "Start for free",
     "buyPaid": "Unlock for {price}"
   }

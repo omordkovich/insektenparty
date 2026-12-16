@@ -335,7 +335,7 @@ describe("startCheckout - invoice", () => {
   it.each([
     ["paid_event", {}, "Weiteres Event"],
     ["event_upgrade", { eventId: EVENT_ID }, "Event freischalten - Sommerfest"],
-    ["no_badge", { eventId: EVENT_ID }, "Event-Seite ohne GASTZILLA-Hinweis - Sommerfest"],
+    ["no_badge", { eventId: EVENT_ID }, "Event-Seite ohne „made with Gastzilla“-Logo - Sommerfest"],
     ["theme", { theme: THEME }, `Design „${THEME_LABEL(THEME, "de")}“`],
   ] as const)("describes the %s invoice in German", async (product, extra, description) => {
     pricesList.mockResolvedValue({ data: [{ id: "price_1", unit_amount: CATALOG[product === "event_upgrade" ? "paid_event" : product].priceCents, currency: "eur" }] });
@@ -349,7 +349,7 @@ describe("startCheckout - invoice", () => {
     vi.mocked(getEventForNotification).mockRejectedValueOnce(new Error("db down"));
     expect(await startCheckout(USER, { ...base, product: "no_badge", eventId: EVENT_ID }, "de")).toMatchObject({ ok: true });
     expect(sessionsCreate.mock.calls[0][0].invoice_creation.invoice_data.description).toBe(
-      "Event-Seite ohne GASTZILLA-Hinweis",
+      "Event-Seite ohne „made with Gastzilla“-Logo",
     );
     warn.mockRestore();
   });
@@ -1496,8 +1496,27 @@ describe("paid event with \"Ohne GASTZILLA-Hinweis\" in one purchase", () => {
       { price: "price_1", quantity: 1, tax_rates: ["txr_de"] },
       { price: "price_nb", quantity: 1, tax_rates: ["txr_de"] },
     ]);
-    expect(params.invoice_creation.invoice_data.description).toContain("ohne GASTZILLA-Hinweis");
+    expect(params.invoice_creation.invoice_data.description).toContain("ohne „made with Gastzilla“-Logo");
     expect(repo.insertPendingPurchase).toHaveBeenCalledWith(expect.objectContaining({ product: "paid_event", withNoBadge: true }));
+  });
+
+  it("adds it to unlocking an existing event", async () => {
+    await startCheckout(USER, { ...base, product: "event_upgrade", eventId: EVENT_ID, noBadge: true }, "de");
+    expect(sessionsCreate.mock.calls[0][0].line_items.map((item: { price: string }) => item.price)).toEqual([
+      "price_1",
+      "price_nb",
+    ]);
+    expect(repo.insertPendingPurchase).toHaveBeenCalledWith(
+      expect.objectContaining({ product: "event_upgrade", eventId: EVENT_ID, withNoBadge: true }),
+    );
+  });
+
+  it("409 when the event's badge is already hidden", async () => {
+    vi.mocked(purchaseRepo.getEventBadgeHidden).mockResolvedValueOnce(true);
+    expect(
+      await startCheckout(USER, { ...base, product: "event_upgrade", eventId: EVENT_ID, noBadge: true }, "de"),
+    ).toEqual(fail(409, "alreadyUnlocked"));
+    expect(repo.insertPendingPurchase).not.toHaveBeenCalled();
   });
 
   it("buys only the event without the tick", async () => {
@@ -1508,9 +1527,9 @@ describe("paid event with \"Ohne GASTZILLA-Hinweis\" in one purchase", () => {
 
   it.each([
     [{ product: "theme", theme: THEME, noBadge: true }],
-    [{ product: "event_upgrade", eventId: EVENT_ID, noBadge: true }],
+    [{ product: "no_badge", eventId: EVENT_ID, noBadge: true }],
     [{ product: "paid_event", noBadge: "yes" }],
-  ])("400 for the add-on outside a new paid event: %j", async (body) => {
+  ])("400 for the add-on outside a whole event: %j", async (body) => {
     expect(await startCheckout(USER, { ...base, ...body }, "de")).toEqual(fail(400, "invalidRequest"));
     expect(repo.insertPendingPurchase).not.toHaveBeenCalled();
   });
@@ -1553,11 +1572,33 @@ describe("paid event with \"Ohne GASTZILLA-Hinweis\" in one purchase", () => {
         order.push("mail");
       });
       await fulfillCheckout(SESSION_ID);
-      expect(repo.hidePurchasedEventBadge).toHaveBeenCalledWith(PURCHASE_ID, "user-1", "mein-event-ab12");
+      expect(repo.hidePurchasedEventBadge).toHaveBeenCalledWith(PURCHASE_ID, "user-1", { slug: "mein-event-ab12" });
       expect(order).toEqual(["badge", "mail"]);
       const mail = vi.mocked(sendEmail).mock.calls[0][0];
-      expect(mail.text).toContain("No GASTZILLA badge");
+      expect(mail.text).toContain("No “made with Gastzilla” logo");
       expect(mail.text).toContain("3.98");
+    });
+
+    it("hides the badge of the unlocked event, also when the upgrade became a credit", async () => {
+      for (const fulfillment of ["unlocked", "credit"]) {
+        vi.mocked(repo.hidePurchasedEventBadge).mockClear();
+        vi.mocked(repo.fulfillPurchase).mockResolvedValue({
+          fulfilled: true,
+          purchase: combined({ product: "event_upgrade", eventId: EVENT_ID, fulfillment }),
+        });
+        await fulfillCheckout(SESSION_ID);
+        expect(createEventForOwner).not.toHaveBeenCalled();
+        expect(repo.hidePurchasedEventBadge).toHaveBeenCalledWith(PURCHASE_ID, "user-1", { eventId: EVENT_ID });
+      }
+    });
+
+    it("hides nothing when the purchase had no effect", async () => {
+      vi.mocked(repo.fulfillPurchase).mockResolvedValue({
+        fulfilled: true,
+        purchase: combined({ product: "event_upgrade", eventId: EVENT_ID, fulfillment: "no_effect" }),
+      });
+      await fulfillCheckout(SESSION_ID);
+      expect(repo.hidePurchasedEventBadge).not.toHaveBeenCalled();
     });
 
     it("checks the paid amount against the sum of both prices", async () => {

@@ -180,6 +180,6 @@ describe("products", () => {
   it("lists the catalog prices", () => {
     expect(PRODUCTS.paid_event).toEqual({ label: "Event freischalten", priceCents: 299 });
     expect(PRODUCTS.theme).toEqual({ label: "Design freischalten", priceCents: 99 });
-    expect(PRODUCTS.no_badge).toEqual({ label: "Ohne GASTZILLA-Hinweis", priceCents: 99 });
+    expect(PRODUCTS.no_badge).toEqual({ label: "Ohne „made with Gastzilla“-Logo", priceCents: 99 });
   });
 });

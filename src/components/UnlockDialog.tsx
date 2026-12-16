@@ -36,8 +36,8 @@ type UnlockDialogProps = (
       theme?: ThemeKey;
       /** Bought instead of the still unused free event: not "Weiteres Event". */
       insteadOfFree?: boolean;
-      /** Stripe without an unused credit: "Ohne GASTZILLA-Hinweis" is bought
-       *  along, as a second item of the same payment. */
+      /** "Ohne GASTZILLA-Hinweis" ticked before (plan choice): the tick
+       *  below starts set. */
       noBadge?: boolean;
     }
   | {
@@ -51,6 +51,9 @@ type UnlockDialogProps = (
        *  exists - a hint says so instead (an unused credit can still be
        *  spent). */
       createFirst?: boolean;
+      /** The event's badge is already hidden: "Ohne GASTZILLA-Hinweis" is
+       *  not offered with the whole event. */
+      badgeHidden?: boolean;
     }
   | {
       kind: "no_badge";
@@ -68,7 +71,7 @@ type UnlockDialogProps = (
 
 type PurchaseBody =
   | { product: "paid_event"; theme?: ThemeKey; noBadge?: true }
-  | { product: "event_upgrade"; eventId: string }
+  | { product: "event_upgrade"; eventId: string; noBadge?: true }
   | { product: "theme"; theme: ThemeKey }
   | { product: "no_badge"; eventId: string };
 
@@ -97,6 +100,7 @@ const TITLE_KEYS = {
 // opened from.
 export function UnlockDialog(props: UnlockDialogProps) {
   const t = useTranslations("eventDialog");
+  const tPlan = useTranslations("planChoice");
   const locale = useLocale();
   const PAID_EVENT_FEATURES = PAID_EVENT_FEATURE_KEYS.map((key) => t(key));
   const FAILED_ERROR = t("dasFreischaltenHatNicht");
@@ -111,6 +115,9 @@ export function UnlockDialog(props: UnlockDialogProps) {
   const [error, setError] = useState<string | null>(null);
   const [consentWaiver, setConsentWaiver] = useState(false);
   const [consentMinor, setConsentMinor] = useState(false);
+  // "Ohne GASTZILLA-Hinweis" bought along with the whole event.
+  const [addNoBadge, setAddNoBadge] = useState(props.kind === "credit" && props.noBadge === true);
+  const noBadgeId = useId();
   // The way whose payment page is being opened (its button says so).
   const [checkoutScope, setCheckoutScope] = useState<UnlockScope | null>(null);
   const consented = consentWaiver && consentMinor;
@@ -141,18 +148,24 @@ export function UnlockDialog(props: UnlockDialogProps) {
     body: eventId ? { product: "event_upgrade", eventId } : hasCredit ? null : { product: "paid_event" },
   });
 
-  // The new event with "Ohne GASTZILLA-Hinweis": only when it is paid now.
-  const addsNoBadge = props.kind === "credit" && props.noBadge === true && paymentMode === "stripe" && !hasCredit;
-  const creditWay: UnlockWay = addsNoBadge
-    ? {
-        ...wholeEvent(undefined),
-        priceCents: PRODUCTS.paid_event.priceCents + PRODUCTS.no_badge.priceCents,
-        body: { product: "paid_event", noBadge: true },
-      }
-    : wholeEvent(undefined);
+  // "Ohne GASTZILLA-Hinweis" can be added to a whole event paid now with
+  // Stripe (a new event or "Ganzes Event freischalten" in the design
+  // dialog), unless the event's badge is already hidden.
+  const offersNoBadge =
+    paymentMode === "stripe" &&
+    !hasCredit &&
+    (props.kind === "credit" || (props.kind === "theme" && props.badgeHidden !== true));
+  const addsNoBadge = offersNoBadge && addNoBadge;
+  const withAddOn = (way: UnlockWay): UnlockWay =>
+    addsNoBadge && way.body && (way.body.product === "paid_event" || way.body.product === "event_upgrade")
+      ? { ...way, priceCents: way.priceCents + PRODUCTS.no_badge.priceCents, body: { ...way.body, noBadge: true } }
+      : way;
+  const creditWay = withAddOn(wholeEvent(undefined));
+  const themeWholeEvent = withAddOn(wholeEvent(props.kind === "theme" ? props.eventId : undefined));
 
+  // The price in it follows the tick.
   const wholeEventHeading = t("ganzesEventFreischaltenPricecents", {
-    priceCents: formatPrice(PRODUCTS.paid_event.priceCents, locale),
+    priceCents: formatPrice(themeWholeEvent.priceCents, locale),
   });
   // Create dialog without a credit: no whole-event purchase, a hint instead.
   const createFirst = props.kind === "theme" && props.createFirst === true && !hasCredit;
@@ -171,7 +184,7 @@ export function UnlockDialog(props: UnlockDialogProps) {
                 usesCredit: false,
                 body: { product: "theme", theme: props.theme },
               },
-              ...(createFirst ? [] : [{ ...wholeEvent(props.eventId), heading: wholeEventHeading }]),
+              ...(createFirst ? [] : [{ ...themeWholeEvent, heading: wholeEventHeading }]),
             ]
           : [
               {
@@ -297,6 +310,29 @@ export function UnlockDialog(props: UnlockDialogProps) {
     return null;
   }
 
+  // "Ohne GASTZILLA-Hinweis" with the whole event: the price follows the tick.
+  const noBadgeField = offersNoBadge ? (
+    <div className="mt-3 flex items-start gap-2 text-left text-sm">
+      <input
+        id={noBadgeId}
+        type="checkbox"
+        checked={addNoBadge}
+        disabled={busy}
+        onChange={(event) => setAddNoBadge(event.target.checked)}
+        aria-describedby={`${noBadgeId}-hint`}
+        className="mt-0.5 h-5 w-5 shrink-0 rounded border-leaf/40"
+      />
+      <div>
+        <label htmlFor={noBadgeId} className="font-semibold">
+          {tPlan("noBadgeOption", { price: formatPrice(PRODUCTS.no_badge.priceCents, locale) })}
+        </label>
+        <p id={`${noBadgeId}-hint`} className="text-xs text-muted">
+          {tPlan("noBadgeHint")}
+        </p>
+      </div>
+    </div>
+  ) : null;
+
   // Stripe: the two required ticks and the legal texts, once per dialog.
   const consentFields = needsConsent ? (
     <div className="mt-4 space-y-2 text-left">
@@ -393,6 +429,7 @@ export function UnlockDialog(props: UnlockDialogProps) {
                   <p className="mt-1 text-xs text-muted">{t("furAlleDeineEvents")}</p>
                 )}
                 {way.usesCredit ? <p className="mt-1 text-xs text-muted">{creditNote}</p> : null}
+                {way.scope === "event" ? noBadgeField : null}
                 <div className="mt-3">
                   {renderAction(way, `${wayId}-${index}`)}
                   {consentHint(way, "mt-1 text-xs text-muted")}
@@ -425,6 +462,7 @@ export function UnlockDialog(props: UnlockDialogProps) {
               </ul>
             </>
           )}
+          {props.kind === "credit" ? noBadgeField : null}
           {addsNoBadge ? (
             <dl className="mt-4 space-y-1 text-sm">
               <div className="flex justify-between gap-4">

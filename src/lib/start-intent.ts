@@ -5,11 +5,22 @@ import { THEME_LABELS, type ThemeKey } from "@/lib/theme-presets";
 
 // "Mit diesem Design starten" on a design page: the start page opens the
 // create dialog with that design (and, for the whole-event card, as a paid
-// event). The wish travels in the URL (?design=<key>&event=paid) and in
+// event, optionally "Ohne GASTZILLA-Hinweis" with it). The wish travels in
+// the URL (?design=<key>&event=paid&badge=hidden) and in
 // localStorage, because a login in between (Google, e-mail confirmation)
 // lands on the start page without the URL parameters.
 
-export type StartIntent = { theme: ThemeKey; paid: boolean };
+export type StartIntent = {
+  theme: ThemeKey;
+  paid: boolean;
+  /** Paid event only: "Ohne GASTZILLA-Hinweis" ticked on the design page. */
+  noBadge?: true;
+};
+
+// The tick only counts with a paid event.
+function withNoBadge(theme: ThemeKey, paid: boolean, noBadge: boolean): StartIntent {
+  return paid && noBadge ? { theme, paid, noBadge: true } : { theme, paid };
+}
 
 const STORAGE_KEY = "gastzilla:start-intent";
 // Long enough for a sign-up with e-mail confirmation, short enough that an
@@ -24,14 +35,19 @@ function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
-export function parseStartIntent(params: { design?: string | string[]; event?: string | string[] }): StartIntent | null {
+export function parseStartIntent(params: {
+  design?: string | string[];
+  event?: string | string[];
+  badge?: string | string[];
+}): StartIntent | null {
   const theme = first(params.design);
   if (!isThemeKey(theme)) return null;
-  return { theme, paid: first(params.event) === "paid" };
+  return withNoBadge(theme, first(params.event) === "paid", first(params.badge) === "hidden");
 }
 
 export function startHref(intent: StartIntent, locale: Locale): string {
-  return `${localizedPath("/", locale)}?design=${intent.theme}${intent.paid ? "&event=paid" : ""}`;
+  const paid = intent.paid ? `&event=paid${intent.noBadge ? "&badge=hidden" : ""}` : "";
+  return `${localizedPath("/", locale)}?design=${intent.theme}${paid}`;
 }
 
 export function saveStartIntent(intent: StartIntent, now = Date.now()): void {
@@ -46,10 +62,10 @@ export function readStartIntent(now = Date.now()): StartIntent | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const stored = JSON.parse(raw) as { theme?: unknown; paid?: unknown; savedAt?: unknown };
+    const stored = JSON.parse(raw) as { theme?: unknown; paid?: unknown; noBadge?: unknown; savedAt?: unknown };
     if (!isThemeKey(stored.theme) || typeof stored.savedAt !== "number") return null;
     if (now - stored.savedAt > MAX_AGE_MS) return null;
-    return { theme: stored.theme, paid: stored.paid === true };
+    return withNoBadge(stored.theme, stored.paid === true, stored.noBadge === true);
   } catch {
     return null;
   }

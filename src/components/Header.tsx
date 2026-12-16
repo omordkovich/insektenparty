@@ -21,6 +21,8 @@ type HeaderProps = {
     maxGuests: number | null;
     guestCheckboxes: GuestCheckbox[];
     language: Locale;
+    /** "Ohne GASTZILLA-Hinweis" already bought: not offered again. */
+    badgeHidden: boolean;
     unlock: UnlockContext;
   };
   /** The event is over: no settings gear, whatever `themeEdit` says. */
@@ -55,6 +57,7 @@ export function Header({ config, logoHref, themeEdit, readOnly = false }: Header
             maxGuests={themeEdit.maxGuests}
             guestCheckboxes={themeEdit.guestCheckboxes}
             language={themeEdit.language}
+            badgeHidden={themeEdit.badgeHidden}
             unlock={themeEdit.unlock}
             className="absolute bottom-2 left-full ml-3"
           />

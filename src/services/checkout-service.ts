@@ -178,8 +178,11 @@ function invoiceDescription(
   withNoBadge = false,
 ): string {
   if (product === "theme") return `Design „${theme ? themeLabel(theme, "de") : productLabel(product, "de")}“`;
-  if (withNoBadge) return `${productLabel(product, "de")} + Event-Seite ohne GASTZILLA-Hinweis`;
-  const label = product === "no_badge" ? "Event-Seite ohne GASTZILLA-Hinweis" : productLabel(product, "de");
+  const label = withNoBadge
+    ? `${productLabel(product, "de")} + Event-Seite ohne „made with Gastzilla“-Logo`
+    : product === "no_badge"
+      ? "Event-Seite ohne „made with Gastzilla“-Logo"
+      : productLabel(product, "de");
   return eventTitle ? `${label} - ${eventTitle}` : label;
 }
 
@@ -213,6 +216,7 @@ async function checkTarget(
   product: PurchaseProduct,
   eventId: unknown,
   themeValue: unknown,
+  withNoBadge = false,
 ): Promise<Failure | Target> {
   // Optional design wish for the event created on payment: any theme (a
   // paid event includes every design).
@@ -241,6 +245,7 @@ async function checkTarget(
     if (event.plan === "paid") return failure(409, "alreadyUnlocked");
     const { eventCredits } = await getUserEntitlements(userId);
     if (eventCredits > 0) return failure(409, "useCreditFirst");
+    if (withNoBadge && (await getEventBadgeHidden(event.id))) return failure(409, "alreadyUnlocked");
   } else if (await getEventBadgeHidden(event.id)) {
     return failure(409, "alreadyUnlocked");
   }
@@ -250,8 +255,8 @@ async function checkTarget(
 // Starts a hosted Stripe Checkout. Body: { product, eventId?, theme?,
 // returnPath, consentWaiver: true, consentMinor: true, noBadge? } - theme is the
 // design bought, or for paid_event the design of the event created; noBadge
-// (paid_event only) adds "Ohne GASTZILLA-Hinweis" as a second item of the
-// same payment. Returns the url to
+// (a whole event: paid_event or event_upgrade) adds "Ohne GASTZILLA-Hinweis"
+// as a second item of the same payment. Returns the url to
 // send the buyer to. `origin` (of the request) is where Stripe sends the
 // buyer back to, if allowed (checkoutOrigin) - otherwise the site.
 export async function startCheckout(
@@ -266,7 +271,10 @@ export async function startCheckout(
   if (typeof returnPath === "string" && returnPath.length > MAX_RETURN_PATH_LENGTH) {
     return failure(400, "invalidRequest");
   }
-  if (noBadge !== undefined && (typeof noBadge !== "boolean" || (noBadge && product !== "paid_event"))) {
+  if (
+    noBadge !== undefined &&
+    (typeof noBadge !== "boolean" || (noBadge && product !== "paid_event" && product !== "event_upgrade"))
+  ) {
     return failure(400, "invalidRequest");
   }
   const withNoBadge = noBadge === true;
@@ -282,7 +290,7 @@ export async function startCheckout(
   if (!stripe) return failure(403, "purchasesUnavailable");
 
   const kind = product as PurchaseProduct;
-  const target = await checkTarget(user.id, kind, eventId, theme);
+  const target = await checkTarget(user.id, kind, eventId, theme, withNoBadge);
   if ("ok" in target) return target;
 
   let priceIds: (string | null)[];
@@ -496,24 +504,33 @@ async function createPurchasedEvent(purchase: PurchaseRecord, ownerId: string): 
   return null;
 }
 
-// "Ohne GASTZILLA-Hinweis" bought with the new event: hidden on the event
-// just created. A failure (no event created, or the database) is only
-// logged for a manual look - the payment is done and the event stays.
-async function hideBadgeOfCreatedEvent(
+// "Ohne GASTZILLA-Hinweis" bought with a whole event: hidden on the event
+// just created (paid_event) or on the event unlocked (event_upgrade - also
+// when the upgrade became a credit, e.g. the event was already paid). A
+// failure (no event, or the database) is only logged for a manual look -
+// the payment is done and the event stays.
+async function hideBadgeOfBoughtEvent(
   purchase: PurchaseRecord,
   ownerId: string,
   created: CreatedEvent | null,
 ): Promise<void> {
-  if (!created) {
-    console.error(`Purchase ${purchase.id}: no event was created, so its badge could not be hidden - needs a manual look`);
+  const target =
+    purchase.product === "event_upgrade" && purchase.eventId
+      ? { eventId: purchase.eventId }
+      : created
+        ? { slug: created.slug }
+        : null;
+  if (!target) {
+    console.error(`Purchase ${purchase.id}: no event to hide the badge of - needs a manual look`);
     return;
   }
+  const label = "slug" in target ? target.slug : target.eventId;
   try {
-    if (!(await hidePurchasedEventBadge(purchase.id, ownerId, created.slug))) {
-      console.error(`Purchase ${purchase.id}: the badge of event ${created.slug} was not hidden - needs a manual look`);
+    if (!(await hidePurchasedEventBadge(purchase.id, ownerId, target))) {
+      console.error(`Purchase ${purchase.id}: the badge of event ${label} was not hidden - needs a manual look`);
     }
   } catch (error) {
-    console.error(`Purchase ${purchase.id}: hiding the badge of event ${created.slug} failed - needs a manual look:`, error);
+    console.error(`Purchase ${purchase.id}: hiding the badge of event ${label} failed - needs a manual look:`, error);
   }
 }
 
@@ -584,8 +601,8 @@ async function fulfill(sessionId: string): Promise<boolean> {
     result.product === "paid_event" && result.fulfillment === "unlocked" && result.userId
       ? await createPurchasedEvent(result, result.userId)
       : null;
-  if (result.withNoBadge && result.fulfillment === "unlocked" && result.userId) {
-    await hideBadgeOfCreatedEvent(result, result.userId, created);
+  if (result.withNoBadge && result.fulfillment !== "no_effect" && result.userId) {
+    await hideBadgeOfBoughtEvent(result, result.userId, created);
   }
   try {
     // Marked without a mail, too, when there is nobody left to mail.
@@ -754,7 +771,7 @@ export type PurchaseItem = {
   paidAt: string;
   withdrawalRequestedAt: string | null;
   withdrawalReason: WithdrawalReason | null;
-  /** paid_event: "Ohne GASTZILLA-Hinweis" was bought with it. */
+  /** paid_event / event_upgrade: "Ohne GASTZILLA-Hinweis" was bought with it. */
   withNoBadge: boolean;
   canWithdraw: boolean;
 };

@@ -74,6 +74,8 @@ export function CreateEventButton({ entitlements, limitReached, paymentMode, sta
     if (startIntent) window.history.replaceState(null, "", window.location.pathname);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off start from the URL/storage
     setStart(intent);
+    // "Ohne GASTZILLA-Hinweis" ticked on the design page: preset here.
+    setBuyNoBadge(intent.noBadge === true);
     setView(startView(intent, entitlements, false) === "create" ? "create" : "unlock");
     // Only the wish present when the page loaded counts.
     // eslint-disable-next-line react-hooks/exhaustive-deps

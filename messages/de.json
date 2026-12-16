@@ -177,7 +177,7 @@
     "purchaseProductPaidEvent": "Weiteres Event",
     "purchaseProductEventUpgrade": "Event freischalten",
     "purchaseProductTheme": "Design",
-    "purchaseProductNoBadge": "Ohne GASTZILLA-Hinweis",
+    "purchaseProductNoBadge": "Ohne „made with Gastzilla“-Logo",
     "purchaseStatusPaid": "bezahlt",
     "purchaseStatusRefunded": "erstattet",
     "purchaseStatusWithdrawn": "Widerruf eingegangen am {date}",
@@ -277,7 +277,7 @@
     "createPrivacyNote": "Die Event-Seite ist für alle sichtbar, die den Einladungslink kennen (mit Passwortschutz: zusätzlich das Passwort) - auch die Kontaktangaben, die du dort einträgst. Mehr dazu in der <privacy>Datenschutzerklärung</privacy>.",
     "allDesigns": "Alle Designs",
     "unlockDesign": "Design freischalten",
-    "noBadge": "Ohne GASTZILLA-Hinweis",
+    "noBadge": "Ohne „made with Gastzilla“-Logo",
     "lineUnlockedEvent": "Freigeschaltetes Event",
     "lineTotal": "Gesamt",
     "onlyThisDesign": "Nur dieses Design - {price}",
@@ -382,7 +382,7 @@
     "wordingGreeting": "Anrede",
     "wordingIntro": "Einleitung",
     "wordingEdit": "{label} bearbeiten",
-    "removeBadge": "GASTZILLA-Hinweis entfernen"
+    "removeBadge": "„made with Gastzilla“-Logo entfernen"
   },
   "guest": {
     "dieGastelisteKonnteNicht": "Die Gästeliste konnte nicht geladen werden.",
@@ -525,7 +525,7 @@
     "productPaidEvent": "Weiteres Event",
     "productEventUpgrade": "Event freischalten",
     "productTheme": "Design freischalten",
-    "productNoBadge": "Ohne GASTZILLA-Hinweis",
+    "productNoBadge": "Ohne „made with Gastzilla“-Logo",
     "withdrawalSubject": "Dein Widerruf ist eingegangen ({orderNumber})",
     "withdrawalIntro": "Wir haben deinen Widerruf erhalten.",
     "withdrawalReceivedLine": "Eingegangen am: {date}",
@@ -933,7 +933,7 @@
       "paid_event": "Dein weiteres Event",
       "event_upgrade": "Dein Event",
       "theme": "Das Design",
-      "no_badge": "Die Event-Seite ohne GASTZILLA-Hinweis"
+      "no_badge": "Die Event-Seite ohne „made with Gastzilla“-Logo"
     }
   },
   "planChoice": {
@@ -952,8 +952,8 @@
     "included": "Enthalten",
     "notIncluded": "Nicht enthalten",
     "freeKept": "Schaltest du jetzt frei, bleibt dir dein kostenloses Event für später.",
-    "noBadgeOption": "Ohne GASTZILLA-Hinweis (+{price})",
-    "noBadgeHint": "Das Logo „made with Gastzilla“ unten auf deiner Event-Seite fällt weg.",
+    "noBadgeOption": "Ohne „made with Gastzilla“-Logo (+{price})",
+    "noBadgeHint": "Es erscheint dann nicht mehr unten auf deiner Event-Seite - für alle Besucher.",
     "startFree": "Kostenlos starten",
     "buyPaid": "Für {price} freischalten"
   }
