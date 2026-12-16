@@ -48,12 +48,17 @@ export const FAQ: FaqItem[] = [
   {
     question: "Muss ich den Einladungstext selbst schreiben?",
     answer:
-      "Nein. Tippe auf deiner Event-Seite auf „Einladung erstellen“: GASTZILLA setzt die Einladung mit Titel, Datum, Ort und Link schon zusammen. Anrede, Einleitung und Gruß änderst du nach Wunsch und schickst die Einladung dann als Nachricht - Text teilen oder kopieren - oder als Bild. Nach einer Terminabstimmung gibt es ebenso einen fertigen Text, der allen den festgelegten Termin mitteilt.",
+      "Nein. Tippe auf deiner Event-Seite auf „Einladung erstellen“: GASTZILLA setzt die Einladung mit Titel, Datum, Ort und Link schon zusammen. Anrede, Einleitung und Gruß änderst du nach Wunsch und schickst die Einladung dann als Nachricht - Text teilen, kopieren oder auf dem Handy direkt als SMS - oder als Bild. Nach einer Terminabstimmung gibt es ebenso einen fertigen Text, der allen den festgelegten Termin mitteilt.",
   },
   {
     question: "Kann ich die Einladung als Bild mit QR-Code verschicken?",
     answer:
       "Ja. Über „Einladung erstellen“ auf deiner Event-Seite wird deine Einladung auch zum Bild: eine Einladungskarte im Design deines Events, mit Titel, Termin, Ort und einem QR-Code statt des Links. Du teilst sie direkt per WhatsApp & Co. oder speicherst sie, zum Beispiel zum Ausdrucken. Gäste scannen den Code mit der Handykamera und landen sofort auf deiner Einladung. Den QR-Code allein gibt es für jedes Event über das QR-Symbol unten auf der Event-Seite.",
+  },
+  {
+    question: "Kann ich die Einladung per SMS verschicken?",
+    answer:
+      "Ja. Tippe auf deiner Event-Seite auf „Einladung erstellen“ und dann auf „Als SMS versenden“: Deine SMS-App öffnet sich mit dem fertigen Einladungstext samt Link. Du wählst die Gäste aus deinen Kontakten und schickst die SMS von deiner eigenen Nummer - GASTZILLA verschickt selbst keine SMS und sieht die Nummern deiner Gäste nicht. Den Knopf gibt es auf Handy, Tablet und Mac; am Windows- oder Linux-PC teilst oder kopierst du den Text stattdessen. So erreichst du auch Gäste, die kein WhatsApp haben, etwa Oma und Opa.",
   },
   {
     question: "Gibt es Werbung?",
@@ -106,12 +111,17 @@ const FAQ_EN: FaqItem[] = [
   {
     question: "Do I have to write the invitation myself?",
     answer:
-      "No. Tap “Create invitation” on your event page and GASTZILLA has it written for you, with the title, date, location and link already in. Change the greeting, opening line and sign-off if you like, then send it as a message - share or copy the text - or as a picture. After a date poll, there's a ready-made message announcing the chosen date too.",
+      "No. Tap “Create invitation” on your event page and GASTZILLA has it written for you, with the title, date, location and link already in. Change the greeting, opening line and sign-off if you like, then send it as a message - share it, copy it or, on your phone, send it straight as an SMS - or as a picture. After a date poll, there's a ready-made message announcing the chosen date too.",
   },
   {
     question: "Can I send the invitation as a picture with a QR code?",
     answer:
       "Yes. Hit “Create invitation” on your event page and you can send it as a picture too: an invitation card in your event's design, with the title, date, location and a QR code instead of the link. Share it straight to WhatsApp and the like, or save it - to print out, for example. Guests just point their phone camera at the code and they're on your invitation. Every event also has the QR code on its own - tap the QR icon at the bottom of the event page.",
+  },
+  {
+    question: "Can I send the invitation by text message (SMS)?",
+    answer:
+      "Yes. Tap “Create invitation” on your event page, then “Send by SMS”: your messages app opens with the invitation already written, link included. Pick your guests from your contacts and send it from your own number - GASTZILLA doesn't send any texts itself and never sees your guests' numbers. The button shows up on phones, tablets and Macs; on a Windows or Linux computer, share or copy the text instead. Handy for anyone who isn't on WhatsApp, like grandparents.",
   },
   {
     question: "Are there any ads?",
@@ -163,12 +173,17 @@ const FAQ_RU: FaqItem[] = [
   {
     question: "Нужно ли самому писать текст приглашения?",
     answer:
-      "Нет. Нажмите «Создать приглашение» на странице мероприятия - GASTZILLA уже подставит название, дату, место и ссылку. Приветствие, вступление и подпись можно поменять, а потом отправить приглашение сообщением (текст можно сразу отправить или скопировать) или картинкой. После голосования за дату тоже есть готовое сообщение с выбранной датой.",
+      "Нет. Нажмите «Создать приглашение» на странице мероприятия - GASTZILLA уже подставит название, дату, место и ссылку. Приветствие, вступление и подпись можно поменять, а потом отправить приглашение сообщением (текст можно сразу отправить, скопировать или с телефона отправить по SMS) или картинкой. После голосования за дату тоже есть готовое сообщение с выбранной датой.",
   },
   {
     question: "Можно ли отправить приглашение картинкой с QR-кодом?",
     answer:
       "Да. Нажмите «Создать приглашение» на странице мероприятия - и приглашение можно отправить картинкой: открытка в дизайне вашего мероприятия с названием, датой, местом и QR-кодом вместо ссылки. Её можно сразу отправить в WhatsApp и другие мессенджеры или сохранить, например чтобы распечатать. Гостю достаточно навести камеру телефона на код - и приглашение откроется. Сам QR-код есть у каждого мероприятия: значок QR внизу страницы мероприятия.",
+  },
+  {
+    question: "Можно ли отправить приглашение по SMS?",
+    answer:
+      "Да. Нажмите «Создать приглашение» на странице мероприятия, а затем «Отправить по SMS»: откроется приложение для сообщений с готовым текстом и ссылкой. Выберите гостей в контактах и отправьте SMS со своего номера - сам GASTZILLA сообщений не рассылает и номеров ваших гостей не видит. Кнопка есть на телефоне, планшете и Mac; на компьютере с Windows или Linux текст можно отправить другим способом или скопировать. Удобно для тех, у кого нет мессенджеров, - например, для бабушек и дедушек.",
   },
   {
     question: "Есть ли реклама?",
@@ -190,6 +205,8 @@ export const FAQ_IDS = [
   "who-sees-list",
   "password",
   "invitation-text",
+  "invitation-card",
+  "invitation-sms",
   "ads",
 ] as const;
 

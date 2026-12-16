@@ -86,7 +86,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Ein Link für den Klassenchat",
-        text: "Teile die Einladung per WhatsApp, Signal, Telegram oder E-Mail. Bei jeder Zu- oder Absage bekommst du eine Benachrichtigung per E-Mail.",
+        text: "Teile die Einladung per WhatsApp, SMS, Signal, Telegram oder E-Mail. Bei jeder Zu- oder Absage bekommst du eine Benachrichtigung per E-Mail.",
       },
     ],
     invitationText: [
@@ -120,7 +120,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ja, alle, die den Einladungslink haben, also die eingeladenen Familien. Suchmaschinen finden deine Event-Seite nicht. Teile den Link deshalb nur mit den Eltern, die du einladen möchtest, oder schütze die Seite zusätzlich mit einem Passwort.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "kids-playdate",
@@ -274,7 +274,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Ein Link für alle Familien",
-        text: "Teilt den Link per WhatsApp, Signal, Telegram oder E-Mail - oder druckt die Einladung als Karte mit QR-Code für den Elternbrief oder den Aushang.",
+        text: "Teilt den Link per WhatsApp, SMS, Signal, Telegram oder E-Mail - oder druckt die Einladung als Karte mit QR-Code für den Elternbrief oder den Aushang.",
       },
       {
         title: "Zeitfenster im Blick",
@@ -342,7 +342,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Ein Link für den ganzen Jahrgang",
-        text: "Teilt den Link per WhatsApp, Signal, Telegram oder E-Mail, an Mitschüler, Familien und Lehrkräfte.",
+        text: "Teilt den Link per WhatsApp, SMS, Signal, Telegram oder E-Mail, an Mitschüler, Familien und Lehrkräfte.",
       },
     ],
     invitationText: [
@@ -376,7 +376,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Alle, die den Link haben, also euer Jahrgang und alle, an die ihr ihn weiterschickt. Suchmaschinen finden die Seite nicht. Wollt ihr die Liste enger halten, schützt sie mit einem Passwort.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "birthday",
@@ -470,7 +470,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Ein Link für alle",
-        text: "Verschicke die Einladung per WhatsApp, Signal, Telegram oder E-Mail, an die Familie genauso wie an Freunde und Kollegen.",
+        text: "Verschicke die Einladung per WhatsApp, SMS, Signal, Telegram oder E-Mail, an die Familie genauso wie an Freunde und Kollegen.",
       },
     ],
     invitationText: [
@@ -504,7 +504,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Alle, die den Einladungslink haben. Suchmaschinen finden eure Event-Seite nicht. Teile den Link deshalb nur mit den Gästen, die du einladen möchtest, oder schütze die Seite zusätzlich mit einem Passwort.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "bachelor-party",
@@ -658,7 +658,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Einfach für alle Generationen",
-        text: "Ein Link per WhatsApp, Signal, Telegram oder E-Mail genügt, auch Großeltern und Paten brauchen keine App und kein Konto.",
+        text: "Ein Link per WhatsApp, SMS, Signal, Telegram oder E-Mail genügt, auch Großeltern und Paten brauchen keine App und kein Konto.",
       },
     ],
     invitationText: [
@@ -692,7 +692,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ja. GASTZILLA ist für jedes Fest gedacht. Titel, Begrüßungstext und Design wählst du selbst.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "funeral",
@@ -736,7 +736,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Kann man per WhatsApp zur Trauerfeier einladen?",
         answer:
-          "Ja, das ist heute üblich, gerade wenn wenig Zeit bleibt. Mit GASTZILLA verschickst du einen Link per WhatsApp, E-Mail oder Nachricht; dort stehen Ort und Zeit, und die Rückmeldungen kommen gesammelt an. Angehörige ohne Smartphone erreichst du natürlich weiterhin am besten persönlich.",
+          "Ja, das ist heute üblich, gerade wenn wenig Zeit bleibt. Mit GASTZILLA verschickst du einen Link per WhatsApp, SMS oder E-Mail; dort stehen Ort und Zeit, und die Rückmeldungen kommen gesammelt an. Angehörige ohne Smartphone erreichst du natürlich weiterhin am besten persönlich.",
       },
       {
         question: "Wen lädt man zur Beerdigung und zum Trauerkaffee ein?",
@@ -754,7 +754,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Nur wer den Link hat, und wenn du ein Passwort setzt, nur wer auch das Passwort kennt. Suchmaschinen finden die Seite nicht. Für einen ruhigen Rahmen eignet sich ein schlichtes, dezentes Farbdesign.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "company-party",
@@ -848,7 +848,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Ein Link für alle Kanäle",
-        text: "Teile die Einladung per WhatsApp, Signal, Telegram oder E-Mail, an Nachbarn, Freunde und Familie gleichzeitig.",
+        text: "Teile die Einladung per WhatsApp, SMS, Signal, Telegram oder E-Mail, an Nachbarn, Freunde und Familie gleichzeitig.",
       },
     ],
     invitationText: [
@@ -877,7 +877,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Ja. Wenn sich etwas ändert, andere Uhrzeit, ein Gast mehr, ein anderes Mitbringsel oder doch eine Absage, passen sie ihren Eintrag einfach an. Du bekommst dazu eine E-Mail.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "carnival-party",
@@ -1025,7 +1025,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Ein Link für die ganze Clique",
-        text: "Teile die Einladung per WhatsApp, Signal, Telegram oder E-Mail. Bei jeder Zu- oder Absage bekommst du eine E-Mail.",
+        text: "Teile die Einladung per WhatsApp, SMS, Signal, Telegram oder E-Mail. Bei jeder Zu- oder Absage bekommst du eine E-Mail.",
       },
     ],
     invitationText: [
@@ -1054,7 +1054,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Für Grusel-Stimmung sorgt ein dunkles Farbdesign, kostenlos. Wer mehr will, wählt eines der kostenpflichtigen Premium-Designs.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "advent-party",
@@ -1084,7 +1084,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Für Nachbarn, Verein oder Freunde",
-        text: "Ein Link per WhatsApp, Signal, Telegram oder E-Mail genügt, für die Hausgemeinschaft genauso wie für den Verein oder den Freundeskreis.",
+        text: "Ein Link per WhatsApp, SMS, Signal, Telegram oder E-Mail genügt, für die Hausgemeinschaft genauso wie für den Verein oder den Freundeskreis.",
       },
     ],
     invitationText: [
@@ -1113,7 +1113,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Etwa drei bis vier Wochen vorher. In der Adventszeit sind die Wochenenden schnell voll.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "family-celebration",
@@ -1203,7 +1203,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Kurzfristig einladen",
-        text: "Die Einladungsseite steht in wenigen Minuten. Teile den Link per WhatsApp, Signal, Telegram oder E-Mail, auch wenige Tage vor Silvester.",
+        text: "Die Einladungsseite steht in wenigen Minuten. Teile den Link per WhatsApp, SMS, Signal, Telegram oder E-Mail, auch wenige Tage vor Silvester.",
       },
     ],
     invitationText: [
@@ -1237,7 +1237,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Gäste geben an, bis wann sie bleiben, und können eine Nachricht hinterlassen, etwa, ob sie einen Schlafplatz brauchen.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "theme-party",
@@ -1322,7 +1322,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Ein Link für den ganzen Verein",
-        text: "Teile die Anmeldung per WhatsApp, Signal, Telegram oder E-Mail. Bei jeder neuen Anmeldung bekommst du eine E-Mail.",
+        text: "Teile die Anmeldung per WhatsApp, SMS, Signal, Telegram oder E-Mail. Bei jeder neuen Anmeldung bekommst du eine E-Mail.",
       },
     ],
     invitationText: [
@@ -1356,7 +1356,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Schlage zwei bis vier mögliche Termine vor und lass die Gruppe per Link abstimmen. So siehst du, wann die meisten mitfahren können, und buchst Bus und Unterkunft für den beliebtesten Termin.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "culture-outing",

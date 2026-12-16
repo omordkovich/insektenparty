@@ -19,6 +19,13 @@ export function buildShareText(title: string, locale: Locale): string {
   return SHARE_TEXT[locale](title);
 }
 
+// Opens the device's SMS app with the message filled in; the host picks
+// the recipients there and sends from their own number. "sms:?&body=" is
+// the variant both iOS and Android understand.
+export function buildSmsHref(body: string): string {
+  return `sms:?&body=${encodeURIComponent(body)}`;
+}
+
 export type ShareLink = {
   id: string;
   label: string;
@@ -49,8 +56,7 @@ export function buildShareLinks({ url, title, locale }: { url: string; title: st
       href: `mailto:?subject=${t}&body=${encodeURIComponent(`${text}\n\n${url}`)}`,
       newTab: false,
     },
-    // "sms:?&body=" is the variant both iOS and Android understand.
-    { id: "sms", label: "SMS", href: `sms:?&body=${encodeURIComponent(`${text} ${url}`)}`, newTab: false },
+    { id: "sms", label: "SMS", href: buildSmsHref(`${text} ${url}`), newTab: false },
     { id: "facebook", label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}`, newTab: true },
     { id: "x", label: "X", href: `https://x.com/intent/post?text=${t}&url=${u}`, newTab: true },
     {
@@ -97,7 +103,7 @@ export function buildMessageShareLinks({
       href: `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`,
       newTab: false,
     },
-    { id: "sms", label: "SMS", href: `sms:?&body=${encodeURIComponent(text)}`, newTab: false },
+    { id: "sms", label: "SMS", href: buildSmsHref(text), newTab: false },
   ];
 }
 

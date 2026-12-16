@@ -47,7 +47,7 @@ export const COMPARISON_EN: Comparison = {
         "your invitation should look the part, not like a poll - with its own invitation page in a matching design: colour designs are free, premium designs are a paid extra",
         "guests should add plus-ones, their arrival time or what they're bringing",
         "you want to ask your own questions that fit the occasion - dietary needs, somewhere to stay, kids coming along (up to five yes/no questions; guests tick them themselves)",
-        "some guests aren't in your group chat - they only need the link, no account and no app",
+        "some guests aren't in your group chat - the invitation goes out just as easily by SMS or email, and they only need the link, no account and no app",
         "you want to agree on the date first (two to four suggestions) and have the votes turn straight into the guest list",
         "you'd rather not write the invitation yourself - title, date, place and link are filled in, you just tweak the greeting and sign-off",
         "you'd like to send the invitation as a picture or print it - an invitation card in a matching design, with a QR code instead of the link",

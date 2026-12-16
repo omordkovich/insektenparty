@@ -46,7 +46,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
       },
       {
         title: "Одна ссылка для чата класса",
-        text: "Отправьте приглашение через WhatsApp, Signal, Telegram или e-mail. О каждом ответе вы получаете письмо.",
+        text: "Отправьте приглашение через WhatsApp, SMS, Signal, Telegram или e-mail. О каждом ответе вы получаете письмо.",
       },
     ],
     invitationText: [
@@ -234,7 +234,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
       },
       {
         title: "Одна ссылка для всех семей",
-        text: "Отправьте ссылку через WhatsApp, Signal, Telegram или e-mail - или распечатайте приглашение-открытку с QR-кодом для объявления или записки родителям.",
+        text: "Отправьте ссылку через WhatsApp, SMS, Signal, Telegram или e-mail - или распечатайте приглашение-открытку с QR-кодом для объявления или записки родителям.",
       },
       {
         title: "Кто когда придёт",
@@ -302,7 +302,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
       },
       {
         title: "Одна ссылка для всего выпуска",
-        text: "Отправьте ссылку через WhatsApp, Signal, Telegram или e-mail, одноклассникам, семьям и учителям.",
+        text: "Отправьте ссылку через WhatsApp, SMS, Signal, Telegram или e-mail, одноклассникам, семьям и учителям.",
       },
     ],
     invitationText: [
@@ -336,7 +336,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
           "Все, у кого есть ссылка, ваш выпуск и все, кому её переслали. Поисковики страницу не находят. Чтобы ограничить круг, защитите список паролем.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "birthday",
@@ -430,7 +430,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
       },
       {
         title: "Одна ссылка для всех гостей",
-        text: "Отправьте приглашение через WhatsApp, Signal, Telegram или e-mail, родным, друзьям и коллегам.",
+        text: "Отправьте приглашение через WhatsApp, SMS, Signal, Telegram или e-mail, родным, друзьям и коллегам.",
       },
     ],
     invitationText: [
@@ -464,7 +464,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
           "Все, у кого есть ссылка-приглашение. Поисковики вашу страницу не находят. Отправляйте ссылку только приглашённым гостям, или дополнительно защитите страницу паролем.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "bachelor-party",
@@ -618,7 +618,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
       },
       {
         title: "Просто для всех поколений",
-        text: "Достаточно одной ссылки через WhatsApp, Signal, Telegram или e-mail, бабушкам, дедушкам и крёстным тоже не нужны ни приложение, ни аккаунт.",
+        text: "Достаточно одной ссылки через WhatsApp, SMS, Signal, Telegram или e-mail, бабушкам, дедушкам и крёстным тоже не нужны ни приложение, ни аккаунт.",
       },
     ],
     invitationText: [
@@ -652,7 +652,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
           "Да. Гости указывают время прихода, так вы видите, кто придёт на обряд, а кто только на праздник после него.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "funeral",
@@ -809,7 +809,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
       },
       {
         title: "Одна ссылка для любого чата",
-        text: "Отправьте приглашение через WhatsApp, Signal, Telegram или e-mail, каждый ответит по одной ссылке.",
+        text: "Отправьте приглашение через WhatsApp, SMS, Signal, Telegram или e-mail, каждый ответит по одной ссылке.",
       },
     ],
     invitationText: [
@@ -838,7 +838,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
           "Да. Гости могут изменить свою запись, пока мероприятие не прошло, например, добавить спутника или изменить, что принесут. О каждом изменении вы получаете письмо.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "carnival-party",
@@ -992,7 +992,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
       },
       {
         title: "Одна ссылка для всей компании",
-        text: "Отправьте приглашение через WhatsApp, Signal, Telegram или e-mail. О каждом ответе вы получаете письмо.",
+        text: "Отправьте приглашение через WhatsApp, SMS, Signal, Telegram или e-mail. О каждом ответе вы получаете письмо.",
       },
     ],
     invitationText: [
@@ -1026,7 +1026,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
           "Тёмный цветной дизайн бесплатно создаёт жуткое настроение. Хотите большего? Выберите один из платных премиум-дизайнов для Хэллоуина: пластилиновые монстры, ночное кладбище или детский вариант.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "advent-party",
@@ -1056,7 +1056,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
       },
       {
         title: "Для соседей, клубов и друзей",
-        text: "Одна ссылка через WhatsApp, Signal, Telegram или e-mail, каждый отвечает сам.",
+        text: "Одна ссылка через WhatsApp, SMS, Signal, Telegram или e-mail, каждый отвечает сам.",
       },
     ],
     invitationText: [
@@ -1085,7 +1085,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
           "Да. Одну ссылку можно отправить всем соседям или членам клуба: каждый сам отвечает и пишет, что принесёт к общему столу.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "family-celebration",
@@ -1294,7 +1294,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
       },
       {
         title: "Одна ссылка для всего клуба",
-        text: "Отправьте ссылку через WhatsApp, Signal, Telegram или e-mail, каждый записывается сам.",
+        text: "Отправьте ссылку через WhatsApp, SMS, Signal, Telegram или e-mail, каждый записывается сам.",
       },
     ],
     invitationText: [
@@ -1328,7 +1328,7 @@ export const OCCASIONS_RU: OccasionContent[] = [
           "Предложите от двух до четырёх вариантов: участники голосуют по ссылке, а вам остаётся одним кликом выбрать победителя. Голосование за дату - платная опция.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "culture-outing",

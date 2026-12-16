@@ -113,13 +113,14 @@ export async function renderInvitationCard(options: CardRenderOptions): Promise<
   context.fillRect(0, 0, CARD.width, CARD.height);
 
   // The side graphics whole, anchored at the bottom corners like on the
-  // event page: as tall as the card allows, each at most half its width.
+  // event page and always reaching the top: they may overlap in the middle,
+  // behind the box, rather than leave the top of the card empty.
   for (const [image, side] of [
     [left, "left"],
     [right, "right"],
   ] as const) {
     if (!image?.naturalWidth || !image.naturalHeight) continue;
-    const scale = Math.min(CARD.height / image.naturalHeight, CARD.width / 2 / image.naturalWidth);
+    const scale = CARD.height / image.naturalHeight;
     const width = image.naturalWidth * scale;
     const height = image.naturalHeight * scale;
     context.drawImage(image, side === "left" ? 0 : CARD.width - width, CARD.height - height, width, height);

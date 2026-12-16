@@ -10,7 +10,7 @@
 - **Kein "Made with GASTZILLA"** auf dem Bild.
 - **QR-Code kleiner:** 320 px (mindestens 240 px) statt 420/300.
 - Hinweis ohne das Beispiel "Liebe Oma,".
-- **Bild wie die Event-Seite:** Hintergrund-Verlauf des Designs (`--bg-top/-mid/-bottom`), die Randgrafiken **komplett** unten links und rechts (je höchstens halbe Kartenbreite), darüber der Text in einem halbdurchsichtigen Kasten wie die Containerflächen des Designs (`--surface`, Rand `--leaf` 20 %, `--shadow`, runde Ecken). Keine Aussparung und kein Abschneiden der Grafiken mehr.
+- **Bild wie die Event-Seite:** Hintergrund-Verlauf des Designs (`--bg-top/-mid/-bottom`), die Randgrafiken **komplett** unten links und rechts, immer in voller Kartenhöhe (sie dürfen sich in der Mitte hinter dem Kasten überlappen, damit oben nichts leer bleibt), darüber der Text in einem halbdurchsichtigen Kasten wie die Containerflächen des Designs (`--surface`, Rand `--leaf` 20 %, `--shadow`, runde Ecken). Keine Aussparung und kein Abschneiden der Grafiken mehr.
 
 ## Warum
 Neben dem reinen Einladungstext soll der Gastgeber eine kleine Einladungskarte als Bild verschicken (oder ausdrucken) können: im Look des Event-Designs, mit dessen Randgrafiken links und rechts (wie auf der Event-Seite) und einem QR-Code statt des Links. Damit lassen sich auch individuelle Einladungen machen - an eine einzelne Person ("Liebe Oma,") oder an eine ganze Gruppe. Im QR-Spec (2026-12-16-qr-code-share-design.md) war das als "Später" vorgemerkt.

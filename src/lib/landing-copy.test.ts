@@ -39,4 +39,18 @@ describe.each(LOCALES)("start page copy in %s", (locale) => {
     }
     expect(faq.question).toMatch(/Fragen|questions|вопросы/);
   });
+
+  it("has a stable id for every FAQ question (the help chat keys topics by them)", () => {
+    expect(faqEntries(locale)).toHaveLength(FAQ_IDS.length);
+  });
+
+  // SMS button in the invitation dialog (2026-12-16): the host's own SMS
+  // app opens with the text filled in - GASTZILLA sends nothing itself.
+  it("mentions sending the invitation by SMS on the start page, in the FAQ and in the features", () => {
+    const faq = faqEntries(locale)[FAQ_IDS.indexOf("invitation-sms")];
+    expect(faq?.question).toMatch(/SMS/);
+    expect(faq?.answer).toMatch(/SMS/);
+    expect(home.benefitShareText).toMatch(/SMS/);
+    expect(JSON.stringify(siteStructuredData(locale))).toMatch(/SMS/);
+  });
 });

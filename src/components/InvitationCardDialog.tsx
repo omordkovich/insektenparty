@@ -14,9 +14,10 @@ import {
 import { renderInvitationCard } from "@/lib/invitation-card-render";
 import { buildInvitationText, type InvitationFacts } from "@/lib/invitation-text";
 import { QR_BLOB_REVOKE_MS, qrColors, qrShareMethod, type QrCode } from "@/lib/qr-svg";
-import { buildShareText, copyToClipboard } from "@/lib/share";
+import { buildShareText, buildSmsHref, copyToClipboard } from "@/lib/share";
+import { useCanSendSms } from "@/lib/use-can-send-sms";
 import { useStoredWording } from "@/lib/use-stored-wording";
-import { Button } from "./Button";
+import { Button, buttonClassName } from "./Button";
 import { MessageShareDialog } from "./MessageShareDialog";
 import { Modal } from "./Modal";
 import { QrIcon } from "./QrIcon";
@@ -66,6 +67,7 @@ export function InvitationCardDialog({ eventId, facts, card, onCloseAction }: In
   const [showPassword, setShowPassword] = useState(true);
   const shown: InvitationFacts = { ...facts, password: showPassword ? facts.password : null };
   const text = buildInvitationText(shown, wording, locale);
+  const canSendSms = useCanSendSms();
 
   const [preview, setPreview] = useState<string | null>(null);
   const [failed, setFailed] = useState<"save" | "share" | null>(null);
@@ -308,6 +310,13 @@ export function InvitationCardDialog({ eventId, facts, card, onCloseAction }: In
           <Button variant="outline" onClick={handleCopyText}>
             {copyState === "copied" ? t("kopiert") : t("copyText")}
           </Button>
+          {/* The SMS app with the text filled in; the host picks the guests
+              there and sends from their own number. */}
+          {canSendSms ? (
+            <a href={buildSmsHref(text)} className={`${buttonClassName("outline")} sm:col-span-2`}>
+              {t("invitationSendSms")}
+            </a>
+          ) : null}
           <Button variant="outline" onClick={handleShareImage} disabled={busy} aria-busy={busy}>
             {t("invitationShareImage")}
           </Button>

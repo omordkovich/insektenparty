@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildEventShareUrl, buildMessageShareLinks, buildShareLinks, buildShareText } from "@/lib/share";
+import {
+  buildEventShareUrl,
+  buildMessageShareLinks,
+  buildShareLinks,
+  buildShareText,
+  buildSmsHref,
+} from "@/lib/share";
 
 describe("buildEventShareUrl", () => {
   it("appends the event path to the share base URL", () => {
@@ -97,6 +103,26 @@ describe("buildMessageShareLinks", () => {
     const params = new URL(href("telegram")).searchParams;
     expect(params.get("url")).toBe(url);
     expect(params.get("text")).toBe("Hallo zusammen,\nSommerfest\nBis bald!");
+  });
+});
+
+describe("buildSmsHref", () => {
+  it("opens the SMS app with the whole message, line breaks included", () => {
+    const text = "Hallo zusammen,\nSommerfest & Grillen\nhttps://gastzilla.de/event/abc123";
+    const href = buildSmsHref(text);
+    expect(href.startsWith("sms:?&body=")).toBe(true);
+    expect(decodeURIComponent(href.slice("sms:?&body=".length))).toBe(text);
+  });
+
+  it("is the link both share dialogs use for SMS", () => {
+    const url = "https://gastzilla.de/event/abc123";
+    const text = `Sommerfest\n${url}`;
+    const message = buildMessageShareLinks({ text, url, subject: "Einladung", locale: "de" });
+    expect(message.find((link) => link.id === "sms")?.href).toBe(buildSmsHref(text));
+    const page = buildShareLinks({ url, title: "Sommerfest", locale: "de" });
+    expect(page.find((link) => link.id === "sms")?.href).toBe(
+      buildSmsHref(`${buildShareText("Sommerfest", "de")} ${url}`),
+    );
   });
 });
 

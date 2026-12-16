@@ -44,7 +44,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "One link for the class chat",
-        text: "Share the invitation via WhatsApp, Signal, Telegram or email. You get an email for every yes or no.",
+        text: "Share the invitation via WhatsApp, SMS, Signal, Telegram or email. You get an email for every yes or no.",
       },
     ],
     invitationText: [
@@ -78,7 +78,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "Yes, everyone with the invitation link, so the families you invited. Search engines can't find your event page. Only share the link with the parents you want to invite, or protect the page with a password as well.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "kids-playdate",
@@ -232,7 +232,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "One link for every family",
-        text: "Share the link via WhatsApp, Signal, Telegram or email - or print the invitation as a card with a QR code for the letter home or the noticeboard.",
+        text: "Share the link via WhatsApp, SMS, Signal, Telegram or email - or print the invitation as a card with a QR code for the letter home or the noticeboard.",
       },
       {
         title: "Time slots in view",
@@ -300,7 +300,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "One link for the whole year group",
-        text: "Share the link via WhatsApp, Signal, Telegram or email, with classmates, families and teachers.",
+        text: "Share the link via WhatsApp, SMS, Signal, Telegram or email, with classmates, families and teachers.",
       },
     ],
     invitationText: [
@@ -334,7 +334,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "Everyone with the link, your year group and anyone they forward it to. Search engines can't find the page. To keep the list tighter, protect it with a password.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "birthday",
@@ -428,7 +428,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "One link for every guest",
-        text: "Send the invitation via WhatsApp, Signal, Telegram or email, to family as well as friends and colleagues.",
+        text: "Send the invitation via WhatsApp, SMS, Signal, Telegram or email, to family as well as friends and colleagues.",
       },
     ],
     invitationText: [
@@ -462,7 +462,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "Everyone with the invitation link. Search engines can't find your event page. Only share the link with the guests you're inviting, or protect the page with a password as well.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "bachelor-party",
@@ -616,7 +616,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Easy for every generation",
-        text: "One link via WhatsApp, Signal, Telegram or email is all it takes: grandparents and godparents need no app and no account either.",
+        text: "One link via WhatsApp, SMS, Signal, Telegram or email is all it takes: grandparents and godparents need no app and no account either.",
       },
     ],
     invitationText: [
@@ -650,7 +650,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "Yes. GASTZILLA is made for any celebration. You choose the title, greeting and design yourself.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "funeral",
@@ -806,7 +806,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "One link for every channel",
-        text: "Share the invitation via WhatsApp, Signal, Telegram or email, with neighbours, friends and family at once.",
+        text: "Share the invitation via WhatsApp, SMS, Signal, Telegram or email, with neighbours, friends and family at once.",
       },
     ],
     invitationText: [
@@ -835,7 +835,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "Yes. If something changes, a different time, an extra guest, something else to bring or a no after all, they simply update their entry. You get an email about it.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "carnival-party",
@@ -983,7 +983,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "One link for the whole crew",
-        text: "Share the invitation via WhatsApp, Signal, Telegram or email. You get an email for every yes or no.",
+        text: "Share the invitation via WhatsApp, SMS, Signal, Telegram or email. You get an email for every yes or no.",
       },
     ],
     invitationText: [
@@ -1012,7 +1012,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "A dark colour design creates a spooky mood, for free. If you want more, choose one of the paid premium designs.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "advent-party",
@@ -1042,7 +1042,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "For neighbours, clubs or friends",
-        text: "One link via WhatsApp, Signal, Telegram or email is all it takes, for your building as well as your club or circle of friends.",
+        text: "One link via WhatsApp, SMS, Signal, Telegram or email is all it takes, for your building as well as your club or circle of friends.",
       },
     ],
     invitationText: [
@@ -1070,7 +1070,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
         answer: "About three to four weeks before. Weekends in Advent fill up quickly.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "family-celebration",
@@ -1160,7 +1160,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "Invite at short notice",
-        text: "The invitation page is ready in minutes. Share the link via WhatsApp, Signal, Telegram or email, even a few days before New Year's Eve.",
+        text: "The invitation page is ready in minutes. Share the link via WhatsApp, SMS, Signal, Telegram or email, even a few days before New Year's Eve.",
       },
     ],
     invitationText: [
@@ -1194,7 +1194,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "Guests say how long they're staying and can leave a message, whether they need somewhere to sleep, for example.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "theme-party",
@@ -1278,7 +1278,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "One link for the whole club",
-        text: "Share the sign-up via WhatsApp, Signal, Telegram or email. You get an email for every new sign-up.",
+        text: "Share the sign-up via WhatsApp, SMS, Signal, Telegram or email. You get an email for every new sign-up.",
       },
     ],
     invitationText: [
@@ -1311,7 +1311,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "Suggest two to four possible dates and let the group vote via the link. You'll see when most people can come, and book the coach and accommodation for the favourite.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "culture-outing",

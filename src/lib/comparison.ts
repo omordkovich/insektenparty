@@ -83,7 +83,7 @@ const COMPARISON_DE: Comparison = {
         "deine Einladung zum Anlass passen soll, statt nach Umfrage auszusehen - mit eigener Einladungsseite im passenden Design: Farbdesigns kostenlos, dazu kostenpflichtige Premium-Designs",
         "Gäste Begleitpersonen, Ankunftszeit oder Mitbringsel angeben sollen",
         "du deinen Gästen eigene Fragen stellen willst, passend zum Anlass - etwa nach Essenswunsch, Übernachtung oder Kindern (bis zu fünf Ja/Nein-Fragen, Gäste haken selbst an)",
-        "auch Gäste außerhalb deiner Chatgruppe dabei sind - sie brauchen nur den Link, kein Konto und keine App",
+        "auch Gäste außerhalb deiner Chatgruppe dabei sind - die Einladung geht genauso per SMS oder E-Mail, und sie brauchen nur den Link, kein Konto und keine App",
         "erst der Termin abgestimmt werden soll (zwei bis vier Vorschläge) und die Stimmen danach direkt zur Gästeliste werden",
         "du die Einladung nicht selbst schreiben willst - Titel, Datum, Ort und Link sind schon drin, Anrede und Gruß passt du an",
         "du die Einladung auch als Bild verschicken oder ausdrucken möchtest - als Einladungskarte im passenden Design, mit QR-Code statt Link",
