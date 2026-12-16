@@ -5,8 +5,10 @@ import { EditableField } from "@/components/EditableField";
 import { InvitationTextButton } from "@/components/InvitationTextButton";
 import { LockIcon } from "@/components/EditIcons";
 import { MadeWithBadge } from "@/components/MadeWithBadge";
+import { ShareQrCode } from "@/components/ShareQrCode";
 import type { EventConfig } from "@/lib/event-config";
 import type { UnlockContext } from "@/lib/products";
+import { buildQrCode } from "@/lib/qr";
 import { buildEventShareUrl } from "@/lib/share";
 import type { EventFieldKey } from "@/lib/validation";
 
@@ -75,6 +77,7 @@ export function Footer({
   const visibleFields = canEdit
     ? contactFields
     : contactFields.filter((field) => field.value.trim() !== "");
+  const shareUrl = buildEventShareUrl(slug);
 
   return (
     <footer className="page-shell py-6">
@@ -107,33 +110,37 @@ export function Footer({
           </p>
         ) : null}
         <MadeWithBadge
-          share={{ url: buildEventShareUrl(slug), title: config.title }}
+          share={{ url: shareUrl, title: config.title }}
           hidden={badgeHidden}
           removeButton={removeBadge ? <BadgeRemoveButton eventId={eventId} unlock={removeBadge} /> : undefined}
           extraAction={
-            isOwner ? (
-              <>
-                {accessPassword ? (
-                  <CopyPasswordButton password={accessPassword} className="bg-surface" />
-                ) : null}
-                {readOnly ? null : (
-                <InvitationTextButton
-                  eventId={eventId}
-                  className="bg-surface"
-                  facts={{
-                    title: config.title,
-                    dateLabel: config.dateLabel,
-                    timeLabel: config.timeLabel,
-                    location: config.locationLabel,
-                    contactName: config.contact.name,
-                    url: buildEventShareUrl(slug),
-                    password: accessPassword,
-                    dateMode: config.dateMode,
-                  }}
-                />
-                )}
-              </>
-            ) : null
+            <>
+              {/* Everyone gets the QR code (next to "share"). */}
+              <ShareQrCode qr={buildQrCode(shareUrl)} url={shareUrl} slug={slug} title={config.title} />
+              {isOwner ? (
+                <>
+                  {accessPassword ? (
+                    <CopyPasswordButton password={accessPassword} className="bg-surface" />
+                  ) : null}
+                  {readOnly ? null : (
+                    <InvitationTextButton
+                      eventId={eventId}
+                      className="bg-surface"
+                      facts={{
+                        title: config.title,
+                        dateLabel: config.dateLabel,
+                        timeLabel: config.timeLabel,
+                        location: config.locationLabel,
+                        contactName: config.contact.name,
+                        url: shareUrl,
+                        password: accessPassword,
+                        dateMode: config.dateMode,
+                      }}
+                    />
+                  )}
+                </>
+              ) : null}
+            </>
           }
         />
       </div>

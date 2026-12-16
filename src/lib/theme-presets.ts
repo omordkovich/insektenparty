@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { EventConfig } from "@/lib/event-config";
-import { SPINNER_G, SPINNER_SPIKES } from "@/lib/logo-spinner";
+import { G_LOGO_VIEWBOX, SPINNER_G, SPINNER_SPIKES } from "@/lib/logo-spinner";
 
 export type ThemeKey =
   | "natur"
@@ -293,7 +293,6 @@ const COLOR_DESIGN_COLORS: Record<ColorDesign, readonly [string, string]> = {
   gelb: ["#422006", "#fde047"],
 };
 
-const G_LOGO_VIEWBOX = "-53 20 359 359";
 // Tile version: the same G with a margin on a rounded square.
 const G_TILE_VIEWBOX = "-107 -34 467 467";
 const G_LOGO_PATHS = [SPINNER_G, ...SPINNER_SPIKES].map((d) => `<path d="${d}"/>`).join("");

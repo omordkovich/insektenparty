@@ -8,6 +8,10 @@ import { LOGO_PATH } from "@/lib/logo";
 /** viewBox around the G and its spikes, with room for the spikes' pop. */
 export const SPINNER_VIEWBOX = "-20 10 300 370";
 
+/** Square viewBox tight around the G and its spikes (the design logos in
+ *  theme-presets, the middle of the QR code). */
+export const G_LOGO_VIEWBOX = "-53 20 359 359";
+
 const SUBPATHS = LOGO_PATH.split(/(?=M )/).map((part) => part.trim());
 
 function subpath(start: string): string {
