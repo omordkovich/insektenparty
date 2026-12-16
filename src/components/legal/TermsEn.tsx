@@ -31,7 +31,9 @@ export function TermsEn() {
         <p>
           Every account receives one free event, once. It needs a fixed date no
           more than three months after the event is created. If the free event
-          is deleted or expires, there is no new one.
+          is deleted or expires, there is no new one. This also applies if you
+          delete your account and create a new one with the same email address
+          within a year.
         </p>
         <p>
           In addition, we offer paid extensions, in particular further events,

@@ -10,7 +10,7 @@ import { isEventPlan, type EventPlan } from "@/lib/event-plan";
 import { FREE_EVENT_FEATURE } from "@/lib/features";
 import type { LifecycleMail } from "@/lib/lifecycle-mails";
 import { slugKeyOf } from "@/lib/slug";
-import { findOldestUnusedCreditId, lockUserLedger } from "@/repositories/entitlement-repository";
+import { findOldestUnusedCreditId, findUnusedPurchaseCreditId, lockUserLedger } from "@/repositories/entitlement-repository";
 
 export type EventRow = typeof events.$inferSelect;
 
@@ -295,8 +295,9 @@ export async function getEventSchedule(
 }
 
 // Creates the event and uses up its quota in one transaction: the free
-// event gets its ledger row, a paid event consumes the oldest unused credit.
-// The per-owner advisory lock serialises concurrent creations, so the quota
+// event gets its ledger row, a paid event consumes the oldest unused credit
+// - or, created right after a payment, exactly the credit that purchase
+// granted ("no_quota" when it is gone). The per-owner advisory lock serialises concurrent creations, so the quota
 // re-checked here can't be used twice. "no_quota" = nothing left by now.
 export async function createEvent(input: {
   ownerId: string;
@@ -310,6 +311,7 @@ export async function createEvent(input: {
   plan: EventPlan;
   language: Locale;
   guestCheckboxes: GuestCheckbox[];
+  creditPurchaseId?: string;
 }): Promise<{ id: string; slug: string } | "no_quota"> {
   return getDb().transaction(async (tx) => {
     await lockUserLedger(tx, input.ownerId);
@@ -323,7 +325,9 @@ export async function createEvent(input: {
         .limit(1);
       if (used) return "no_quota";
     } else {
-      creditId = await findOldestUnusedCreditId(tx, input.ownerId);
+      creditId = input.creditPurchaseId
+        ? await findUnusedPurchaseCreditId(tx, input.ownerId, input.creditPurchaseId)
+        : await findOldestUnusedCreditId(tx, input.ownerId);
       if (!creditId) return "no_quota";
     }
 

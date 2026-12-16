@@ -102,6 +102,7 @@
     "alleDeineEvents": "all your events",
     "alleGastelistenUndEintrage": "all guest lists and your guests' entries",
     "alleFreigeschaltetenDesignsUnd": "all unlocked designs and event credits",
+    "freeEventStaysUsed": "Deleting your account doesn't give you your free event back: if you've already used it, a new account with the same email address won't get another one for a year.",
     "dasKannNichtRuckgangig": "This can't be undone. The invitation links will stop working.",
     "abbrechen": "Cancel",
     "etwasIstSchiefgelaufenBitte": "Something went wrong. Please try again.",
@@ -265,6 +266,9 @@
     "mitVorhandenemEventGuthaben": "Unlock with an existing event credit",
     "duHastEinEvent": "You have one event credit - it will be used.",
     "deleteEventQuestion": "Do you really want to delete “{title}” and its whole guest list?",
+    "deleteEventDataGone": "Everything saved for it - guest list, poll and settings - will be deleted for good.",
+    "deleteEventFreeUsed": "It still counts as your free event, so you won't get another free one.",
+    "deleteEventPaidUsed": "The unlock belongs to this event only and can't be moved to another one.",
     "fixedDateHint": "Time is optional. Only use “until date” for events spanning several days; on a single day, an end time earlier than the start means the event runs past midnight.",
     "lossGuests": "the guest list with {count, plural, one {# entry} other {# entries}}",
     "lossVotes": "{count, plural, one {# vote} other {# votes}} of the date poll",
@@ -274,6 +278,8 @@
     "allDesigns": "All designs",
     "unlockDesign": "Unlock design",
     "noBadge": "No GASTZILLA badge",
+    "lineUnlockedEvent": "Unlocked event",
+    "lineTotal": "Total",
     "onlyThisDesign": "Just this design - {price}",
     "unlocking": "Unlocking ...",
     "namePlaceholder": "e.g. Birthday party 2026",
@@ -929,5 +935,26 @@
       "theme": "The design",
       "no_badge": "Your event page without the GASTZILLA badge"
     }
+  },
+  "planChoice": {
+    "title": "Free or unlocked?",
+    "intro": "Your first event is free, with a few features limited. Here's what an unlocked event adds.",
+    "colFeature": "Feature",
+    "colFree": "Free",
+    "colPaid": "Unlocked",
+    "rowBasics": "Guest list, invitation text, password protection and guest checkboxes",
+    "rowColorDesigns": "Colour designs",
+    "rowPremiumDesigns": "Premium designs",
+    "rowPoll": "Let guests vote on the date",
+    "rowOpenDate": "Leave the date open",
+    "rowDateWindow": "How far ahead the date can be",
+    "dateWindowValue": "up to {months} months",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "freeKept": "Unlock now and you keep your free event for later.",
+    "noBadgeOption": "Remove the GASTZILLA badge (+{price})",
+    "noBadgeHint": "Your event page goes without the “made with Gastzilla” logo at the bottom.",
+    "startFree": "Start for free",
+    "buyPaid": "Unlock for {price}"
   }
 }

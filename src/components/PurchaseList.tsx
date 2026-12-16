@@ -187,6 +187,7 @@ function PurchaseRow({
       </div>
       <p className="break-words">
         {t(PURCHASE_PRODUCT_KEYS[purchase.product])}
+        {purchase.withNoBadge ? ` + ${t(PURCHASE_PRODUCT_KEYS.no_badge)}` : null}
         {target ? <span className="text-foreground/70">{` - ${target}`}</span> : null}
       </p>
       <p ref={statusRef} tabIndex={-1} className="text-sm text-foreground/60">

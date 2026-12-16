@@ -519,7 +519,13 @@ export function PrivacyEn() {
           <li>
             <strong>Unlocked extensions and use of the free event:</strong>{" "}
             until your account is deleted, even if the related event was
-            deleted earlier.
+            deleted earlier. If you have used your free event, we keep a hash
+            (SHA-256) of your email address and the time of deletion when you
+            delete your account - not the address itself. This way a new
+            account with the same address does not get another free event
+            (Art. 6(1)(f) GDPR; our legitimate interest is protecting the free
+            offer from repeated use). We delete this record one year after
+            your account was deleted.
           </li>
           <li>
             <strong>Events, guest entries and date polls:</strong> until the

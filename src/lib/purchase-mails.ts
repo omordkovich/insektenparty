@@ -29,8 +29,10 @@ export function orderNumberOf(purchaseId: string): string {
   return purchaseId.replace(/-/g, "").slice(0, 8).toUpperCase();
 }
 
-export function productLabel(product: PurchaseProduct, locale: Locale): string {
-  return serverTranslator(locale, "mail")(PRODUCT_KEYS[product]);
+// With "Ohne GASTZILLA-Hinweis" bought along: both items, joined by "+".
+export function productLabel(product: PurchaseProduct, locale: Locale, withNoBadge = false): string {
+  const t = serverTranslator(locale, "mail");
+  return withNoBadge ? `${t(PRODUCT_KEYS[product])} + ${t(PRODUCT_KEYS.no_badge)}` : t(PRODUCT_KEYS[product]);
 }
 
 function formatDate(date: Date, locale: Locale, withTime = false): string {
@@ -173,6 +175,7 @@ export function buildPurchaseAdminMail(input: {
   product: PurchaseProduct;
   amountCents: number | null;
   paymentIntentId: string | null;
+  withNoBadge?: boolean;
   currency?: string | null;
   expectedCents?: number;
   reason?: WithdrawalReason | null;
@@ -184,7 +187,7 @@ export function buildPurchaseAdminMail(input: {
   const details = [
     `Bestellnummer: ${orderNumberOf(input.purchaseId)}`,
     `Kauf-ID: ${input.purchaseId}`,
-    `Produkt: ${productLabel(input.product, "de")}`,
+    `Produkt: ${productLabel(input.product, "de", input.withNoBadge)}`,
     `Betrag: ${amountText(input.amountCents, input.currency)}`,
     ...(input.currency !== undefined ? [`Währung: ${input.currency?.toUpperCase() ?? "unbekannt"}`] : []),
     ...(input.expectedCents !== undefined ? [`Shop-Preis: ${formatPrice(input.expectedCents, "de")}`] : []),
@@ -213,6 +216,7 @@ export function buildNoEffectDigestMail(
   purchases: {
     purchaseId: string;
     product: PurchaseProduct;
+    withNoBadge?: boolean;
     amountCents: number | null;
     currency: string | null;
     paymentIntentId: string | null;
@@ -222,7 +226,7 @@ export function buildNoEffectDigestMail(
   const intro = `${purchases.length === 1 ? "Ein Kauf hatte" : `${purchases.length} Käufe hatten`} keine Wirkung und ${purchases.length === 1 ? "ist" : "sind"} noch nicht erstattet - bitte im Stripe-Dashboard erstatten. Diese Erinnerung kommt täglich, bis alle erstattet sind.`;
   const blocks = purchases.map((purchase) => [
     `Kauf-ID: ${purchase.purchaseId}`,
-    `Produkt: ${productLabel(purchase.product, "de")}`,
+    `Produkt: ${productLabel(purchase.product, "de", purchase.withNoBadge)}`,
     `Betrag: ${amountText(purchase.amountCents, purchase.currency)}`,
     `Payment Intent: ${purchase.paymentIntentId ?? "unbekannt"}`,
     `Bezahlt am: ${purchase.paidAt ? formatDate(purchase.paidAt, "de", true) : "unbekannt"}`,

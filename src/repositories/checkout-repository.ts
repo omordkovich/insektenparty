@@ -1,4 +1,4 @@
-import { and, desc, eq, getTableColumns, inArray, isNull, lt, sql } from "drizzle-orm";
+import { and, desc, eq, getTableColumns, inArray, isNotNull, isNull, lt, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { events, purchases, userEntitlements, type PurchaseRecord } from "@/db/schema";
 import type { Locale } from "@/i18n/config";
@@ -30,6 +30,7 @@ export async function insertPendingPurchase(input: {
   locale: Locale;
   livemode: boolean;
   consentAt: Date;
+  withNoBadge?: boolean;
 }): Promise<string> {
   const [row] = await getDb()
     .insert(purchases)
@@ -43,6 +44,7 @@ export async function insertPendingPurchase(input: {
       livemode: input.livemode,
       consentWaiverAt: input.consentAt,
       consentMinorAt: input.consentAt,
+      withNoBadge: input.withNoBadge ?? false,
     })
     .returning({ id: purchases.id });
   return row.id;
@@ -126,8 +128,8 @@ export async function fulfillPurchase(
 }
 
 // The event a "Weiteres Event" purchase created: the purchase's own credit,
-// consumed by that event. Undefined while it is unused (creating failed, or
-// an older credit was used first) or once the event is gone.
+// consumed by that event. Undefined while it is unused (creating failed) or
+// once the event is gone.
 export async function getEventCreatedByPurchase(
   purchaseId: string,
 ): Promise<{ slug: string; title: string } | undefined> {
@@ -138,6 +140,51 @@ export async function getEventCreatedByPurchase(
     .where(and(eq(userEntitlements.purchaseId, purchaseId), eq(userEntitlements.feature, PAID_EVENT_FEATURE)))
     .limit(1);
   return row;
+}
+
+// Whether the credit of a "Weiteres Event" purchase was ever spent on an
+// event - also when that event was deleted later (the ledger row keeps
+// consumed_event_id, it has no FK). The service was performed then.
+export async function isPurchaseCreditConsumed(purchaseId: string): Promise<boolean> {
+  const [row] = await getDb()
+    .select({ id: userEntitlements.id })
+    .from(userEntitlements)
+    .where(
+      and(
+        eq(userEntitlements.purchaseId, purchaseId),
+        eq(userEntitlements.feature, PAID_EVENT_FEATURE),
+        isNotNull(userEntitlements.consumedEventId),
+      ),
+    )
+    .limit(1);
+  return row !== undefined;
+}
+
+// "Ohne GASTZILLA-Hinweis" bought with a new paid event: hides the badge of
+// the event the purchase just created (found by its slug, the buyer's own)
+// and books it on the purchase, so a refund shows the badge again. False
+// when the event is gone or its badge is already hidden.
+export async function hidePurchasedEventBadge(purchaseId: string, buyerId: string, eventSlug: string): Promise<boolean> {
+  return getDb().transaction(async (tx) => {
+    await lockUserLedger(tx, buyerId);
+    const at = new Date();
+    const [hidden] = await tx
+      .update(events)
+      .set({ badgeHidden: true, updatedAt: at })
+      .where(and(eq(events.slug, eventSlug), eq(events.ownerId, buyerId), eq(events.badgeHidden, false)))
+      .returning({ id: events.id });
+    if (!hidden) return false;
+    await tx.insert(userEntitlements).values({
+      userId: buyerId,
+      feature: NO_BADGE_FEATURE,
+      quantity: 1,
+      source: STRIPE_SOURCE,
+      purchaseId,
+      consumedEventId: hidden.id,
+      consumedAt: at,
+    });
+    return true;
+  });
 }
 
 async function readEventState(

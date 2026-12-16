@@ -62,6 +62,7 @@ export function AccountDeleteConfirm({
         <li>{t("alleGastelistenUndEintrage")}</li>
         <li>{t("alleFreigeschaltetenDesignsUnd")}</li>
       </ul>
+      <p>{t("freeEventStaysUsed")}</p>
       <p className="font-bold">
         {t("dasKannNichtRuckgangig")}
       </p>

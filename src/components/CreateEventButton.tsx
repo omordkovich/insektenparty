@@ -17,6 +17,7 @@ import { LockIcon } from "./EditIcons";
 // Loaded on the first click, together with the form validation it uses.
 const EventDialog = dynamic(() => import("./EventDialog").then((m) => m.EventDialog));
 const UnlockDialog = dynamic(() => import("./UnlockDialog").then((m) => m.UnlockDialog));
+const PlanChoiceDialog = dynamic(() => import("./PlanChoiceDialog").then((m) => m.PlanChoiceDialog));
 
 type CreateEventButtonProps = {
   entitlements: UserEntitlements;
@@ -32,7 +33,8 @@ type CreateEventButtonProps = {
 export function CreateEventButton({ entitlements, limitReached, paymentMode, startIntent = null, onStartConsumedAction }: CreateEventButtonProps) {
   const t = useTranslations("home");
   const locale = useLocale();
-  const [view, setView] = useState<"unlock" | "create" | null>(null);
+  // "choose": free or unlocked, before the form of a free event.
+  const [view, setView] = useState<"choose" | "unlock" | "create" | null>(null);
   // A credit was just bought here: the new event is a paid one, even before
   // the refreshed entitlements arrive.
   const [creditBought, setCreditBought] = useState(false);
@@ -42,12 +44,23 @@ export function CreateEventButton({ entitlements, limitReached, paymentMode, sta
   // Design of the event a purchase creates without a wish from a design
   // page: white in light mode, black in dark mode (read when opening).
   const [siteDesign, setSiteDesign] = useState<ThemeKey>("weiss");
+  // "Ohne GASTZILLA-Hinweis" ticked in the plan choice: bought along.
+  const [buyNoBadge, setBuyNoBadge] = useState(false);
   const hintId = useId();
   const unlock: UnlockContext = { eventCredits: entitlements.eventCredits, paymentMode };
   // The free event goes first; after it only paid events (one credit each).
   const createPlan: EventPlan =
     creditBought || (start?.paid && entitlements.eventCredits > 0) || !entitlements.freeEventAvailable ? "paid" : "free";
   const locked = limitReached && !creditBought;
+  // The free event is next and nothing is bought yet: compare first, and
+  // offer an unlocked event instead.
+  const offerChoice = createPlan === "free" && entitlements.eventCredits === 0;
+
+  function openPurchase(noBadge = false) {
+    setSiteDesign(isSiteThemeDark() ? "schwarz" : "weiss");
+    setBuyNoBadge(noBadge);
+    setView("unlock");
+  }
 
   // Once on mount: the wish from the URL, or the one saved before a login
   // (which lands here without the URL parameters). Read in an effect -
@@ -80,10 +93,7 @@ export function CreateEventButton({ entitlements, limitReached, paymentMode, sta
             size="lg"
             aria-describedby={hintId}
             className="gap-2"
-            onClick={() => {
-              setSiteDesign(isSiteThemeDark() ? "schwarz" : "weiss");
-              setView("unlock");
-            }}
+            onClick={() => openPurchase()}
           >
             <LockIcon />
             {t("createEvent")}
@@ -93,10 +103,18 @@ export function CreateEventButton({ entitlements, limitReached, paymentMode, sta
           </p>
         </div>
       ) : (
-        <Button variant="primary" size="lg" onClick={() => setView("create")}>
+        <Button variant="primary" size="lg" onClick={() => setView(offerChoice ? "choose" : "create")}>
           {t("createEventPlus")}
         </Button>
       )}
+      {view === "choose" ? (
+        <PlanChoiceDialog
+          onStartFreeAction={() => setView("create")}
+          onBuyAction={openPurchase}
+          onCloseAction={close}
+          offerNoBadge={paymentMode === "stripe"}
+        />
+      ) : null}
       {view === "unlock" ? (
         <UnlockDialog
           kind="credit"
@@ -105,6 +123,8 @@ export function CreateEventButton({ entitlements, limitReached, paymentMode, sta
           // the one matching the site mode. The start page then goes to it.
           // Dummy purchases: a credit, then the create dialog (below).
           theme={start?.theme ?? siteDesign}
+          insteadOfFree={createPlan === "free"}
+          noBadge={buyNoBadge}
           eventCredits={unlock.eventCredits}
           paymentMode={unlock.paymentMode}
           returnPath={localizedPath("/", locale)}

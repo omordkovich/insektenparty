@@ -1,10 +1,12 @@
 import { useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import type { EventPlan } from "@/lib/event-plan";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
 
 type DeleteEventDialogProps = {
-  event: { id: string; title: string };
+  /** plan: a deleted event still used up the free event or its unlock. */
+  event: { id: string; title: string; plan: EventPlan };
   onCloseAction: () => void;
   onDeletedAction: () => Promise<void> | void;
 };
@@ -64,9 +66,12 @@ export function DeleteEventDialog({
       <h2 id={titleId} className="font-display text-2xl text-leaf-dark">
         {t("wirklichLoschen")}
       </h2>
-      <p id={descriptionId} className="mt-3 text-muted">
-        {t("deleteEventQuestion", { title: event.title })}
-      </p>
+      <div id={descriptionId}>
+        <p className="mt-3 text-muted">{t("deleteEventQuestion", { title: event.title })}</p>
+        <p className="mt-3 text-sm text-muted">
+          {t("deleteEventDataGone")} {event.plan === "free" ? t("deleteEventFreeUsed") : t("deleteEventPaidUsed")}
+        </p>
+      </div>
 
       {error ? (
         <p className="mt-3 text-sm text-danger" role="alert">

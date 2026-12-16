@@ -9,6 +9,7 @@ import {
   isWithdrawalReason,
   lookupKeyFor,
   priceMatches,
+  purchaseTotalCents,
   withdrawalOpen,
   type Fulfillment,
   type PurchaseProduct,
@@ -19,7 +20,6 @@ import { legalAttachments } from "@/lib/legal-attachments";
 import { LEGAL_INFO } from "@/lib/legal-info";
 import { localizedPath } from "@/lib/page-metadata";
 import { paymentMode } from "@/lib/payments";
-import { PRODUCTS as CATALOG } from "@/lib/products";
 import {
   buildNoEffectDigestMail,
   buildOrderConfirmationMail,
@@ -40,7 +40,9 @@ import {
   getEventCreatedByPurchase,
   getPurchase,
   getPurchaseBySession,
+  hidePurchasedEventBadge,
   insertPendingPurchase,
+  isPurchaseCreditConsumed,
   listPurchases,
   getPaidWithoutConfirmation,
   getPaidWithoutEffect,
@@ -168,9 +170,15 @@ function invoiceFooter(): string {
 
 // Description of the invoice (German, the contract language): what was
 // bought, with the event title where it is known at checkout; for a design
-// its name.
-function invoiceDescription(product: PurchaseProduct, theme: ThemeKey | null, eventTitle: string | null): string {
+// its name; a new event with the badge add-on names both.
+function invoiceDescription(
+  product: PurchaseProduct,
+  theme: ThemeKey | null,
+  eventTitle: string | null,
+  withNoBadge = false,
+): string {
   if (product === "theme") return `Design „${theme ? themeLabel(theme, "de") : productLabel(product, "de")}“`;
+  if (withNoBadge) return `${productLabel(product, "de")} + Event-Seite ohne GASTZILLA-Hinweis`;
   const label = product === "no_badge" ? "Event-Seite ohne GASTZILLA-Hinweis" : productLabel(product, "de");
   return eventTitle ? `${label} - ${eventTitle}` : label;
 }
@@ -240,8 +248,10 @@ async function checkTarget(
 }
 
 // Starts a hosted Stripe Checkout. Body: { product, eventId?, theme?,
-// returnPath, consentWaiver: true, consentMinor: true } - theme is the
-// design bought, or for paid_event the design of the event created. Returns the url to
+// returnPath, consentWaiver: true, consentMinor: true, noBadge? } - theme is the
+// design bought, or for paid_event the design of the event created; noBadge
+// (paid_event only) adds "Ohne GASTZILLA-Hinweis" as a second item of the
+// same payment. Returns the url to
 // send the buyer to. `origin` (of the request) is where Stripe sends the
 // buyer back to, if allowed (checkoutOrigin) - otherwise the site.
 export async function startCheckout(
@@ -252,10 +262,14 @@ export async function startCheckout(
 ): Promise<CheckoutResult> {
   const parsed = validateRequestBody(body);
   if (!parsed.ok) return { ok: false, status: 400, error: parsed.error };
-  const { product, eventId, theme, returnPath, consentWaiver, consentMinor } = parsed.value;
+  const { product, eventId, theme, returnPath, consentWaiver, consentMinor, noBadge } = parsed.value;
   if (typeof returnPath === "string" && returnPath.length > MAX_RETURN_PATH_LENGTH) {
     return failure(400, "invalidRequest");
   }
+  if (noBadge !== undefined && (typeof noBadge !== "boolean" || (noBadge && product !== "paid_event"))) {
+    return failure(400, "invalidRequest");
+  }
+  const withNoBadge = noBadge === true;
 
   if (!PRODUCTS.includes(product as PurchaseProduct)) return failure(400, "unknownProduct");
   if (consentWaiver !== true || consentMinor !== true) return failure(400, "checkoutConsentRequired");
@@ -271,14 +285,17 @@ export async function startCheckout(
   const target = await checkTarget(user.id, kind, eventId, theme);
   if ("ok" in target) return target;
 
-  let priceId: string | null;
+  let priceIds: (string | null)[];
   try {
-    priceId = await verifiedPriceId(stripe, kind);
+    priceIds = await Promise.all([
+      verifiedPriceId(stripe, kind),
+      ...(withNoBadge ? [verifiedPriceId(stripe, "no_badge")] : []),
+    ]);
   } catch (error) {
     console.error("Stripe price lookup failed:", error);
-    priceId = null;
+    priceIds = [null];
   }
-  if (!priceId) return failure(503, "checkoutUnavailable");
+  if (priceIds.some((id) => !id)) return failure(503, "checkoutUnavailable");
   const taxRateId = await invoiceTaxRateId(stripe);
   let eventTitle: string | null = null;
   if (target.eventId) {
@@ -298,12 +315,30 @@ export async function startCheckout(
     locale,
     livemode: stripeLivemode(),
     consentAt: new Date(),
+    withNoBadge,
   });
 
+  // No usable session (Stripe error, no url, or storing it failed): the
+  // pending purchase goes. The cause may be an archived tax rate: look it up
+  // again next time instead of failing every checkout until the cache expires.
+  async function abandon(reason: unknown): Promise<Failure> {
+    console.error("Stripe checkout session failed:", reason);
+    taxRateCache = null;
+    await deletePurchase(purchaseId).catch((cleanupError) =>
+      console.error("Pending purchase cleanup failed:", cleanupError),
+    );
+    return failure(503, "checkoutUnavailable");
+  }
+
+  let session: Stripe.Checkout.Session;
   try {
-    const session = await stripe.checkout.sessions.create({
+    session = await stripe.checkout.sessions.create({
       mode: "payment",
-      line_items: [{ price: priceId, quantity: 1, ...(taxRateId ? { tax_rates: [taxRateId] } : {}) }],
+      line_items: priceIds.map((price) => ({
+        price: price as string,
+        quantity: 1,
+        ...(taxRateId ? { tax_rates: [taxRateId] } : {}),
+      })),
       ...(user.email ? { customer_email: user.email } : {}),
       client_reference_id: user.id,
       metadata: { purchase_id: purchaseId },
@@ -312,7 +347,7 @@ export async function startCheckout(
       invoice_creation: {
         enabled: true,
         invoice_data: {
-          description: invoiceDescription(kind, target.theme, eventTitle),
+          description: invoiceDescription(kind, target.theme, eventTitle, withNoBadge),
           footer: invoiceFooter(),
           metadata: { purchase_id: purchaseId },
         },
@@ -324,19 +359,16 @@ export async function startCheckout(
       success_url: urls.successUrl,
       cancel_url: urls.cancelUrl,
     });
-    if (!session.url) throw new Error("Checkout session has no url");
-    await setPurchaseSession(purchaseId, session.id);
-    return { ok: true, data: { url: session.url } };
   } catch (error) {
-    console.error("Stripe checkout session failed:", error);
-    // The cause may be an archived tax rate: look it up again next time
-    // instead of failing every checkout until the cache expires.
-    taxRateCache = null;
-    await deletePurchase(purchaseId).catch((cleanupError) =>
-      console.error("Pending purchase cleanup failed:", cleanupError),
-    );
-    return failure(503, "checkoutUnavailable");
+    return abandon(error);
   }
+  if (!session.url) return abandon("Checkout session has no url");
+  try {
+    await setPurchaseSession(purchaseId, session.id);
+  } catch (error) {
+    return abandon(error);
+  }
+  return { ok: true, data: { url: session.url } };
 }
 
 // --- After paying ------------------------------------------------------------
@@ -387,9 +419,9 @@ export async function sendOrderConfirmation(purchase: PurchaseRecord, created?: 
   const mail = buildOrderConfirmationMail(
     {
       orderNumber: orderNumberOf(purchase.id),
-      productLabel: productLabel(product, locale),
+      productLabel: productLabel(product, locale, purchase.withNoBadge),
       ...(await purchaseTarget(purchase, locale, created)),
-      amountCents: purchase.amountCents ?? CATALOG[lookupKeyFor(product)].priceCents,
+      amountCents: purchase.amountCents ?? purchaseTotalCents(product, purchase.withNoBadge),
       paidAt: purchase.paidAt ?? new Date(),
       purchasesLink: purchasesLink(locale),
     },
@@ -406,6 +438,7 @@ async function sendNoEffectMail(purchase: PurchaseRecord): Promise<void> {
     kind: "no_effect",
     purchaseId: purchase.id,
     product: purchase.product as PurchaseProduct,
+    withNoBadge: purchase.withNoBadge,
     amountCents: purchase.amountCents,
     paymentIntentId: purchase.stripePaymentIntentId,
   });
@@ -423,6 +456,7 @@ async function sendAmountMismatchMail(
     kind: "amount_mismatch",
     purchaseId: purchase.id,
     product: purchase.product as PurchaseProduct,
+    withNoBadge: purchase.withNoBadge,
     amountCents: session.amount_total,
     paymentIntentId: purchase.stripePaymentIntentId,
     currency: session.currency,
@@ -441,13 +475,17 @@ async function createPurchasedEvent(purchase: PurchaseRecord, ownerId: string): 
   const locale = isLocale(purchase.locale) ? purchase.locale : DEFAULT_LOCALE;
   const title = serverTranslator(locale, "checkout")("defaultEventTitle");
   try {
-    const result = await createEventForOwner(ownerId, {
-      theme: knownTheme(purchase.theme) ?? "weiss",
-      title,
-      paid: true,
-      language: locale,
-      date: { mode: "unknown" },
-    });
+    const result = await createEventForOwner(
+      ownerId,
+      {
+        theme: knownTheme(purchase.theme) ?? "weiss",
+        title,
+        paid: true,
+        language: locale,
+        date: { mode: "unknown" },
+      },
+      { creditPurchaseId: purchase.id },
+    );
     if (result.ok) return { slug: result.data.slug, title };
     console.error(
       `Event for purchase ${purchase.id} was not created (${result.status} ${result.error.key}) - the credit stays unused`,
@@ -456,6 +494,27 @@ async function createPurchasedEvent(purchase: PurchaseRecord, ownerId: string): 
     console.error(`Event for purchase ${purchase.id} could not be created - the credit stays unused:`, error);
   }
   return null;
+}
+
+// "Ohne GASTZILLA-Hinweis" bought with the new event: hidden on the event
+// just created. A failure (no event created, or the database) is only
+// logged for a manual look - the payment is done and the event stays.
+async function hideBadgeOfCreatedEvent(
+  purchase: PurchaseRecord,
+  ownerId: string,
+  created: CreatedEvent | null,
+): Promise<void> {
+  if (!created) {
+    console.error(`Purchase ${purchase.id}: no event was created, so its badge could not be hidden - needs a manual look`);
+    return;
+  }
+  try {
+    if (!(await hidePurchasedEventBadge(purchase.id, ownerId, created.slug))) {
+      console.error(`Purchase ${purchase.id}: the badge of event ${created.slug} was not hidden - needs a manual look`);
+    }
+  } catch (error) {
+    console.error(`Purchase ${purchase.id}: hiding the badge of event ${created.slug} failed - needs a manual look:`, error);
+  }
 }
 
 // Turns a paid Checkout Session into what it buys, exactly once (the
@@ -503,7 +562,7 @@ async function fulfill(sessionId: string): Promise<boolean> {
     return false;
   }
 
-  const expectedCents = CATALOG[lookupKeyFor(result.product as PurchaseProduct)].priceCents;
+  const expectedCents = purchaseTotalCents(result.product as PurchaseProduct, result.withNoBadge);
   if (session.currency !== "eur" || session.amount_total !== expectedCents) {
     console.error(
       `Purchase ${result.id} was paid with ${session.amount_total} ${session.currency}, the shop price is ${expectedCents} eur - needs a manual look`,
@@ -525,6 +584,9 @@ async function fulfill(sessionId: string): Promise<boolean> {
     result.product === "paid_event" && result.fulfillment === "unlocked" && result.userId
       ? await createPurchasedEvent(result, result.userId)
       : null;
+  if (result.withNoBadge && result.fulfillment === "unlocked" && result.userId) {
+    await hideBadgeOfCreatedEvent(result, result.userId, created);
+  }
   try {
     // Marked without a mail, too, when there is nobody left to mail.
     await sendOrderConfirmation(result, created);
@@ -566,6 +628,7 @@ export async function sendNoEffectReminder(): Promise<number> {
     purchases.map((purchase) => ({
       purchaseId: purchase.id,
       product: purchase.product as PurchaseProduct,
+      withNoBadge: purchase.withNoBadge,
       amountCents: purchase.amountCents,
       currency: purchase.currency,
       paymentIntentId: purchase.stripePaymentIntentId,
@@ -691,6 +754,8 @@ export type PurchaseItem = {
   paidAt: string;
   withdrawalRequestedAt: string | null;
   withdrawalReason: WithdrawalReason | null;
+  /** paid_event: "Ohne GASTZILLA-Hinweis" was bought with it. */
+  withNoBadge: boolean;
   canWithdraw: boolean;
 };
 
@@ -711,6 +776,7 @@ function toPurchaseItem(purchase: PurchaseRecord, eventTitle: string | null, now
     paidAt: paidAt.toISOString(),
     withdrawalRequestedAt: purchase.withdrawalRequestedAt?.toISOString() ?? null,
     withdrawalReason: toWithdrawalReason(purchase.withdrawalReason),
+    withNoBadge: purchase.withNoBadge,
     canWithdraw:
       purchase.status === "paid" &&
       purchase.paidAt !== null &&
@@ -735,11 +801,12 @@ function toWithdrawalReason(value: string | null): WithdrawalReason | null {
 async function sendWithdrawalMails(purchase: PurchaseRecord, receivedAt: Date): Promise<void> {
   const product = purchase.product as PurchaseProduct;
   const contact = purchase.userId ? await getUserContact(purchase.userId) : undefined;
-  // Nothing delivered (no effect, or no event created): the waiver does not
-  // apply and the owner has to refund.
+  // Nothing delivered (no effect, or no event created with its credit): the
+  // waiver does not apply and the owner has to refund. An event created and
+  // deleted later was delivered.
   const notDelivered =
     purchase.fulfillment === "no_effect" ||
-    (product === "paid_event" && !(await getEventCreatedByPurchase(purchase.id)));
+    (product === "paid_event" && !(await isPurchaseCreditConsumed(purchase.id)));
   const results = await Promise.allSettled([
     contact?.email
       ? sendEmail({
@@ -747,7 +814,7 @@ async function sendWithdrawalMails(purchase: PurchaseRecord, receivedAt: Date): 
           ...buildWithdrawalReceiptMail(
             {
               orderNumber: orderNumberOf(purchase.id),
-              productLabel: productLabel(product, contact.locale),
+              productLabel: productLabel(product, contact.locale, purchase.withNoBadge),
               receivedAt,
               reason: toWithdrawalReason(purchase.withdrawalReason),
             },
@@ -761,6 +828,7 @@ async function sendWithdrawalMails(purchase: PurchaseRecord, receivedAt: Date): 
         kind: "withdrawal",
         purchaseId: purchase.id,
         product,
+        withNoBadge: purchase.withNoBadge,
         amountCents: purchase.amountCents,
         paymentIntentId: purchase.stripePaymentIntentId,
         reason: toWithdrawalReason(purchase.withdrawalReason),

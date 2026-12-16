@@ -31,6 +31,9 @@ vi.mock("@/repositories/review-repository", () => ({
 vi.mock("@/repositories/help-usage-repository", () => ({
   deleteHelpUsageBefore: vi.fn(async () => {}),
 }));
+vi.mock("@/repositories/entitlement-repository", () => ({
+  deleteExpiredUsedFreeEvents: vi.fn(async () => {}),
+}));
 vi.mock("@/services/checkout-service", () => ({
   sendMissingConfirmations: vi.fn(async () => 0),
   sendNoEffectReminder: vi.fn(async () => 0),
@@ -44,6 +47,7 @@ const { runLifecycleJob } = await import("@/services/lifecycle-job-service");
 const repo = await import("@/repositories/event-repository");
 const users = await import("@/repositories/user-repository");
 const { deleteHelpUsageBefore } = await import("@/repositories/help-usage-repository");
+const { deleteExpiredUsedFreeEvents } = await import("@/repositories/entitlement-repository");
 const { sendMissingConfirmations, sendNoEffectReminder } = await import("@/services/checkout-service");
 const { sendFeedbackRequestMail, sendLifecycleMail } = await import("@/services/notification-service");
 
@@ -86,6 +90,18 @@ describe("runLifecycleJob", () => {
   it("keeps going when deleting help-chat counters fails", async () => {
     vi.mocked(deleteHelpUsageBefore).mockRejectedValueOnce(new Error("db"));
     await expect(runLifecycleJob("2026-12-01")).resolves.toEqual({ mailed: 0, deleted: 0 });
+  });
+
+  it("forgets the free event of deleted accounts after a year", async () => {
+    vi.mocked(deleteExpiredUsedFreeEvents).mockClear();
+    await runLifecycleJob("2026-12-01");
+    expect(deleteExpiredUsedFreeEvents).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps going when forgetting used free events fails", async () => {
+    vi.mocked(deleteExpiredUsedFreeEvents).mockRejectedValueOnce(new Error("db"));
+    await expect(runLifecycleJob("2026-12-01")).resolves.toEqual({ mailed: 0, deleted: 0 });
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining("free event"), expect.any(Error));
   });
 
   it("deletes an event whose Stichtag is 100 days past", async () => {

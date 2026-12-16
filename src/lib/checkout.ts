@@ -28,6 +28,12 @@ export function lookupKeyFor(product: PurchaseProduct): ProductKey {
   return product === "event_upgrade" ? "paid_event" : product;
 }
 
+// What a purchase costs: its product, plus "Ohne GASTZILLA-Hinweis" when
+// bought with a new paid event.
+export function purchaseTotalCents(product: PurchaseProduct, withNoBadge: boolean): number {
+  return PRODUCTS[lookupKeyFor(product)].priceCents + (withNoBadge ? PRODUCTS.no_badge.priceCents : 0);
+}
+
 // Stripe sends the currency in lowercase.
 export function priceMatches(
   product: PurchaseProduct,

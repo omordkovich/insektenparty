@@ -156,6 +156,19 @@ describe("createEventForOwner - event address", () => {
     expect(input.slugName).toBe("anna");
   });
 
+  it("spends the credit of the purchase the event is created for", async () => {
+    vi.mocked(getUserEntitlements).mockResolvedValue({ unlockedThemes: ["weiss"], freeEventAvailable: false, eventCredits: 2 });
+    vi.mocked(createEvent).mockImplementation(async (input) => ({ id: "event-id", slug: input.slug }));
+    await createEventForOwner("owner-id", { theme: "weiss", title: "Mein Event", paid: true, date: { mode: "unknown" } }, { creditPurchaseId: "purchase-1" });
+    expect(vi.mocked(createEvent).mock.calls[0][0]).toMatchObject({ plan: "paid", creditPurchaseId: "purchase-1" });
+  });
+
+  it("spends no particular credit when created by hand", async () => {
+    vi.mocked(createEvent).mockImplementation(async (input) => ({ id: "event-id", slug: input.slug }));
+    await createEventForOwner("owner-id", { theme: "weiss", title: "Sommerfest", date: FIXED });
+    expect(vi.mocked(createEvent).mock.calls[0][0].creditPurchaseId).toBeUndefined();
+  });
+
   it("rolls a new suffix when the address is already taken", async () => {
     vi.mocked(createEvent)
       .mockRejectedValueOnce(uniqueViolation())

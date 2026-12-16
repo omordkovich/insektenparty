@@ -39,7 +39,9 @@ export function TermsDe() {
           Jedes Konto erhält einmalig ein kostenloses Event. Es braucht einen
           festen Termin, der höchstens drei Monate nach dem Erstellen des
           Events liegt. Wird das kostenlose Event gelöscht oder läuft es ab,
-          gibt es kein neues.
+          gibt es kein neues. Das gilt auch, wenn du dein Konto löschst und
+          innerhalb eines Jahres mit derselben E-Mail-Adresse ein neues
+          anlegst.
         </p>
         <p>
           Darüber hinaus bieten wir kostenpflichtige Erweiterungen an,

@@ -30,6 +30,8 @@ vi.mock("@/repositories/checkout-repository", () => ({
   getPaidWithoutConfirmation: vi.fn(async () => []),
   getPaidWithoutEffect: vi.fn(async () => []),
   getEventCreatedByPurchase: vi.fn(async () => undefined),
+  isPurchaseCreditConsumed: vi.fn(async () => false),
+  hidePurchasedEventBadge: vi.fn(async () => true),
 }));
 vi.mock("@/services/event-service", () => ({
   createEventForOwner: vi.fn(async () => ({ ok: true, data: { slug: "mein-event-ab12" } })),
@@ -220,6 +222,16 @@ describe("startCheckout - Stripe", () => {
     pricesList.mockRejectedValue(new Error("down"));
     expect(await startCheckout(USER, { ...base, product: "paid_event" }, "de")).toEqual(fail(503, "checkoutUnavailable"));
     expect(repo.insertPendingPurchase).not.toHaveBeenCalled();
+  });
+
+  it("503 and the pending purchase removed when Stripe returns a session without url", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    sessionsCreate.mockResolvedValueOnce({ id: "cs_1", url: null });
+    expect(await startCheckout(USER, { ...base, product: "paid_event" }, "de")).toEqual(fail(503, "checkoutUnavailable"));
+    expect(repo.deletePurchase).toHaveBeenCalledWith("purchase-1");
+    expect(repo.setPurchaseSession).not.toHaveBeenCalled();
+    expect(error).toHaveBeenCalled();
+    error.mockRestore();
   });
 
   it("503 when no price exists", async () => {
@@ -517,6 +529,7 @@ function purchaseRow(overrides: Record<string, unknown> = {}) {
     refundedAt: null,
     withdrawalRequestedAt: null,
     withdrawalReason: null,
+    withNoBadge: false,
     createdAt: new Date("2026-12-08T09:59:00Z"),
     ...overrides,
   } as never;
@@ -733,13 +746,18 @@ describe("fulfillCheckout - paid event", () => {
   it("creates exactly one paid event with the design wish, no date and the title of the purchase language", async () => {
     await fulfillCheckout(SESSION_ID);
     expect(createEventForOwner).toHaveBeenCalledTimes(1);
-    expect(createEventForOwner).toHaveBeenCalledWith("user-1", {
-      theme: THEME,
-      title: "Mein Event",
-      paid: true,
-      language: "de",
-      date: { mode: "unknown" },
-    });
+    expect(createEventForOwner).toHaveBeenCalledWith(
+      "user-1",
+      {
+        theme: THEME,
+        title: "Mein Event",
+        paid: true,
+        language: "de",
+        date: { mode: "unknown" },
+      },
+      // Exactly the credit this payment bought, never an older one.
+      { creditPurchaseId: PURCHASE_ID },
+    );
   });
 
   it.each([
@@ -748,13 +766,13 @@ describe("fulfillCheckout - paid event", () => {
   ])("uses the %s title and language", async (locale, title) => {
     vi.mocked(repo.fulfillPurchase).mockResolvedValue({ fulfilled: true, purchase: paidEvent({ locale }) });
     await fulfillCheckout(SESSION_ID);
-    expect(createEventForOwner).toHaveBeenCalledWith("user-1", expect.objectContaining({ title, language: locale }));
+    expect(createEventForOwner).toHaveBeenCalledWith("user-1", expect.objectContaining({ title, language: locale }), { creditPurchaseId: PURCHASE_ID });
   });
 
   it.each([null, "gold"])("falls back to the white design for the wish %j", async (theme) => {
     vi.mocked(repo.fulfillPurchase).mockResolvedValue({ fulfilled: true, purchase: paidEvent({ theme }) });
     await fulfillCheckout(SESSION_ID);
-    expect(createEventForOwner).toHaveBeenCalledWith("user-1", expect.objectContaining({ theme: "weiss" }));
+    expect(createEventForOwner).toHaveBeenCalledWith("user-1", expect.objectContaining({ theme: "weiss" }), { creditPurchaseId: PURCHASE_ID });
   });
 
   it("creates the event before the confirmation, which names and links it", async () => {
@@ -1175,6 +1193,7 @@ describe("listMyPurchases", () => {
         paidAt: "2026-12-08T10:00:00.000Z",
         withdrawalRequestedAt: null,
         withdrawalReason: null,
+        withNoBadge: false,
         canWithdraw: true,
       },
     ]);
@@ -1282,7 +1301,7 @@ describe("withdrawPurchase", () => {
     });
 
     it("for a paid event without a created event, with the chosen reason below", async () => {
-      vi.mocked(repo.getEventCreatedByPurchase).mockResolvedValue(undefined);
+      vi.mocked(repo.isPurchaseCreditConsumed).mockResolvedValue(false);
       await withdraw({ product: "paid_event", fulfillment: "credit" }, "not_working");
       const lines = ownerText().split("\n");
       expect(lines[0]).toBe(NOT_DELIVERED);
@@ -1290,11 +1309,21 @@ describe("withdrawPurchase", () => {
     });
 
     it("not for a paid event whose event was created", async () => {
-      vi.mocked(repo.getEventCreatedByPurchase).mockResolvedValue({ slug: "mein-event-ab12", title: "Mein Event" });
+      vi.mocked(repo.isPurchaseCreditConsumed).mockResolvedValue(true);
+      await withdraw({ product: "paid_event", fulfillment: "credit" });
+      expect(repo.isPurchaseCreditConsumed).toHaveBeenCalledWith(PURCHASE_ID);
+      expect(ownerText()).not.toContain("Leistung nicht erbracht");
+      expect(ownerText()).toContain("Widerrufsrecht in der Regel erloschen");
+      vi.mocked(repo.isPurchaseCreditConsumed).mockResolvedValue(false);
+    });
+
+    it("not for a paid event whose event was created and deleted afterwards", async () => {
+      vi.mocked(repo.getEventCreatedByPurchase).mockResolvedValue(undefined);
+      vi.mocked(repo.isPurchaseCreditConsumed).mockResolvedValue(true);
       await withdraw({ product: "paid_event", fulfillment: "credit" });
       expect(ownerText()).not.toContain("Leistung nicht erbracht");
       expect(ownerText()).toContain("Widerrufsrecht in der Regel erloschen");
-      vi.mocked(repo.getEventCreatedByPurchase).mockResolvedValue(undefined);
+      vi.mocked(repo.isPurchaseCreditConsumed).mockResolvedValue(false);
     });
 
     it("not for an unlocked purchase", async () => {
@@ -1442,5 +1471,132 @@ describe("getPurchaseInvoiceUrl", () => {
     vi.mocked(repo.getPurchase).mockResolvedValue(paidRow());
     sessionsRetrieve.mockRejectedValue(new Error("stripe down"));
     await expect(getPurchaseInvoiceUrl("user-1", PURCHASE_ID)).rejects.toThrow("stripe down");
+  });
+});
+
+describe("paid event with \"Ohne GASTZILLA-Hinweis\" in one purchase", () => {
+  const prices = ({ lookup_keys }: { lookup_keys: string[] }) =>
+    Promise.resolve({
+      data:
+        lookup_keys[0] === "no_badge"
+          ? [{ id: "price_nb", unit_amount: 99, currency: "eur" }]
+          : [{ id: "price_1", unit_amount: 299, currency: "eur" }],
+    });
+
+  beforeEach(() => {
+    pricesList.mockImplementation(prices);
+  });
+
+  it("starts one checkout with both items and remembers the add-on", async () => {
+    const result = await startCheckout(USER, { ...base, product: "paid_event", noBadge: true }, "de");
+    expect(result).toEqual({ ok: true, data: { url: "https://checkout.stripe.com/c/cs_1" } });
+    expect(pricesList).toHaveBeenCalledWith({ lookup_keys: ["no_badge"], active: true });
+    const params = sessionsCreate.mock.calls[0][0];
+    expect(params.line_items).toEqual([
+      { price: "price_1", quantity: 1, tax_rates: ["txr_de"] },
+      { price: "price_nb", quantity: 1, tax_rates: ["txr_de"] },
+    ]);
+    expect(params.invoice_creation.invoice_data.description).toContain("ohne GASTZILLA-Hinweis");
+    expect(repo.insertPendingPurchase).toHaveBeenCalledWith(expect.objectContaining({ product: "paid_event", withNoBadge: true }));
+  });
+
+  it("buys only the event without the tick", async () => {
+    await startCheckout(USER, { ...base, product: "paid_event" }, "de");
+    expect(sessionsCreate.mock.calls[0][0].line_items).toHaveLength(1);
+    expect(repo.insertPendingPurchase).toHaveBeenCalledWith(expect.objectContaining({ withNoBadge: false }));
+  });
+
+  it.each([
+    [{ product: "theme", theme: THEME, noBadge: true }],
+    [{ product: "event_upgrade", eventId: EVENT_ID, noBadge: true }],
+    [{ product: "paid_event", noBadge: "yes" }],
+  ])("400 for the add-on outside a new paid event: %j", async (body) => {
+    expect(await startCheckout(USER, { ...base, ...body }, "de")).toEqual(fail(400, "invalidRequest"));
+    expect(repo.insertPendingPurchase).not.toHaveBeenCalled();
+  });
+
+  it("503 when the add-on's price is missing, nothing inserted", async () => {
+    pricesList.mockImplementation(({ lookup_keys }: { lookup_keys: string[] }) =>
+      lookup_keys[0] === "no_badge" ? Promise.resolve({ data: [] }) : prices({ lookup_keys }),
+    );
+    expect(await startCheckout(USER, { ...base, product: "paid_event", noBadge: true }, "de")).toEqual(
+      fail(503, "checkoutUnavailable"),
+    );
+    expect(repo.insertPendingPurchase).not.toHaveBeenCalled();
+  });
+
+  describe("after paying", () => {
+    const combined = (overrides: Record<string, unknown> = {}) =>
+      paidRow({ product: "paid_event", eventId: null, amountCents: 398, withNoBadge: true, ...overrides });
+
+    beforeEach(() => {
+      sessionsRetrieve.mockResolvedValue(stripeSession({ amount_total: 398 }));
+      vi.mocked(repo.getPurchase).mockResolvedValue(purchaseRow({ product: "paid_event", eventId: null, withNoBadge: true }));
+      vi.mocked(repo.fulfillPurchase).mockResolvedValue({ fulfilled: true, purchase: combined() });
+    });
+
+    afterEach(() => {
+      vi.mocked(repo.fulfillPurchase).mockReset();
+      vi.mocked(repo.getPurchase).mockReset();
+      vi.mocked(createEventForOwner).mockResolvedValue({ ok: true, data: { slug: "mein-event-ab12" } });
+      vi.mocked(repo.hidePurchasedEventBadge).mockResolvedValue(true);
+      sessionsRetrieve.mockReset();
+    });
+
+    it("hides the badge of the event it created, before the confirmation naming both items", async () => {
+      const order: string[] = [];
+      vi.mocked(repo.hidePurchasedEventBadge).mockImplementationOnce(async () => {
+        order.push("badge");
+        return true;
+      });
+      vi.mocked(sendEmail).mockImplementationOnce(async () => {
+        order.push("mail");
+      });
+      await fulfillCheckout(SESSION_ID);
+      expect(repo.hidePurchasedEventBadge).toHaveBeenCalledWith(PURCHASE_ID, "user-1", "mein-event-ab12");
+      expect(order).toEqual(["badge", "mail"]);
+      const mail = vi.mocked(sendEmail).mock.calls[0][0];
+      expect(mail.text).toContain("No GASTZILLA badge");
+      expect(mail.text).toContain("3.98");
+    });
+
+    it("checks the paid amount against the sum of both prices", async () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+      await fulfillCheckout(SESSION_ID);
+      expect(error).not.toHaveBeenCalled();
+      sessionsRetrieve.mockResolvedValue(stripeSession({ amount_total: 299 }));
+      vi.mocked(repo.fulfillPurchase).mockResolvedValue({ fulfilled: true, purchase: combined({ amountCents: 299 }) });
+      vi.mocked(sendEmail).mockClear();
+      await fulfillCheckout(SESSION_ID);
+      expect(error).toHaveBeenCalledWith(expect.stringContaining("the shop price is 398 eur"));
+      error.mockRestore();
+    });
+
+    it("hides no badge and logs it when the event could not be created", async () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+      vi.mocked(createEventForOwner).mockResolvedValueOnce({ ok: false, status: 403, error: err("noQuota") });
+      await expect(fulfillCheckout(SESSION_ID)).resolves.toBeUndefined();
+      expect(repo.hidePurchasedEventBadge).not.toHaveBeenCalled();
+      expect(error).toHaveBeenCalledWith(expect.stringContaining("badge"));
+      error.mockRestore();
+    });
+
+    it("logs it when the badge could not be hidden and still confirms", async () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+      vi.mocked(repo.hidePurchasedEventBadge).mockRejectedValueOnce(new Error("db down"));
+      await expect(fulfillCheckout(SESSION_ID)).resolves.toBeUndefined();
+      expect(error).toHaveBeenCalled();
+      expect(repo.markConfirmationSent).toHaveBeenCalledWith(PURCHASE_ID);
+      error.mockRestore();
+    });
+  });
+
+  it("names both items in \"Meine Käufe\"", async () => {
+    vi.mocked(repo.listPurchases).mockResolvedValue([
+      { ...(paidRow({ product: "paid_event", eventId: null, amountCents: 398, withNoBadge: true }) as object), eventTitle: "Fest" },
+    ] as never);
+    const [item] = await listMyPurchases("user-1", new Date("2026-12-10T10:00:00Z"));
+    expect(item).toMatchObject({ product: "paid_event", withNoBadge: true, amountCents: 398 });
+    vi.mocked(repo.listPurchases).mockReset();
   });
 });

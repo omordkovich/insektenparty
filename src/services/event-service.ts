@@ -87,6 +87,9 @@ export async function createEventForOwner(
     language?: unknown;
     guestCheckboxes?: unknown;
   },
+  // Right after a payment ("Weiteres Event"): spend exactly the credit that
+  // purchase granted, never an older one. Not taken from request bodies.
+  options: { creditPurchaseId?: string } = {},
 ): Promise<EventServiceResult<{ slug: string }>> {
   const themeValidation = validateTheme(input.theme);
   if (!themeValidation.ok) {
@@ -157,6 +160,7 @@ export async function createEventForOwner(
         plan,
         language: languageValidation.value,
         guestCheckboxes: checkboxesValidation.value,
+        ...(options.creditPurchaseId && plan === "paid" ? { creditPurchaseId: options.creditPurchaseId } : {}),
       });
     } catch (error) {
       if (isOneFreeEventViolation(error)) created = "no_quota";

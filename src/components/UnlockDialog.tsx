@@ -34,6 +34,11 @@ type UnlockDialogProps = (
       kind: "credit";
       /** Stripe: the design of the event created with the payment. */
       theme?: ThemeKey;
+      /** Bought instead of the still unused free event: not "Weiteres Event". */
+      insteadOfFree?: boolean;
+      /** Stripe without an unused credit: "Ohne GASTZILLA-Hinweis" is bought
+       *  along, as a second item of the same payment. */
+      noBadge?: boolean;
     }
   | {
       /** A locked design: just this design, or the whole event. With an
@@ -62,7 +67,7 @@ type UnlockDialogProps = (
 };
 
 type PurchaseBody =
-  | { product: "paid_event"; theme?: ThemeKey }
+  | { product: "paid_event"; theme?: ThemeKey; noBadge?: true }
   | { product: "event_upgrade"; eventId: string }
   | { product: "theme"; theme: ThemeKey }
   | { product: "no_badge"; eventId: string };
@@ -136,6 +141,16 @@ export function UnlockDialog(props: UnlockDialogProps) {
     body: eventId ? { product: "event_upgrade", eventId } : hasCredit ? null : { product: "paid_event" },
   });
 
+  // The new event with "Ohne GASTZILLA-Hinweis": only when it is paid now.
+  const addsNoBadge = props.kind === "credit" && props.noBadge === true && paymentMode === "stripe" && !hasCredit;
+  const creditWay: UnlockWay = addsNoBadge
+    ? {
+        ...wholeEvent(undefined),
+        priceCents: PRODUCTS.paid_event.priceCents + PRODUCTS.no_badge.priceCents,
+        body: { product: "paid_event", noBadge: true },
+      }
+    : wholeEvent(undefined);
+
   const wholeEventHeading = t("ganzesEventFreischaltenPricecents", {
     priceCents: formatPrice(PRODUCTS.paid_event.priceCents, locale),
   });
@@ -146,7 +161,7 @@ export function UnlockDialog(props: UnlockDialogProps) {
     props.kind === "event"
       ? [wholeEvent(props.eventId)]
       : props.kind === "credit"
-        ? [wholeEvent(undefined)]
+        ? [creditWay]
         : props.kind === "theme"
           ? [
               {
@@ -337,7 +352,7 @@ export function UnlockDialog(props: UnlockDialogProps) {
   return createPortal(
     <Modal titleId={titleId} onCloseAction={onCloseAction} closeDisabled={busy}>
       <h2 id={titleId} className="pr-8 font-display text-2xl text-leaf-dark">
-        {buysAnotherEvent ? t("weiteresEvent") : t(TITLE_KEYS[kind])}
+        {buysAnotherEvent && !(props.kind === "credit" && props.insteadOfFree) ? t("weiteresEvent") : t(TITLE_KEYS[kind])}
       </h2>
       {buysAnotherEvent ? <p className="mt-2 text-sm text-muted">{t("weiteresEventHint")}</p> : null}
 
@@ -410,10 +425,27 @@ export function UnlockDialog(props: UnlockDialogProps) {
               </ul>
             </>
           )}
-          <p className="mt-4 text-lg font-bold text-leaf-dark">
-            {formatPrice(ways[0].priceCents, locale)}
-            <span className="text-sm font-normal text-muted"> {t("proEvent")}</span>
-          </p>
+          {addsNoBadge ? (
+            <dl className="mt-4 space-y-1 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt>{t("lineUnlockedEvent")}</dt>
+                <dd>{formatPrice(PRODUCTS.paid_event.priceCents, locale)}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt>{t("noBadge")}</dt>
+                <dd>{formatPrice(PRODUCTS.no_badge.priceCents, locale)}</dd>
+              </div>
+              <div className="flex justify-between gap-4 border-t border-leaf/20 pt-1 text-lg font-bold text-leaf-dark">
+                <dt>{t("lineTotal")}</dt>
+                <dd>{formatPrice(ways[0].priceCents, locale)}</dd>
+              </div>
+            </dl>
+          ) : (
+            <p className="mt-4 text-lg font-bold text-leaf-dark">
+              {formatPrice(ways[0].priceCents, locale)}
+              <span className="text-sm font-normal text-muted"> {t("proEvent")}</span>
+            </p>
+          )}
           <p className="text-xs text-muted">{vatNote}</p>
           {ways[0].usesCredit ? <p className="mt-1 text-sm text-muted">{creditNote}</p> : null}
           {consentFields}

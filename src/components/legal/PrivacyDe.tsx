@@ -551,7 +551,14 @@ export function PrivacyDe() {
           <li>
             <strong>Freischaltungen und Nutzung des kostenlosen Events:</strong>{" "}
             bis zur Löschung deines Kontos, auch wenn das zugehörige Event
-            vorher gelöscht wurde.
+            vorher gelöscht wurde. Hast du dein kostenloses Event genutzt,
+            behalten wir beim Löschen deines Kontos einen Hash-Wert (SHA-256)
+            deiner E-Mail-Adresse und den Zeitpunkt der Löschung - nicht die
+            Adresse selbst. So bekommt ein neues Konto mit derselben Adresse
+            kein weiteres kostenloses Event (Art. 6 Abs. 1 lit. f DSGVO; unser
+            berechtigtes Interesse ist, das kostenlose Angebot vor mehrfacher
+            Nutzung zu schützen). Diesen Vermerk löschen wir ein Jahr nach der
+            Löschung deines Kontos.
           </li>
           <li>
             <strong>Events, Gästeeinträge und Terminabstimmungen:</strong> bis

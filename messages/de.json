@@ -102,6 +102,7 @@
     "alleDeineEvents": "alle deine Events",
     "alleGastelistenUndEintrage": "alle Gästelisten und Einträge deiner Gäste",
     "alleFreigeschaltetenDesignsUnd": "alle freigeschalteten Designs und Event-Plätze",
+    "freeEventStaysUsed": "Dein kostenloses Event bekommst du dadurch nicht zurück: Hast du es schon genutzt, gibt es auch für ein neues Konto mit derselben E-Mail-Adresse ein Jahr lang kein neues.",
     "dasKannNichtRuckgangig": "Das kann nicht rückgängig gemacht werden. Die Einladungslinks funktionieren danach nicht mehr.",
     "abbrechen": "Abbrechen",
     "etwasIstSchiefgelaufenBitte": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
@@ -265,6 +266,9 @@
     "mitVorhandenemEventGuthaben": "Mit vorhandenem Event-Guthaben freischalten",
     "duHastEinEvent": "Du hast ein Event-Guthaben - es wird dafür verbraucht.",
     "deleteEventQuestion": "Möchtest du „{title}“ und die komplette Gästeliste dazu wirklich löschen?",
+    "deleteEventDataGone": "Alle gespeicherten Daten - Gästeliste, Abstimmung und Einstellungen - werden unwiderruflich gelöscht.",
+    "deleteEventFreeUsed": "Es zählt trotzdem als dein kostenloses Event: Ein neues kostenloses Event bekommst du danach nicht.",
+    "deleteEventPaidUsed": "Die Freischaltung gilt nur für dieses Event und lässt sich danach nicht für ein anderes nutzen.",
     "fixedDateHint": "Uhrzeit ist optional. „bis Datum“ nur für Events über mehrere Tage; liegt „bis“ bei einem Tag vor „von“, geht der Termin bis nach Mitternacht.",
     "lossGuests": "die Gästeliste mit {count, plural, one {# Eintrag} other {# Einträgen}}",
     "lossVotes": "{count, plural, one {# Stimme} other {# Stimmen}} der Terminabstimmung",
@@ -274,6 +278,8 @@
     "allDesigns": "Alle Designs",
     "unlockDesign": "Design freischalten",
     "noBadge": "Ohne GASTZILLA-Hinweis",
+    "lineUnlockedEvent": "Freigeschaltetes Event",
+    "lineTotal": "Gesamt",
     "onlyThisDesign": "Nur dieses Design - {price}",
     "unlocking": "Wird freigeschaltet ...",
     "namePlaceholder": "z. B. Geburtstagsfeier 2026",
@@ -929,5 +935,26 @@
       "theme": "Das Design",
       "no_badge": "Die Event-Seite ohne GASTZILLA-Hinweis"
     }
+  },
+  "planChoice": {
+    "title": "Kostenlos oder freigeschaltet?",
+    "intro": "Dein erstes Event ist kostenlos - dabei sind ein paar Funktionen begrenzt. Hier siehst du den Unterschied.",
+    "colFeature": "Funktion",
+    "colFree": "Kostenlos",
+    "colPaid": "Freigeschaltet",
+    "rowBasics": "Gästeliste, Einladungstext, Passwortschutz und Checkboxen für Gäste",
+    "rowColorDesigns": "Farbdesigns",
+    "rowPremiumDesigns": "Premium-Designs",
+    "rowPoll": "Termin abstimmen lassen",
+    "rowOpenDate": "Termin offen lassen",
+    "rowDateWindow": "Termin im Voraus",
+    "dateWindowValue": "bis {months} Monate",
+    "included": "Enthalten",
+    "notIncluded": "Nicht enthalten",
+    "freeKept": "Schaltest du jetzt frei, bleibt dir dein kostenloses Event für später.",
+    "noBadgeOption": "Ohne GASTZILLA-Hinweis (+{price})",
+    "noBadgeHint": "Das Logo „made with Gastzilla“ unten auf deiner Event-Seite fällt weg.",
+    "startFree": "Kostenlos starten",
+    "buyPaid": "Für {price} freischalten"
   }
 }

@@ -2,6 +2,7 @@ import { deletionDate, isDueForDeletion, stichtag } from "@/lib/event-lifecycle"
 import { dueMail, type LifecycleMail } from "@/lib/lifecycle-mails";
 import { deleteEventById, getAllLifecycleRows, markMailSent } from "@/repositories/event-repository";
 import { addDays } from "@/lib/date-poll";
+import { deleteExpiredUsedFreeEvents } from "@/repositories/entitlement-repository";
 import { deleteHelpUsageBefore } from "@/repositories/help-usage-repository";
 import { deletePendingReviewsCreatedBefore } from "@/repositories/review-repository";
 import { getUsersDueForFeedbackRequest, markFeedbackRequestSent } from "@/repositories/user-repository";
@@ -68,6 +69,12 @@ export async function runLifecycleJob(today: string): Promise<{ mailed: number; 
     await deleteHelpUsageBefore(today);
   } catch (error) {
     console.error("Lifecycle job: deleting help-chat counters failed:", error);
+  }
+  // A deleted account's used free event is remembered for one year.
+  try {
+    await deleteExpiredUsedFreeEvents();
+  } catch (error) {
+    console.error("Lifecycle job: forgetting used free events of deleted accounts failed:", error);
   }
   return { mailed, deleted };
 }
