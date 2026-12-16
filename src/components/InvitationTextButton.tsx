@@ -25,13 +25,13 @@ export function InvitationTextButton({ eventId, facts, card, className = "" }: I
     <>
       <Button
         variant="outline"
-        size="icon"
+        size="iconSm"
         className={className}
         onClick={() => setDialogOpen(true)}
         aria-label={t("invitationCardCreate")}
         title={t("invitationCardCreate")}
       >
-        <TextIcon />
+        <InvitationIcon />
       </Button>
       {dialogOpen ? (
         <InvitationCardDialog
@@ -45,16 +45,28 @@ export function InvitationTextButton({ eventId, facts, card, className = "" }: I
   );
 }
 
-// A "T" as used for text tools.
-function TextIcon() {
+// An envelope closed with a star seal: the invitation, for any occasion.
+function InvitationIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {/* Square, on the same 3-21 grid as the other footer icons. */}
+      <rect x="3" y="3" width="18" height="18" rx="2.5" />
+      {/* The flap stops short of the seal, so the star stands free. */}
+      <path d="M3.5 4.5l4 3.5M20.5 4.5l-4 3.5" />
       <path
-        d="M5 7V5h14v2M12 5v14M9 19h6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M12 8.2l1.2 3.14 3.37.18-2.62 2.11.87 3.25L12 15.05l-2.82 1.83.87-3.25-2.62-2.11 3.37-.18z"
+        fill="currentColor"
+        strokeWidth="1"
       />
     </svg>
   );

@@ -19,14 +19,14 @@ export const INSTAGRAM_URL = "https://www.instagram.com/gastzilla/";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 export const SITE_DESCRIPTION =
-  "Online-Einladung für Geburtstag, Hochzeit & Co. im Design, das zum Anlass passt: Link teilen, Gäste sagen selbst zu - ohne Konto, werbefrei.";
+  "Online-Einladung für Geburtstag, Hochzeit & Co. im passenden Design: als Link oder Karte mit QR-Code teilen, Gäste sagen selbst zu - ohne Konto, werbefrei.";
 
 // The start page's description per language (meta description, schema,
 // llms.txt).
 export const SITE_DESCRIPTIONS: Record<Locale, string> = {
   de: SITE_DESCRIPTION,
-  en: "Beautiful online invitations for birthdays, weddings and more: send a link, guests RSVP themselves - no account needed, no ads. Your first event is free.",
-  ru: "Красивые онлайн-приглашения на день рождения, свадьбу и любой праздник: отправьте ссылку - гости ответят сами, без регистрации. Без рекламы.",
+  en: "Beautiful online invitations for birthdays, weddings and more: share a link or a card with a QR code, guests RSVP themselves - no account, no ads.",
+  ru: "Красивые онлайн-приглашения на любой праздник: отправьте ссылку или открытку с QR-кодом - гости ответят сами, без регистрации. Без рекламы.",
 };
 
 // Last real text change of "Über uns" (sitemap, schema, visible date).

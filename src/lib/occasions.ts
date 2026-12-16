@@ -54,7 +54,7 @@ const OCCASIONS_HUB_DE: OccasionsHub = {
   description:
     "Ob Kindergeburtstag, Hochzeit oder Grillabend: Erstelle kostenlos eine digitale Einladung, teile den Link und sammle alle Zu- und Absagen in einer Gästeliste.",
   intro:
-    "Egal, was du feierst: Mit GASTZILLA bekommt jeder Anlass seine eigene Einladungsseite im passenden Design. Deine Gäste sagen per Link zu oder ab, ohne Konto, ohne App und ohne Zusagen-Chaos im Gruppenchat. Steht der Termin noch nicht fest, stimmen sie vorher einfach darüber ab.",
+    "Egal, was du feierst: Mit GASTZILLA bekommt jeder Anlass seine eigene Einladungsseite im passenden Design. Deine Gäste sagen per Link zu oder ab, ohne Konto, ohne App und ohne Zusagen-Chaos im Gruppenchat. Steht der Termin noch nicht fest, stimmen sie vorher einfach darüber ab. Verschicken kannst du die Einladung als Nachricht oder als Einladungskarte mit QR-Code - auch zum Ausdrucken.",
 };
 
 const OCCASIONS_DE: OccasionContent[] = [
@@ -274,7 +274,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       },
       {
         title: "Ein Link für alle Familien",
-        text: "Teilt den Link per WhatsApp, Signal, Telegram oder E-Mail, oder schreibt ihn in den Elternbrief.",
+        text: "Teilt den Link per WhatsApp, Signal, Telegram oder E-Mail - oder druckt die Einladung als Karte mit QR-Code für den Elternbrief oder den Aushang.",
       },
       {
         title: "Zeitfenster im Blick",
@@ -312,7 +312,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Es reicht ein kostenloses Konto für die Person, die das Fest organisiert. Familien brauchen kein Konto und keine App.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "graduation",
@@ -1780,7 +1780,7 @@ const OCCASIONS_DE: OccasionContent[] = [
       {
         question: "Ist die Terminabstimmung kostenlos?",
         answer:
-          "Nein, die Terminabstimmung ist bei GASTZILLA ein kostenpflichtiges Extra. Kostenlos ist dein erstes Event mit festem Termin, inklusive Gästeliste, Einladungstext und Teilen.",
+          "Nein, die Terminabstimmung ist bei GASTZILLA ein kostenpflichtiges Extra. Kostenlos ist dein erstes Event mit festem Termin, inklusive Gästeliste, Einladung als Text oder Bild mit QR-Code und Teilen.",
       },
       {
         question: "Was passiert, wenn ich den Termin festlege?",
@@ -1788,7 +1788,7 @@ const OCCASIONS_DE: OccasionContent[] = [
           "Die Abstimmung endet. Wer den Termin angehakt hat, steht als Zusage in der Gästeliste, alle anderen als Absage. Gäste können ihren Eintrag danach wie gewohnt ergänzen, etwa um Begleitpersonen oder Mitbringsel.",
       },
     ],
-    updated: "2026-11-02",
+    updated: "2026-12-16",
   },
 ];
 

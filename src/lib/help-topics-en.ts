@@ -71,7 +71,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "share-link",
     question: "How do I share the invitation?",
     answer:
-      "Tap the share icon at the bottom of your event page. On a phone your device's share menu opens, e.g. for WhatsApp, Signal or Telegram; otherwise you pick from a list or copy the link. You get a ready-made invitation text with title, date, location and link via “Create invitation text” - you adjust the greeting and sign-off.",
+      "The easiest way is “Create invitation” at the bottom of your event page: the title, date, location and link are already in, and you can change the greeting, opening line and sign-off. Then send it as a message (“Share text” or “Copy text”) or as a picture - an invitation card in your event's design with a QR code (“Share picture” or “Save picture”, handy for printing too). For a password-protected event, a tick box decides whether the password goes into the invitation. To share just the link, tap the share icon: on a phone your device's share menu opens, e.g. for WhatsApp, Signal or Telegram; otherwise you pick from a list or copy the link. The QR icon next to it shows a QR code for the invitation - for people to scan on the spot, or to save as an image.",
     inCatalog: true,
   },
   {

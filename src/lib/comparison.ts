@@ -85,7 +85,8 @@ const COMPARISON_DE: Comparison = {
         "du deinen Gästen eigene Fragen stellen willst, passend zum Anlass - etwa nach Essenswunsch, Übernachtung oder Kindern (bis zu fünf Ja/Nein-Fragen, Gäste haken selbst an)",
         "auch Gäste außerhalb deiner Chatgruppe dabei sind - sie brauchen nur den Link, kein Konto und keine App",
         "erst der Termin abgestimmt werden soll (zwei bis vier Vorschläge) und die Stimmen danach direkt zur Gästeliste werden",
-        "du den Einladungstext nicht selbst schreiben willst - Titel, Datum, Ort und Link sind schon drin, Anrede und Gruß passt du an",
+        "du die Einladung nicht selbst schreiben willst - Titel, Datum, Ort und Link sind schon drin, Anrede und Gruß passt du an",
+        "du die Einladung auch als Bild verschicken oder ausdrucken möchtest - als Einladungskarte im passenden Design, mit QR-Code statt Link",
         "du bei jeder Zu- oder Absage eine E-Mail bekommen möchtest, statt im Chat nachzuzählen",
         "dir Privatsphäre wichtig ist - werbefrei, ohne Tracking-Cookies, Daten in der EU gespeichert, auf Wunsch mit Passwort",
       ],
@@ -130,7 +131,7 @@ const COMPARISON_DE: Comparison = {
   ],
   disclaimer:
     "Stand: Oktober 2026. WhatsApp ist eine Marke der WhatsApp LLC, Doodle eine Marke der Doodle AG. Angaben zu anderen Diensten ohne Gewähr - ihre Funktionen können sich ändern.",
-  updated: "2026-12-13",
+  updated: "2026-12-16",
 };
 
 const COMPARISONS: Record<Locale, Comparison> = { de: COMPARISON_DE, en: COMPARISON_EN, ru: COMPARISON_RU };

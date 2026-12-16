@@ -10,6 +10,7 @@ import {
   invitationCardFileName,
   invitationCardLines,
   layoutInvitationCard,
+  parseShadow,
 } from "@/lib/invitation-card";
 import { type InvitationFacts, parseStoredWording, type WordingKey } from "@/lib/invitation-text";
 
@@ -171,17 +172,28 @@ describe("layoutInvitationCard", () => {
     expect(Math.abs(top - (CARD.height - end))).toBeLessThanOrEqual(1);
   });
 
-  it("fits the longest wording and facts on the card", () => {
-    const { items, scale } = layoutInvitationCard(longest, measure);
-    expect(bottom(items.at(-1)!)).toBeLessThanOrEqual(CARD.height - CARD.padding);
-    expect(items[0].top).toBeGreaterThanOrEqual(CARD.padding);
+  it("fits the longest wording and facts in the box on the card", () => {
+    const { items, scale, box } = layoutInvitationCard(longest, measure);
+    expect(box.y).toBeGreaterThanOrEqual(CARD.marginY);
+    expect(box.y + box.height).toBeLessThanOrEqual(CARD.height - CARD.marginY);
+    expect(items[0].top).toBeGreaterThanOrEqual(box.y + CARD.boxPadding);
+    expect(bottom(items.at(-1)!)).toBeLessThanOrEqual(box.y + box.height - CARD.boxPadding);
     expect(scale).toBeGreaterThanOrEqual(0.7);
   });
 
-  it("keeps every line inside the middle column, clear of the graphics", () => {
-    const { items, column } = layoutInvitationCard(longest, measure);
-    expect(column.x).toBeGreaterThanOrEqual(CARD.side);
-    expect(column.x + column.width).toBeLessThanOrEqual(CARD.width - CARD.side);
+  it("wraps the box tightly around the content, centred on the card", () => {
+    const { items, box } = layoutInvitationCard(invitationCardBlocks(facts, cardWordingDefaults("de"), "de"), measure);
+    expect(items[0].top).toBe(box.y + CARD.boxPadding);
+    expect(bottom(items.at(-1)!)).toBeCloseTo(box.y + box.height - CARD.boxPadding, 5);
+    expect(Math.abs(box.y - (CARD.height - box.y - box.height))).toBeLessThanOrEqual(1);
+    expect(box.x).toBe(CARD.marginX);
+    expect(box.x + box.width).toBe(CARD.width - CARD.marginX);
+  });
+
+  it("keeps every line inside the box", () => {
+    const { items, column, box } = layoutInvitationCard(longest, measure);
+    expect(column.x).toBe(box.x + CARD.boxPadding);
+    expect(column.x + column.width).toBe(box.x + box.width - CARD.boxPadding);
     for (const item of items) {
       if (item.kind !== "text") continue;
       for (const line of item.lines) expect(measure(line, item.role, item.fontSize)).toBeLessThanOrEqual(column.width);
@@ -205,8 +217,9 @@ describe("layoutInvitationCard", () => {
       { greeting: "g".repeat(40), intro: "Wort ".repeat(24), callToAction: "Wort ".repeat(24), closing: "Wort ".repeat(16) },
       "de",
     );
-    const { items } = layoutInvitationCard(blocks, wide);
-    expect(bottom(items.at(-1)!)).toBeLessThanOrEqual(CARD.height - CARD.padding);
+    const { items, box } = layoutInvitationCard(blocks, wide);
+    expect(bottom(items.at(-1)!)).toBeLessThanOrEqual(CARD.height - CARD.marginY - CARD.boxPadding);
+    expect(box.y + box.height).toBeLessThanOrEqual(CARD.height - CARD.marginY);
   });
 
   it("keeps the code large enough to scan", () => {
@@ -220,5 +233,22 @@ describe("layoutInvitationCard", () => {
       (item) => item.kind === "qr",
     );
     expect(qr?.kind === "qr" && qr.size).toBe(320);
+  });
+});
+
+describe("parseShadow", () => {
+  it("reads the design's box-shadow", () => {
+    expect(parseShadow("0 18px 40px rgba(36, 53, 40, 0.12)")).toEqual({
+      x: 0,
+      y: 18,
+      blur: 40,
+      color: "rgba(36, 53, 40, 0.12)",
+    });
+  });
+
+  it("gives up on anything else", () => {
+    expect(parseShadow("")).toBeNull();
+    expect(parseShadow(undefined)).toBeNull();
+    expect(parseShadow("none")).toBeNull();
   });
 });

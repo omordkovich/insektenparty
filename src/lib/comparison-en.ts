@@ -50,6 +50,7 @@ export const COMPARISON_EN: Comparison = {
         "some guests aren't in your group chat - they only need the link, no account and no app",
         "you want to agree on the date first (two to four suggestions) and have the votes turn straight into the guest list",
         "you'd rather not write the invitation yourself - title, date, place and link are filled in, you just tweak the greeting and sign-off",
+        "you'd like to send the invitation as a picture or print it - an invitation card in a matching design, with a QR code instead of the link",
         "you'd like an email for every yes or no instead of counting replies in the chat",
         "privacy matters to you - no ads, no tracking cookies, data stored in the EU, with a password if you like",
       ],
@@ -94,5 +95,5 @@ export const COMPARISON_EN: Comparison = {
   ],
   disclaimer:
     "As of October 2026. WhatsApp is a trademark of WhatsApp LLC, Doodle a trademark of Doodle AG. Information about other services without guarantee - their features may change.",
-  updated: "2026-12-13",
+  updated: "2026-12-16",
 };

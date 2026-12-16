@@ -92,10 +92,15 @@ export function InvitationCardDialog({ eventId, facts, card, onCloseAction }: In
 
   function buildPng(): Promise<Blob> {
     const style = headingRef.current ? getComputedStyle(headingRef.current) : null;
+    const variable = (name: string) => style?.getPropertyValue(name).trim() ?? "";
     return renderInvitationCard({
       qr,
       blocks,
-      ...qrColors((name) => style?.getPropertyValue(name) ?? ""),
+      ...qrColors(variable),
+      page: { top: variable("--bg-top"), mid: variable("--bg-mid"), bottom: variable("--bg-bottom") },
+      surface: variable("--surface"),
+      edge: variable("--leaf"),
+      shadow: variable("--shadow"),
       displayFont: style?.fontFamily || "sans-serif",
       displayWeight: style?.fontWeight || "700",
       bodyFont: getComputedStyle(document.body).fontFamily || "sans-serif",

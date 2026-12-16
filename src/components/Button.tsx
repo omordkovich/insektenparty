@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 export type ButtonVariant = "primary" | "secondary" | "outline" | "danger" | "outline-danger";
-export type ButtonSize = "md" | "lg" | "icon";
+export type ButtonSize = "md" | "lg" | "icon" | "iconSm";
 
 type ButtonProps = {
   variant?: ButtonVariant;
@@ -28,6 +28,8 @@ const sizeClasses: Record<ButtonSize, string> = {
   md: "min-h-11 rounded-xl px-4",
   lg: "min-h-12 rounded-2xl px-6 text-base",
   icon: "min-h-11 min-w-11 rounded-xl",
+  /** Tighter icon button for rows of them (the event page footer). */
+  iconSm: "min-h-9 min-w-9 rounded-lg",
 };
 
 // Only the properties the variants actually change on hover/disable are

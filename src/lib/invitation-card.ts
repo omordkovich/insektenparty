@@ -114,15 +114,19 @@ export function invitationCardBlocks(facts: InvitationFacts, wording: Invitation
   return blocks;
 }
 
-/** The card in pixels: postcard proportions (1:√2, prints as A6). The
- *  design's side graphics fill a strip of `side` on each edge; the text
- *  keeps `gutter` away from them. Sizes are at scale 1. */
+/** The card in pixels: postcard proportions (1:√2, prints as A6). Like
+ *  the event page: the design's background with its side graphics whole,
+ *  and the text in a translucent box (the design's container surface)
+ *  that keeps `marginX`/`marginY` from the card's edges and `boxPadding`
+ *  around the text. Sizes are at scale 1. */
 export const CARD = {
   width: 1080,
   height: 1528,
-  side: 190,
-  gutter: 24,
-  padding: 72,
+  marginX: 80,
+  marginY: 56,
+  boxPadding: 56,
+  /** Corner radius of the box (2rem on the page). */
+  radius: 48,
   gap: 20,
   /** Around the code and before the small print. */
   qrGap: 32,
@@ -153,25 +157,37 @@ export type CardItem =
   | { kind: "text"; role: CardRole; lines: string[]; fontSize: number; lineHeight: number; top: number }
   | { kind: "qr"; top: number; size: number };
 
-export type CardLayout = { items: CardItem[]; scale: number; column: { x: number; width: number } };
+export type CardBox = { x: number; y: number; width: number; height: number };
 
-/** Places the blocks in the middle column, vertically centred. Nothing is
- *  cut but the event name (three lines at most): when the text is too long,
- *  everything shrinks step by step instead. */
+export type CardLayout = {
+  items: CardItem[];
+  scale: number;
+  /** Where the text goes: the box minus its padding. */
+  column: { x: number; width: number };
+  /** The translucent box, as tall as its content and vertically centred. */
+  box: CardBox;
+};
+
+/** Places the blocks in the box, vertically centred on the card. Nothing
+ *  is cut but the event name (three lines at most): when the text is too
+ *  long, everything shrinks step by step instead. */
 export function layoutInvitationCard(blocks: CardBlock[], measure: CardMeasure): CardLayout {
-  const column = { x: CARD.side + CARD.gutter, width: CARD.width - 2 * (CARD.side + CARD.gutter) };
-  const available = CARD.height - 2 * CARD.padding;
+  const inset = CARD.marginX + CARD.boxPadding;
+  const column = { x: inset, width: CARD.width - 2 * inset };
+  const available = CARD.height - 2 * (CARD.marginY + CARD.boxPadding);
   let layout = place(blocks, measure, column.width, 1);
   for (let step = 1; layout.height > available; step++) {
     const scale = Math.round((1 - step * 0.05) * 100) / 100;
     if (scale < MIN_SCALE) break;
     layout = place(blocks, measure, column.width, scale);
   }
-  const offset = Math.max(CARD.padding, (CARD.height - layout.height) / 2);
+  const height = layout.height + 2 * CARD.boxPadding;
+  const y = Math.max(CARD.marginY, (CARD.height - height) / 2);
   return {
-    items: layout.items.map((item) => ({ ...item, top: item.top + offset })),
+    items: layout.items.map((item) => ({ ...item, top: item.top + y + CARD.boxPadding })),
     scale: layout.scale,
     column,
+    box: { x: CARD.marginX, y, width: CARD.width - 2 * CARD.marginX, height },
   };
 }
 
@@ -210,4 +226,12 @@ function place(blocks: CardBlock[], measure: CardMeasure, width: number, scale: 
     y += lines.length * lineHeight;
   });
   return { items, height: y, scale };
+}
+
+/** A CSS box-shadow ("0 18px 40px rgba(...)") as canvas shadow settings;
+ *  null for anything else. */
+export function parseShadow(shadow: string | undefined): { x: number; y: number; blur: number; color: string } | null {
+  const match = /^\s*(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+([\d.]+)(?:px)?\s+(.+?)\s*$/.exec(shadow ?? "");
+  if (!match) return null;
+  return { x: Number(match[1]), y: Number(match[2]), blur: Number(match[3]), color: match[4] };
 }

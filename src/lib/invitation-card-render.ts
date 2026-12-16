@@ -1,16 +1,24 @@
 "use client";
 
 import { loadImage } from "@/lib/canvas-image";
-import { CARD, type CardBlock, type CardRole, layoutInvitationCard } from "@/lib/invitation-card";
+import { CARD, type CardBlock, type CardRole, layoutInvitationCard, parseShadow } from "@/lib/invitation-card";
 import { qrSvgMarkup, type QrCode } from "@/lib/qr-svg";
 
 export type CardRenderOptions = {
   qr: QrCode;
   blocks: CardBlock[];
   /** The design's heading colour (--leaf-dark) and card colour
-   *  (--surface-solid), as for the QR picture. */
+   *  (--surface-solid), as for the QR picture: text and code. */
   color: string;
   background: string;
+  /** The design's page background (--bg-top/-mid/-bottom), its
+   *  translucent container surface (--surface), the container's edge
+   *  colour (--leaf, drawn at 20 %) and shadow (--shadow). Missing values
+   *  fall back to the card colour and no edge or shadow. */
+  page?: { top: string; mid: string; bottom: string };
+  surface?: string;
+  edge?: string;
+  shadow?: string;
   /** CSS font families of the design's headings and body text. */
   displayFont: string;
   bodyFont: string;
@@ -21,8 +29,9 @@ export type CardRenderOptions = {
 };
 
 const SMALL_OPACITY = 0.75;
-/** Width of the fade at the inner edge of the side graphics. */
-const FADE = 48;
+/** The container's edge on the page: --leaf at 20 % (border-leaf/20). */
+const EDGE_OPACITY = 0.2;
+const EDGE_WIDTH = 2;
 
 /** The same colour, fully transparent - a gradient from "transparent"
  *  would pass through grey. Resolved by the canvas itself, so any CSS
@@ -90,31 +99,54 @@ export async function renderInvitationCard(options: CardRenderOptions): Promise<
   canvas.width = CARD.width;
   canvas.height = CARD.height;
   // Resizing the canvas resets its state.
-  context.fillStyle = background;
+  // The page background: the design's gradient from top to bottom.
+  const { page } = options;
+  if (page?.top && page.mid && page.bottom) {
+    const gradient = context.createLinearGradient(0, 0, 0, CARD.height);
+    gradient.addColorStop(0, page.top);
+    gradient.addColorStop(0.42, page.mid);
+    gradient.addColorStop(1, page.bottom);
+    context.fillStyle = gradient;
+  } else {
+    context.fillStyle = background;
+  }
   context.fillRect(0, 0, CARD.width, CARD.height);
 
-  // The side graphics at card height, anchored at the outer edge and cut
-  // where the text column begins - like the event page on narrow screens.
-  const strip = CARD.side + CARD.gutter / 2;
+  // The side graphics whole, anchored at the bottom corners like on the
+  // event page: as tall as the card allows, each at most half its width.
   for (const [image, side] of [
     [left, "left"],
     [right, "right"],
   ] as const) {
-    if (!image) continue;
-    const scale = CARD.height / image.naturalHeight;
-    const sourceWidth = Math.min(image.naturalWidth, strip / scale);
-    const sourceX = side === "left" ? 0 : image.naturalWidth - sourceWidth;
-    const width = sourceWidth * scale;
-    const x = side === "left" ? 0 : CARD.width - width;
-    context.drawImage(image, sourceX, 0, sourceWidth, image.naturalHeight, x, 0, width, CARD.height);
-    // A soft inner edge instead of a hard cut through the graphic.
-    const inner = side === "left" ? width : CARD.width - width;
-    const fadeStart = side === "left" ? inner - FADE : inner + FADE;
-    const fade = context.createLinearGradient(fadeStart, 0, inner, 0);
-    fade.addColorStop(0, withAlpha(background, 0));
-    fade.addColorStop(1, background);
-    context.fillStyle = fade;
-    context.fillRect(Math.min(fadeStart, inner), 0, FADE, CARD.height);
+    if (!image?.naturalWidth || !image.naturalHeight) continue;
+    const scale = Math.min(CARD.height / image.naturalHeight, CARD.width / 2 / image.naturalWidth);
+    const width = image.naturalWidth * scale;
+    const height = image.naturalHeight * scale;
+    context.drawImage(image, side === "left" ? 0 : CARD.width - width, CARD.height - height, width, height);
+  }
+
+  // The text's box: the design's translucent container surface with its
+  // edge and shadow, over the graphics.
+  const { box } = layout;
+  const shadow = parseShadow(options.shadow);
+  context.save();
+  context.beginPath();
+  context.roundRect(box.x, box.y, box.width, box.height, CARD.radius);
+  if (shadow) {
+    context.shadowOffsetX = shadow.x;
+    context.shadowOffsetY = shadow.y;
+    context.shadowBlur = shadow.blur;
+    context.shadowColor = shadow.color;
+  }
+  context.fillStyle = options.surface || withAlpha(background, 0.85);
+  context.fill();
+  context.restore();
+  if (options.edge) {
+    context.beginPath();
+    context.roundRect(box.x, box.y, box.width, box.height, CARD.radius);
+    context.strokeStyle = withAlpha(options.edge, EDGE_OPACITY);
+    context.lineWidth = EDGE_WIDTH;
+    context.stroke();
   }
 
   const centre = layout.column.x + layout.column.width / 2;

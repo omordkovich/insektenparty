@@ -124,13 +124,13 @@ export function ShareQrCode({ qr, url, slug, title }: ShareQrCodeProps) {
     <>
       <Button
         variant="outline"
-        size="icon"
+        size="iconSm"
         className="bg-surface"
         onClick={() => setOpen(true)}
         aria-label={t("qrOpen")}
         title={t("qrOpen")}
       >
-        <QrIcon />
+        <QrIcon size={24} />
       </Button>
       {open ? (
         <Modal titleId={titleId} onCloseAction={close}>

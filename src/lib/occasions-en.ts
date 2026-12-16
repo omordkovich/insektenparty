@@ -12,7 +12,7 @@ export const OCCASIONS_HUB_EN: OccasionsHub = {
   description:
     "Kids' party, wedding or BBQ: create a free online invitation, share the link and collect every RSVP in one guest list. Guests need no app or account.",
   intro:
-    "Whatever you're celebrating, GASTZILLA gives every occasion its own invitation page in a matching design. Your guests reply yes or no via the link, no account, no app and no RSVP chaos in the group chat. If the date isn't fixed yet, they simply vote on it first.",
+    "Whatever you're celebrating, GASTZILLA gives every occasion its own invitation page in a matching design. Your guests reply yes or no via the link, no account, no app and no RSVP chaos in the group chat. If the date isn't fixed yet, they simply vote on it first. Send the invitation as a message or as an invitation card with a QR code - you can print it too.",
 };
 
 export const OCCASIONS_EN: OccasionContent[] = [
@@ -232,7 +232,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       },
       {
         title: "One link for every family",
-        text: "Share the link via WhatsApp, Signal, Telegram or email, or print it in the letter to parents.",
+        text: "Share the link via WhatsApp, Signal, Telegram or email - or print the invitation as a card with a QR code for the letter home or the noticeboard.",
       },
       {
         title: "Time slots in view",
@@ -270,7 +270,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "A free account for the person organising the event is enough. Families need no account and no app.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
   {
     id: "graduation",
@@ -1734,7 +1734,7 @@ export const OCCASIONS_EN: OccasionContent[] = [
       {
         question: "Is the date poll free?",
         answer:
-          "No, the date poll is a paid extra on GASTZILLA. Your first event with a fixed date is free, with guest list, invitation text and sharing included.",
+          "No, the date poll is a paid extra on GASTZILLA. Your first event with a fixed date is free, with the guest list, the invitation as a message or a picture with a QR code, and sharing included.",
       },
       {
         question: "What happens when I lock in the date?",
@@ -1742,6 +1742,6 @@ export const OCCASIONS_EN: OccasionContent[] = [
           "The poll ends. Anyone who ticked the date appears as a yes in the guest list, everyone else as a no. Guests can then complete their entry as usual, adding plus-ones or what they're bringing, for example.",
       },
     ],
-    updated: "2026-12-13",
+    updated: "2026-12-16",
   },
 ];

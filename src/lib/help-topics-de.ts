@@ -72,7 +72,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "share-link",
     question: "Wie teile ich die Einladung?",
     answer:
-      "Tippe unten auf deiner Event-Seite auf das Teilen-Symbol. Auf dem Handy öffnet sich die Teilen-Auswahl deines Geräts, z. B. für WhatsApp, Signal oder Telegram; sonst wählst du aus einer Liste oder kopierst den Link. Einen fertigen Einladungstext mit Titel, Datum, Ort und Link bekommst du über „Einladungstext erstellen“ - Anrede und Gruß passt du an.",
+      "Am einfachsten über „Einladung erstellen“ unten auf deiner Event-Seite: Titel, Datum, Ort und Link sind schon drin, Anrede, Einleitung und Gruß passt du an. Dann verschickst du die Einladung als Nachricht („Text teilen“ oder „Text kopieren“) oder als Bild - eine Einladungskarte im Design deines Events mit QR-Code („Bild teilen“ oder „Bild speichern“, z. B. zum Ausdrucken). Bei einem Event mit Passwort entscheidest du per Haken, ob das Passwort in der Einladung steht. Nur den Link teilst du über das Teilen-Symbol: Auf dem Handy öffnet sich die Teilen-Auswahl deines Geräts, z. B. für WhatsApp, Signal oder Telegram; sonst wählst du aus einer Liste oder kopierst den Link. Über das QR-Symbol daneben zeigst du den QR-Code zur Einladung - zum Scannen vor Ort oder als Bild zum Speichern.",
     inCatalog: true,
   },
   {

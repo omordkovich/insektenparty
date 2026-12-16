@@ -9,7 +9,7 @@ export const FAQ: FaqItem[] = [
   {
     question: "Ist GASTZILLA kostenlos?",
     answer:
-      "Dein erstes Event ist kostenlos: Jedes Konto bekommt einmalig ein Event mit festem Termin, der höchstens drei Monate nach dem Erstellen liegt, mit Gästeliste, Einladungstext, Passwortschutz und den Farbdesigns. Terminabstimmung, ein noch offener Termin, Termine bis zwölf Monate nach dem Erstellen und eine Event-Seite ohne „made with Gastzilla“-Logo sind kostenpflichtige Extras, ebenso die Premium-Designs. Weitere Events kannst du jederzeit dazukaufen.",
+      "Dein erstes Event ist kostenlos: Jedes Konto bekommt einmalig ein Event mit festem Termin, der höchstens drei Monate nach dem Erstellen liegt, mit Gästeliste, Einladung als Text oder Bild mit QR-Code, Passwortschutz und den Farbdesigns. Terminabstimmung, ein noch offener Termin, Termine bis zwölf Monate nach dem Erstellen und eine Event-Seite ohne „made with Gastzilla“-Logo sind kostenpflichtige Extras, ebenso die Premium-Designs. Weitere Events kannst du jederzeit dazukaufen.",
   },
   {
     question: "Wie lange bleibt mein Event gespeichert?",
@@ -43,12 +43,17 @@ export const FAQ: FaqItem[] = [
   {
     question: "Kann ich mein Event mit einem Passwort schützen?",
     answer:
-      "Ja. Hake beim Erstellen oder später in den Event-Einstellungen „Passwortgeschützt“ an und lege ein Passwort fest. Ohne Passwort sehen Besucher nur den Titel, aber keine Gästeliste, kein Datum und keinen Ort. Im Einladungstext steht das Passwort automatisch, und wer es nicht hat, kann es über die Event-Seite bei dir anfragen.",
+      "Ja. Hake beim Erstellen oder später in den Event-Einstellungen „Passwortgeschützt“ an und lege ein Passwort fest. Ohne Passwort sehen Besucher nur den Titel, aber keine Gästeliste, kein Datum und keinen Ort. Das Passwort kann direkt in deiner Einladung stehen - als Text wie als Bild - oder du schickst es extra mit. Wer es nicht hat, kann es über die Event-Seite bei dir anfragen.",
   },
   {
     question: "Muss ich den Einladungstext selbst schreiben?",
     answer:
-      "Nein. Auf deiner Event-Seite setzt GASTZILLA automatisch einen Einladungstext mit Titel, Datum, Ort und Link zusammen. Anrede und Gruß passt du nach Wunsch an und kopierst oder teilst den Text mit einem Klick. Nach einer Terminabstimmung gibt es ebenso einen fertigen Text, der allen den festgelegten Termin mitteilt.",
+      "Nein. Tippe auf deiner Event-Seite auf „Einladung erstellen“: GASTZILLA setzt die Einladung mit Titel, Datum, Ort und Link schon zusammen. Anrede, Einleitung und Gruß änderst du nach Wunsch und schickst die Einladung dann als Nachricht - Text teilen oder kopieren - oder als Bild. Nach einer Terminabstimmung gibt es ebenso einen fertigen Text, der allen den festgelegten Termin mitteilt.",
+  },
+  {
+    question: "Kann ich die Einladung als Bild mit QR-Code verschicken?",
+    answer:
+      "Ja. Über „Einladung erstellen“ auf deiner Event-Seite wird deine Einladung auch zum Bild: eine Einladungskarte im Design deines Events, mit Titel, Termin, Ort und einem QR-Code statt des Links. Du teilst sie direkt per WhatsApp & Co. oder speicherst sie, zum Beispiel zum Ausdrucken. Gäste scannen den Code mit der Handykamera und landen sofort auf deiner Einladung. Den QR-Code allein gibt es für jedes Event über das QR-Symbol unten auf der Event-Seite.",
   },
   {
     question: "Gibt es Werbung?",
@@ -62,7 +67,7 @@ const FAQ_EN: FaqItem[] = [
   {
     question: "Is GASTZILLA free?",
     answer:
-      "Your first event is on us: every account gets one free event with a fixed date up to three months ahead, including the guest list, invitation text, password protection and the colour designs. Date polls, leaving the date open, dates up to twelve months ahead, removing the “made with Gastzilla” logo and the premium designs are paid extras. You can buy more events whenever you need them.",
+      "Your first event is on us: every account gets one free event with a fixed date up to three months ahead, including the guest list, the invitation as a message or a picture with a QR code, password protection and the colour designs. Date polls, leaving the date open, dates up to twelve months ahead, removing the “made with Gastzilla” logo and the premium designs are paid extras. You can buy more events whenever you need them.",
   },
   {
     question: "How long is my event stored?",
@@ -96,12 +101,17 @@ const FAQ_EN: FaqItem[] = [
   {
     question: "Can I password-protect my event?",
     answer:
-      "Yes. Tick “Password-protected” when you create the event, or later in its settings, and choose a password. Without it, visitors only see the title - not the guest list, date or location. The password is added to your invitation text automatically, and anyone who doesn't have it can ask you for it on the event page.",
+      "Yes. Tick “Password-protected” when you create the event, or later in its settings, and choose a password. Without it, visitors only see the title - not the guest list, date or location. The password can go right into your invitation - message or picture - or you can send it separately. Anyone who doesn't have it can ask you for it on the event page.",
   },
   {
     question: "Do I have to write the invitation myself?",
     answer:
-      "No. GASTZILLA writes an invitation for you on your event page, with the title, date, location and link already in. Tweak the greeting and sign-off if you like, then copy or share it in one click. After a date poll, there's a ready-made message announcing the chosen date too.",
+      "No. Tap “Create invitation” on your event page and GASTZILLA has it written for you, with the title, date, location and link already in. Change the greeting, opening line and sign-off if you like, then send it as a message - share or copy the text - or as a picture. After a date poll, there's a ready-made message announcing the chosen date too.",
+  },
+  {
+    question: "Can I send the invitation as a picture with a QR code?",
+    answer:
+      "Yes. Hit “Create invitation” on your event page and you can send it as a picture too: an invitation card in your event's design, with the title, date, location and a QR code instead of the link. Share it straight to WhatsApp and the like, or save it - to print out, for example. Guests just point their phone camera at the code and they're on your invitation. Every event also has the QR code on its own - tap the QR icon at the bottom of the event page.",
   },
   {
     question: "Are there any ads?",
@@ -114,7 +124,7 @@ const FAQ_RU: FaqItem[] = [
   {
     question: "GASTZILLA - это бесплатно?",
     answer:
-      "Первое мероприятие - за наш счёт: каждый аккаунт один раз получает бесплатное мероприятие с точной датой не дальше чем через три месяца, со списком гостей, текстом приглашения, защитой паролем и цветными дизайнами. Голосование за дату, открытая дата, дата на срок до двенадцати месяцев, страница без логотипа «made with Gastzilla» и премиум-дизайны - платные опции. Дополнительные мероприятия можно докупить в любой момент.",
+      "Первое мероприятие - за наш счёт: каждый аккаунт один раз получает бесплатное мероприятие с точной датой не дальше чем через три месяца, со списком гостей, приглашением текстом или картинкой с QR-кодом, защитой паролем и цветными дизайнами. Голосование за дату, открытая дата, дата на срок до двенадцати месяцев, страница без логотипа «made with Gastzilla» и премиум-дизайны - платные опции. Дополнительные мероприятия можно докупить в любой момент.",
   },
   {
     question: "Как долго хранится моё мероприятие?",
@@ -148,12 +158,17 @@ const FAQ_RU: FaqItem[] = [
   {
     question: "Можно ли защитить мероприятие паролем?",
     answer:
-      "Да. Отметьте «Защитить паролем» при создании мероприятия или позже в настройках и придумайте пароль. Без него посетители видят только название - ни списка гостей, ни даты, ни места. Пароль сам попадает в текст приглашения, а кто его не знает, может попросить его у вас прямо на странице мероприятия.",
+      "Да. Отметьте «Защитить паролем» при создании мероприятия или позже в настройках и придумайте пароль. Без него посетители видят только название - ни списка гостей, ни даты, ни места. Пароль можно указать прямо в приглашении - и в тексте, и на картинке - или отправить отдельно. Кто его не знает, может попросить его у вас прямо на странице мероприятия.",
   },
   {
     question: "Нужно ли самому писать текст приглашения?",
     answer:
-      "Нет. GASTZILLA сам составит приглашение на странице мероприятия - с названием, датой, местом и ссылкой. Приветствие и подпись можно поменять, а потом скопировать или отправить текст одним кликом. После голосования за дату тоже есть готовое сообщение с выбранной датой.",
+      "Нет. Нажмите «Создать приглашение» на странице мероприятия - GASTZILLA уже подставит название, дату, место и ссылку. Приветствие, вступление и подпись можно поменять, а потом отправить приглашение сообщением (текст можно сразу отправить или скопировать) или картинкой. После голосования за дату тоже есть готовое сообщение с выбранной датой.",
+  },
+  {
+    question: "Можно ли отправить приглашение картинкой с QR-кодом?",
+    answer:
+      "Да. Нажмите «Создать приглашение» на странице мероприятия - и приглашение можно отправить картинкой: открытка в дизайне вашего мероприятия с названием, датой, местом и QR-кодом вместо ссылки. Её можно сразу отправить в WhatsApp и другие мессенджеры или сохранить, например чтобы распечатать. Гостю достаточно навести камеру телефона на код - и приглашение откроется. Сам QR-код есть у каждого мероприятия: значок QR внизу страницы мероприятия.",
   },
   {
     question: "Есть ли реклама?",

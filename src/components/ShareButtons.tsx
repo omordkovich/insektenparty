@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { buildShareText } from "@/lib/share";
-import { Button } from "./Button";
+import { Button, type ButtonSize } from "./Button";
 import { ShareDialog } from "./ShareDialog";
 
 type ShareProps = {
@@ -13,6 +13,7 @@ type ShareProps = {
    *  neighbouring edit button uses (bg-surface on event pages, bg-field in
    *  the event list), so all icon buttons in a row look identical. */
   className?: string;
+  size?: ButtonSize;
 };
 
 // The share button (event page footer); children are extra icon buttons
@@ -21,13 +22,13 @@ type ShareProps = {
 export function ShareButtons({ children, ...props }: ShareProps & { children?: ReactNode }) {
   return (
     <div className="flex gap-2">
-      <ShareButton {...props} />
+      <ShareButton {...props} size="iconSm" />
       {children}
     </div>
   );
 }
 
-export function ShareButton({ url, title, className = "" }: ShareProps) {
+export function ShareButton({ url, title, className = "", size = "icon" }: ShareProps) {
   const t = useTranslations("event");
   const locale = useLocale();
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -52,13 +53,13 @@ export function ShareButton({ url, title, className = "" }: ShareProps) {
     <>
       <Button
         variant="outline"
-        size="icon"
+        size={size}
         className={className}
         onClick={handleShare}
         aria-label={t("shareTitle", { title: title || t("event") })}
         title={t("teilen")}
       >
-        <ShareIcon />
+        <ShareIcon size={size === "iconSm" ? 24 : 18} />
       </Button>
       {dialogOpen ? (
         <ShareDialog url={url} title={title} onCloseAction={() => setDialogOpen(false)} />
@@ -67,13 +68,26 @@ export function ShareButton({ url, title, className = "" }: ShareProps) {
   );
 }
 
-export function ShareIcon() {
+// The footer's icons (share, QR code, password, invitation) share one
+// grid: drawn across 3-21 of the 24-unit box, 2-unit strokes, round ends,
+// 24 px in the footer's compact buttons.
+export function ShareIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="18" cy="5" r="3" stroke="currentColor" strokeWidth="2" />
-      <circle cx="6" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
-      <circle cx="18" cy="19" r="3" stroke="currentColor" strokeWidth="2" />
-      <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" strokeWidth="2" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="18" cy="5.5" r="2.75" />
+      <circle cx="6" cy="12" r="2.75" />
+      <circle cx="18" cy="18.5" r="2.75" />
+      <path d="M8.4 13.4l7.2 3.7M15.6 6.9l-7.2 3.7" />
     </svg>
   );
 }
