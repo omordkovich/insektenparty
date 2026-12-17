@@ -1,31 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Locale } from "@/i18n/config";
 import type { EventConfig } from "@/lib/event-config";
-import type { GuestCheckbox } from "@/lib/guest-checkboxes";
-import type { UnlockContext } from "@/lib/products";
-import type { ThemeKey } from "@/lib/theme-presets";
 import { FloatingAccents } from "./FloatingAccents";
-import { ThemeEditButton } from "./ThemeEditButton";
+import { EventOwnerToolbar, type EventOwnerToolbarProps } from "./EventOwnerToolbar";
 
 type HeaderProps = {
   config: EventConfig;
   logoHref: string;
-  /** Owner only: shows the settings gear (design, password) at the logo's corner. */
-  themeEdit?: {
-    eventId: string;
-    theme: ThemeKey;
-    /** The designs this event may use (all of them for a paid event). */
-    unlockedThemes: ThemeKey[];
-    accessPassword: string | null;
-    maxGuests: number | null;
-    guestCheckboxes: GuestCheckbox[];
-    language: Locale;
-    /** "Ohne GASTZILLA-Hinweis" already bought: not offered again. */
-    badgeHidden: boolean;
-    unlock: UnlockContext;
-  };
-  /** The event is over: no settings gear, whatever `themeEdit` says. */
+  /** Owner only: the toolbar (Designs, Schriften & Farben, Einstellungen)
+   *  at the logo's corner. */
+  themeEdit?: Omit<EventOwnerToolbarProps, "className">;
+  /** The event is over: no toolbar, whatever `themeEdit` says. */
   readOnly?: boolean;
 };
 
@@ -49,18 +34,7 @@ export function Header({ config, logoHref, themeEdit, readOnly = false }: Header
           />
         </Link>
         {themeEdit && !readOnly ? (
-          <ThemeEditButton
-            eventId={themeEdit.eventId}
-            theme={themeEdit.theme}
-            unlockedThemes={themeEdit.unlockedThemes}
-            accessPassword={themeEdit.accessPassword}
-            maxGuests={themeEdit.maxGuests}
-            guestCheckboxes={themeEdit.guestCheckboxes}
-            language={themeEdit.language}
-            badgeHidden={themeEdit.badgeHidden}
-            unlock={themeEdit.unlock}
-            className="absolute bottom-2 left-full ml-3"
-          />
+          <EventOwnerToolbar {...themeEdit} className="absolute bottom-2 left-full ml-3" />
         ) : null}
       </div>
     </header>

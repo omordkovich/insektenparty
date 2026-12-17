@@ -5,6 +5,7 @@ import { countYes, isDateMode, todayInBerlin, type DateMode } from "@/lib/date-p
 import type { DateSettings } from "@/lib/date-poll-form";
 import type { EventConfig } from "@/lib/event-config";
 import { isEventPlan, latestAllowedDate, type EventPlan } from "@/lib/event-plan";
+import type { EventStyle } from "@/lib/event-style";
 import { unlockedThemesFor } from "@/lib/features";
 import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 import type { InvitationBase } from "@/lib/invitation-text";
@@ -44,6 +45,9 @@ export type EventViewData = {
   /** "Checkboxen für Gäste" (see lib/guest-checkboxes). */
   guestCheckboxes: GuestCheckbox[];
   badgeHidden: boolean;
+  /** "Schriften & Farben" - only while the event is paid (a refund turns
+   *  it free again: the stored style stays but is not applied). */
+  style: EventStyle;
   config: EventConfig;
   /** Owner only. */
   accessPassword: string | null;
@@ -192,6 +196,7 @@ export async function getEventView(address: string): Promise<EventView> {
     maxGuests: event.maxGuests,
     guestCheckboxes: event.guestCheckboxes,
     badgeHidden: event.badgeHidden,
+    style: plan === "paid" ? event.style : {},
     config,
     accessPassword,
     unlockedThemes,

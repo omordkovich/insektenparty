@@ -411,7 +411,7 @@ export function PrivacyEn() {
 
       <Section title="14. Fonts">
         <p>
-          The fonts used (Nunito, Fredoka) are hosted locally on our server.
+          The fonts used (Nunito, M PLUS Rounded 1c, Comfortaa, Montserrat, Oswald, Playfair Display, Cormorant Garamond, Oranienbaum, Caveat, Pacifico, Lobster, Great Vibes, Amatic SC, Rubik Wet Paint) are hosted locally on our server.
           Loading the page does not connect to servers of Google or other font
           providers.
         </p>

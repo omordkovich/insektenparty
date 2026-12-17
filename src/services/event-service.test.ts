@@ -12,6 +12,7 @@ const stored = {
 vi.mock("@/repositories/event-repository", () => ({
   getEventSchedule: vi.fn(async () => ({ ...stored })),
   getEventTheme: vi.fn(async () => "natur"),
+  getEventStyle: vi.fn(async () => ({})),
   getEventPlanInfo: vi.fn(async () => ({ ownerId: "owner-id", plan: "free", createdOn: "2026-07-01" })),
   updateEvent: vi.fn(async (_id: string, _owner: string, fields: Record<string, unknown>) => fields),
   createEvent: vi.fn(),
@@ -34,7 +35,7 @@ vi.mock("@/lib/date-poll", async (importOriginal) => ({
 }));
 
 const { createEventForOwner, updateEventForOwner } = await import("@/services/event-service");
-const { createEvent, getEventAddress, getEventPlanInfo, getEventTheme, updateEvent } = await import(
+const { createEvent, getEventAddress, getEventPlanInfo, getEventStyle, getEventTheme, updateEvent } = await import(
   "@/repositories/event-repository"
 );
 const { getUserEntitlements } = await import("@/services/entitlement-service");
@@ -633,5 +634,70 @@ describe("updateEventForOwner - language", () => {
   it("rejects an unsupported language", async () => {
     expect(await update({ language: "fr" })).toMatchObject({ ok: false, status: 400 });
     expect(updateEvent).not.toHaveBeenCalled();
+  });
+});
+
+describe("updateEventForOwner - fonts and colors", () => {
+  const planInfo = (plan: "free" | "paid", ownerId = "owner-id") =>
+    vi.mocked(getEventPlanInfo).mockResolvedValue({ ownerId, plan, createdOn: "2026-07-01" });
+
+  beforeEach(() => {
+    vi.mocked(updateEvent).mockClear();
+    vi.mocked(getEventStyle).mockResolvedValue({});
+    vi.mocked(getUserEntitlements).mockResolvedValue({ unlockedThemes: ["natur", "weiss"], freeEventAvailable: false, eventCredits: 0 });
+    planInfo("paid");
+  });
+
+  it("refuses fonts and colors on a free event", async () => {
+    planInfo("free");
+    expect(await update({ style: { headingFont: "playfair" } })).toEqual({
+      ok: false,
+      status: 403,
+      error: err("styleLocked"),
+    });
+    expect(updateEvent).not.toHaveBeenCalled();
+  });
+
+  it("saves the whole style on a paid event", async () => {
+    expect(await update({ style: { headingFont: "playfair" } })).toMatchObject({ ok: true });
+    expect(vi.mocked(updateEvent).mock.calls[0][2]).toEqual({ style: { headingFont: "playfair" } });
+  });
+
+  it("only touches an event of its owner", async () => {
+    planInfo("paid", "someone-else");
+    expect(await update({ style: {} })).toEqual({ ok: false, status: 404, error: err("eventNotFound") });
+    expect(updateEvent).not.toHaveBeenCalled();
+  });
+
+  it("rejects an invalid style", async () => {
+    expect(await update({ style: { accentColor: "red" } })).toEqual({
+      ok: false,
+      status: 400,
+      error: err("invalidEventStyle"),
+    });
+  });
+
+  it("resets the colors when the design changes, keeping fonts and sizes", async () => {
+    vi.mocked(getEventStyle).mockResolvedValue({ bodyFont: "caveat", accentColor: "#123456" });
+    expect(await update({ theme: "weiss" })).toMatchObject({ ok: true });
+    expect(vi.mocked(updateEvent).mock.calls[0][2]).toEqual({ theme: "weiss", style: { bodyFont: "caveat" } });
+  });
+
+  it("resets the details color too when the design changes", async () => {
+    vi.mocked(getEventStyle).mockResolvedValue({ detailsFont: "oswald", detailsColor: "#123456" });
+    expect(await update({ theme: "weiss" })).toMatchObject({ ok: true });
+    expect(vi.mocked(updateEvent).mock.calls[0][2]).toEqual({ theme: "weiss", style: { detailsFont: "oswald" } });
+  });
+
+  it("leaves the style alone when the design stays the same", async () => {
+    vi.mocked(getEventStyle).mockResolvedValue({ accentColor: "#123456" });
+    expect(await update({ theme: "natur" })).toMatchObject({ ok: true });
+    expect(vi.mocked(updateEvent).mock.calls[0][2]).toEqual({ theme: "natur" });
+  });
+
+  it("keeps a style sent together with a new design", async () => {
+    vi.mocked(getEventStyle).mockResolvedValue({ accentColor: "#654321" });
+    expect(await update({ theme: "weiss", style: { accentColor: "#123456" } })).toMatchObject({ ok: true });
+    expect(vi.mocked(updateEvent).mock.calls[0][2]).toEqual({ theme: "weiss", style: { accentColor: "#123456" } });
   });
 });

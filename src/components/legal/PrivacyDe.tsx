@@ -435,7 +435,7 @@ export function PrivacyDe() {
 
       <Section title="14. Schriftarten">
         <p>
-          Die verwendeten Schriftarten (Nunito, Fredoka) sind lokal auf unserem
+          Die verwendeten Schriftarten (Nunito, M PLUS Rounded 1c, Comfortaa, Montserrat, Oswald, Playfair Display, Cormorant Garamond, Oranienbaum, Caveat, Pacifico, Lobster, Great Vibes, Amatic SC, Rubik Wet Paint) sind lokal auf unserem
           Server eingebunden. Beim Aufruf der Seite wird keine Verbindung zu
           Servern von Google oder anderen Schriftanbietern hergestellt.
         </p>

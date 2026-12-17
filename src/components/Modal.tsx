@@ -2,6 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import type { ReactNode, RefObject } from "react";
+import { createPortal } from "react-dom";
+import { useEscapesEventStyle } from "./EventStyleScope";
+import { themePortalTarget } from "./themePortalTarget";
 import { useModalBehavior } from "./useModalBehavior";
 
 type ModalProps = {
@@ -35,6 +38,9 @@ export function Modal({
 }: ModalProps) {
   const tCommon = useTranslations("common");
   const internalCloseRef = useModalBehavior({ onCloseAction, closeDisabled, initialFocusRef });
+  // On an event page with "Schriften & Farben" the dialog leaves the styled
+  // page: it keeps the design's own fonts, sizes and colors.
+  const escapesEventStyle = useEscapesEventStyle();
   const alignClass =
     placement === "bottom"
       ? "items-end"
@@ -44,7 +50,7 @@ export function Modal({
   const widthClass =
     placement === "bottom" ? "max-w-xl" : size === "wide" ? "max-w-md sm:max-w-2xl lg:max-w-4xl" : "max-w-md";
 
-  return (
+  const dialog = (
     <div className={`fixed inset-0 z-50 flex justify-center p-3 sm:p-6 ${alignClass}`}>
       <button
         type="button"
@@ -79,6 +85,8 @@ export function Modal({
       </div>
     </div>
   );
+
+  return escapesEventStyle ? createPortal(dialog, themePortalTarget()) : dialog;
 }
 
 export function CloseIcon() {

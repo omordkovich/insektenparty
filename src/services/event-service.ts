@@ -3,6 +3,7 @@ import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import { formatDateRangeLabel, formatTimeLabel } from "@/lib/calendar";
 import { todayInBerlin } from "@/lib/date-poll";
 import { checkPlanRules, dateWindowError, latestAllowedDate } from "@/lib/event-plan";
+import { validateEventStyle, withoutColors, type EventStyle } from "@/lib/event-style";
 import { validateGuestCheckboxes, type GuestCheckbox } from "@/lib/guest-checkboxes";
 import { buildSlug, generateSlug, slugKeyOf, slugNamePart } from "@/lib/slug";
 import type { ThemeKey } from "@/lib/theme-presets";
@@ -27,6 +28,7 @@ import {
   getEventAddress,
   getEventPlanInfo,
   getEventSchedule,
+  getEventStyle,
   getEventTheme,
   updateEvent,
   type EventRow,
@@ -40,6 +42,7 @@ import { denyIfOver } from "@/services/event-lifecycle-service";
 
 const NO_QUOTA_ERROR = err("noQuota");
 const THEME_LOCKED_ERROR = err("themeLocked");
+const STYLE_LOCKED_ERROR = err("styleLocked");
 const NOT_FOUND_ERROR = err("eventNotFound");
 const DATE_IN_PAST_ERROR = err("dateInPast");
 
@@ -207,11 +210,21 @@ export async function updateEventForOwner(
   let capacityUpdate: number | null | undefined;
   // undefined = not part of this request; otherwise the whole new list.
   let checkboxesUpdate: GuestCheckbox[] | undefined;
+  // undefined = not part of this request; otherwise the whole new style.
+  let styleUpdate: EventStyle | undefined;
   // Only the date/time fields present in the request; merged with the
   // stored ones below so the rules between them can be checked.
   const scheduleChanges: Partial<EventSchedule> = {};
 
   for (const [key, rawValue] of Object.entries(body)) {
+    if (key === "style") {
+      const validation = validateEventStyle(rawValue);
+      if (!validation.ok) {
+        return { ok: false, status: 400, error: validation.error };
+      }
+      styleUpdate = validation.value;
+      continue;
+    }
     if (key === "guestCheckboxes") {
       const validation = validateGuestCheckboxes(rawValue);
       if (!validation.ok) {
@@ -338,10 +351,22 @@ export async function updateEventForOwner(
     languageUpdate !== undefined ||
     passwordUpdate !== undefined ||
     capacityUpdate !== undefined ||
-    checkboxesUpdate !== undefined;
+    checkboxesUpdate !== undefined ||
+    styleUpdate !== undefined;
 
   if (!hasAnyUpdate) {
     return { ok: false, status: 400, error: err("noValidField") };
+  }
+
+  // Fonts and colors are part of a paid event.
+  if (styleUpdate !== undefined) {
+    const info = await getEventPlanInfo(id);
+    if (!info || info.ownerId !== ownerId) {
+      return { ok: false, status: 404, error: NOT_FOUND_ERROR };
+    }
+    if (info.plan !== "paid") {
+      return { ok: false, status: 403, error: STYLE_LOCKED_ERROR };
+    }
   }
 
   // Only a theme that actually changes is checked, so grandfathered events
@@ -359,6 +384,14 @@ export async function updateEventForOwner(
       const entitlements = await getUserEntitlements(ownerId);
       if (!canUseTheme({ unlockedThemes: unlockedThemesFor(entitlements, info.plan) }, themeUpdate)) {
         return { ok: false, status: 403, error: THEME_LOCKED_ERROR };
+      }
+      // A new design brings its own palette: custom colors go, fonts and
+      // sizes stay - unless this request sends a style of its own.
+      if (styleUpdate === undefined) {
+        const currentStyle = await getEventStyle(id, ownerId);
+        if (currentStyle && (currentStyle.accentColor || currentStyle.textColor || currentStyle.detailsColor)) {
+          styleUpdate = withoutColors(currentStyle);
+        }
       }
     }
   }
@@ -391,6 +424,7 @@ export async function updateEventForOwner(
     ...(passwordUpdate !== undefined ? { accessPassword: passwordUpdate } : {}),
     ...(capacityUpdate !== undefined ? { maxGuests: capacityUpdate } : {}),
     ...(checkboxesUpdate !== undefined ? { guestCheckboxes: checkboxesUpdate } : {}),
+    ...(styleUpdate !== undefined ? { style: styleUpdate } : {}),
   });
 
   if (!updated) {

@@ -38,7 +38,8 @@ export function TermsEn() {
         <p>
           In addition, we offer paid extensions, in particular further events,
           unlocking an event (all designs included, date poll, leaving the date
-          open for now and a date up to twelve months after creation),
+          open for now, a date up to twelve months after creation and custom
+          fonts, font sizes and colours for the event page),
           individual premium designs and an event page without the “made with
           GASTZILLA” note. The scope and price of each extension are shown in
           its description during the ordering process.

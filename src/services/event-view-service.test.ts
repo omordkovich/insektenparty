@@ -40,6 +40,7 @@ const event = {
   maxGuests: null,
   guestCheckboxes: [{ id: "11111111-1111-4111-8111-111111111111", label: "Bereits bezahlt" }],
   badgeHidden: false,
+  style: { bodyFont: "caveat", accentColor: "#c2185b" },
   createdAt: new Date("2026-12-01T10:00:00Z"),
 };
 
@@ -156,5 +157,19 @@ describe("getEventView", () => {
     vi.mocked(listGuestsForEvent).mockRejectedValueOnce(new Error("db down"));
     vi.spyOn(console, "error").mockImplementationOnce(() => {});
     expect(await getEventView(event.slug)).toMatchObject({ status: "ok", guests: undefined });
+  });
+
+  it("gives a paid event its fonts and colors", async () => {
+    viewer();
+    vi.mocked(getEventByAddress).mockResolvedValue({ ...event, plan: "paid" } as never);
+    expect(await getEventView(event.slug)).toMatchObject({
+      status: "ok",
+      style: { bodyFont: "caveat", accentColor: "#c2185b" },
+    });
+  });
+
+  it("ignores a stored style once the event is free again (refund)", async () => {
+    viewer();
+    expect(await getEventView(event.slug)).toMatchObject({ status: "ok", style: {} });
   });
 });

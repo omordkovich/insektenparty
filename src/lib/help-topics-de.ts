@@ -44,7 +44,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "edit-event",
     question: "Wie bearbeite ich mein Event?",
     answer:
-      "Öffne deine Event-Seite - du findest sie auf der Startseite unter „Meine Events“. Überschrift, Begrüßungstext, Ort, Termin und Kontaktangaben bearbeitest du direkt auf der Seite über den Stift. Design, Passwort und Teilnehmerzahl änderst du in den Event-Einstellungen über das Zahnrad am Logo.",
+      "Öffne deine Event-Seite - du findest sie auf der Startseite unter „Meine Events“. Überschrift, Begrüßungstext, Ort, Termin und Kontaktangaben bearbeitest du direkt auf der Seite über den Stift. Neben dem Logo findest du drei Symbole: Über die Palette wechselst du das Design mit einem Klick, über „Aa“ wählst du in einem freigeschalteten Event eigene Schriften, Schriftgrößen und Farben, und über das Zahnrad änderst du Sprache, Passwort, Teilnehmerzahl und deine Fragen an die Gäste.",
     inCatalog: true,
   },
   {
@@ -86,14 +86,14 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "designs",
     question: "Welche Designs gibt es?",
     answer: (locale) =>
-      `Die Farbdesigns sind in jedem Event kostenlos. Dazu gibt es Premium-Designs mit Grafiken: ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)} und gilt für alle Events deines Kontos, in einem freigeschalteten Event sind alle Designs inklusive. Alle Designs findest du auf der Seite „Designs“; das Design deines Events änderst du über das Zahnrad am Logo.`,
+      `Die Farbdesigns sind in jedem Event kostenlos. Dazu gibt es Premium-Designs mit Grafiken: ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)} und gilt für alle Events deines Kontos, in einem freigeschalteten Event sind alle Designs inklusive. Alle Designs findest du auf der Seite „Designs“; das Design deines Events wechselst du über die Palette neben dem Logo - ein Klick genügt.`,
     inCatalog: false,
   },
   {
     id: "buy-extras",
     question: "Was kosten die Extras und wie bezahle ich?",
     answer: (locale) =>
-      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen und Termin bis 12 Monate im Voraus. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne „made with Gastzilla“-Logo ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Kaufen kannst du sie direkt in GASTZILLA: beim Erstellen oder in den Einstellungen deines Events und auf den Design-Seiten.`,
+      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen, Termin bis 12 Monate im Voraus und eigenen Schriften und Farben für deine Event-Seite. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne „made with Gastzilla“-Logo ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Kaufen kannst du sie direkt in GASTZILLA: beim Erstellen oder in den Einstellungen deines Events und auf den Design-Seiten.`,
     inCatalog: true,
   },
   {

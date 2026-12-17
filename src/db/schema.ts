@@ -12,6 +12,7 @@ import {
   varchar,
   time,
 } from "drizzle-orm/pg-core";
+import type { EventStyle } from "@/lib/event-style";
 import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 
 export const events = pgTable("events", {
@@ -65,6 +66,9 @@ export const events = pgTable("events", {
   }),
   // "Ohne GASTZILLA-Hinweis" (0,99 € per event): hides the GASTZILLA badge.
   badgeHidden: boolean("badge_hidden").notNull().default(false),
+  // "Schriften & Farben" of a paid event (see lib/event-style.ts); {} = the
+  // design's defaults. Only applied while plan = "paid".
+  style: jsonb("style").$type<EventStyle>().notNull().default({}),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

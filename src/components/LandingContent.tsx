@@ -108,14 +108,7 @@ export async function LandingContent({ hero }: { hero?: ReactNode }) {
         </p>
       </section>
 
-      <FaqSection items={faqEntries(locale)}>
-        <p className="mt-6 text-center text-sm text-muted">
-          {t("aboutLead")}{" "}
-          <Link href="/about" className="font-bold text-leaf-dark underline underline-offset-2">
-            {t("aboutLink")}
-          </Link>
-        </p>
-      </FaqSection>
+      <FaqSection items={faqEntries(locale)} />
 
       <ReviewsBanner />
     </div>

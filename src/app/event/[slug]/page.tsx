@@ -11,6 +11,9 @@ import { GuestSection } from "@/components/GuestSection";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ParallaxSideGraphics } from "@/components/ParallaxSideGraphics";
+import { EventStyleScope } from "@/components/EventStyleScope";
+import { EVENT_FONT_VARIABLES } from "@/lib/event-fonts";
+import { styleToCssVars, styleToDataAttrs } from "@/lib/event-style";
 import { getRequestUserId } from "@/lib/supabase/request-auth";
 import { completeCheckoutReturn, type CheckoutReturn } from "@/services/checkout-service";
 import { getEventView } from "@/services/event-view-service";
@@ -62,7 +65,15 @@ export default async function EventPage({ params, searchParams }: EventPageProps
   const { config, eventId, isOwner, readOnly, unlock } = view;
 
   return (
-    <div className="relative flex min-h-dvh flex-col" style={{ isolation: "isolate" }}>
+    // [data-event-style]: the host's "Schriften & Farben" (paid events) apply
+    // to the page itself only - dialogs portal to [data-theme-root] outside
+    // this wrapper and keep the design's defaults. font-sans and text-ink
+    // re-resolve the font and text color here (see globals.css).
+    <EventStyleScope
+      className={`${EVENT_FONT_VARIABLES} relative flex min-h-dvh flex-col font-sans text-ink`}
+      style={{ isolation: "isolate", ...styleToCssVars(view.style) }}
+      dataAttrs={styleToDataAttrs(view.style)}
+    >
       <Header
         config={config}
         logoHref={isOwner ? "/" : `/event/${slug}/info`}
@@ -79,6 +90,8 @@ export default async function EventPage({ params, searchParams }: EventPageProps
                 language: view.locale,
                 badgeHidden: view.badgeHidden,
                 unlock,
+                plan: view.plan,
+                style: view.style,
               }
             : undefined
         }
@@ -95,6 +108,7 @@ export default async function EventPage({ params, searchParams }: EventPageProps
           announcement={view.announcement}
           unlock={unlock}
           readOnly={readOnly}
+          eventStyle={view.style}
         />
         {view.dateMode === "fixed" ? (
           <GuestSection
@@ -133,6 +147,6 @@ export default async function EventPage({ params, searchParams }: EventPageProps
         leftSrc={config.assets.plantsLeft}
         rightSrc={config.assets.plantsRight}
       />
-    </div>
+    </EventStyleScope>
   );
 }

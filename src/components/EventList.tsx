@@ -123,11 +123,12 @@ export function EventList({ initialEvents, entitlements, paymentMode, startInten
                       <ShareButton
                         url={buildEventShareUrl(event.slug)}
                         title={event.title || t("untitledEvent")}
+                        size="iconSm"
                         className="bg-field"
                       />
                       <Button
                         variant="outline-danger"
-                        size="icon"
+                        size="iconSm"
                         aria-label={t("deleteEvent", { title: event.title || t("untitledEvent") })}
                         onClick={() => setDeleteTarget(event)}
                       >
@@ -158,16 +159,24 @@ export function EventList({ initialEvents, entitlements, paymentMode, startInten
   );
 }
 
+// Drawn like the event page footer's icons: across 3-21 of the 24-unit
+// box, 2-unit strokes, round ends, 24 px in the compact buttons.
 function TrashIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M5 7h14M10 11v6M14 11v6M9 7V5h6v2M7 7l1 12h8l1-12"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 6h18M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6" />
+      <path d="M5.5 6l1 13.6A1.5 1.5 0 0 0 8 21h8a1.5 1.5 0 0 0 1.5-1.4L18.5 6" />
+      <path d="M10 10.5v6M14 10.5v6" />
     </svg>
   );
 }

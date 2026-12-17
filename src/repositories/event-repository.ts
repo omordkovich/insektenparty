@@ -7,6 +7,7 @@ import { isDateMode, todayInBerlin } from "@/lib/date-poll";
 import type { LifecycleInput } from "@/lib/event-lifecycle";
 import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 import { isEventPlan, type EventPlan } from "@/lib/event-plan";
+import type { EventStyle } from "@/lib/event-style";
 import { FREE_EVENT_FEATURE } from "@/lib/features";
 import type { LifecycleMail } from "@/lib/lifecycle-mails";
 import { slugKeyOf } from "@/lib/slug";
@@ -270,6 +271,16 @@ export async function getEventTheme(id: string, ownerId: string): Promise<string
     .from(events)
     .where(and(eq(events.id, id), eq(events.ownerId, ownerId)));
   return event?.theme;
+}
+
+// The stored "Schriften & Farben"; undefined when the event does not exist
+// or belongs to someone else.
+export async function getEventStyle(id: string, ownerId: string): Promise<EventStyle | undefined> {
+  const [event] = await getDb()
+    .select({ style: events.style })
+    .from(events)
+    .where(and(eq(events.id, id), eq(events.ownerId, ownerId)));
+  return event?.style;
 }
 
 // The four date/time columns, for validating a change to some of them

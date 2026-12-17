@@ -419,8 +419,8 @@ export function PrivacyRu() {
 
       <Section title="14. Шрифты">
         <p>
-          Используемые шрифты (Nunito, Fredoka) размещены локально на нашем
-          сервере. При открытии страницы соединение с серверами Google или
+          Используемые шрифты (Nunito, M PLUS Rounded 1c, Comfortaa, Montserrat, Oswald, Playfair Display, Cormorant Garamond, Oranienbaum, Caveat, Pacifico, Lobster, Great Vibes, Amatic SC, Rubik Wet Paint) размещены
+          локально на нашем сервере. При открытии страницы соединение с серверами Google или
           других поставщиков шрифтов не устанавливается.
         </p>
       </Section>

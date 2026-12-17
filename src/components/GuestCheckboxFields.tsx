@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useId } from "react";
+import { Button } from "./Button";
 import {
   GUEST_CHECKBOX_LABEL_MAX_LENGTH,
   MAX_GUEST_CHECKBOXES,
@@ -59,14 +60,14 @@ export function GuestCheckboxFields({ value, onChange, disabled = false }: Guest
         </ul>
       ) : null}
       {value.length < MAX_GUEST_CHECKBOXES ? (
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          className="mt-2"
           disabled={disabled}
           onClick={() => onChange([...value, { id: crypto.randomUUID(), label: "" }])}
-          className="mt-2 text-sm font-semibold text-leaf underline-offset-2 transition hover:text-leaf-dark hover:underline disabled:opacity-50"
         >
           {t("guestCheckboxAdd")}
-        </button>
+        </Button>
       ) : null}
       <p className="mt-1 text-xs text-muted">{t("guestCheckboxesHint", { max: MAX_GUEST_CHECKBOXES })}</p>
     </div>

@@ -43,7 +43,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "edit-event",
     question: "How do I edit my event?",
     answer:
-      "Open your event page - you'll find it on the start page under “My events”. You edit the heading, welcome text, location, date and contact details right on the page with the pencil. The design, password and number of participants are in the event settings - tap the gear icon next to the logo.",
+      "Open your event page - you'll find it on the start page under “My events”. You edit the heading, welcome text, location, date and contact details right on the page with the pencil. Next to the logo you'll find three icons: the palette switches the design in one tap, “Aa” lets you pick your own fonts, text sizes and colours in an unlocked event, and the gear holds the language, password, number of participants and your questions for guests.",
     inCatalog: true,
   },
   {
@@ -85,14 +85,14 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "designs",
     question: "Which designs are there?",
     answer: (locale) =>
-      `The colour designs are free in every event. There are also premium designs with graphics: a single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)} and works for all events in your account, and an unlocked event includes all designs. You'll find every design on the “Designs” page; to change your event's design, tap the gear icon next to the logo.`,
+      `The colour designs are free in every event. There are also premium designs with graphics: a single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)} and works for all events in your account, and an unlocked event includes all designs. You'll find every design on the “Designs” page; to switch your event's design, tap the palette next to the logo - one tap is all it takes.`,
     inCatalog: false,
   },
   {
     id: "buy-extras",
     question: "What do the extras cost and how do I pay?",
     answer: (locale) =>
-      `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - with all designs, date polls, leaving the date open and dates up to 12 months ahead. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, removing the “made with Gastzilla” logo from your event page ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. You can buy them right in GASTZILLA - when you create an event, in its settings or on the design pages.`,
+      `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - with all designs, date polls, leaving the date open, dates up to 12 months ahead and your own fonts and colours for the event page. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, removing the “made with Gastzilla” logo from your event page ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. You can buy them right in GASTZILLA - when you create an event, in its settings or on the design pages.`,
     inCatalog: true,
   },
   {

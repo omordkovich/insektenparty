@@ -5,6 +5,7 @@ import { EditableField } from "@/components/EditableField";
 import { buildCalendarLink, buildGoogleCalendarLink, buildMapsLink } from "@/lib/calendar";
 import type { DateSettings } from "@/lib/date-poll-form";
 import type { EventConfig } from "@/lib/event-config";
+import { detailsCssVars, type EventStyle } from "@/lib/event-style";
 import type { InvitationBase } from "@/lib/invitation-text";
 import type { UnlockContext } from "@/lib/products";
 
@@ -20,9 +21,20 @@ type HeroProps = {
   unlock?: UnlockContext | null;
   /** The event is over: no pencils, whatever `isOwner` says. */
   readOnly?: boolean;
+  /** "Schriften & Farben": the details color for the line above the title and date, time, place. */
+  eventStyle?: EventStyle;
 };
 
-export function Hero({ config, eventId, isOwner, dateSettings, announcement, unlock, readOnly = false }: HeroProps) {
+export function Hero({
+  config,
+  eventId,
+  isOwner,
+  dateSettings,
+  announcement,
+  unlock,
+  readOnly = false,
+  eventStyle = {},
+}: HeroProps) {
   const t = useTranslations("event");
   const canEdit = isOwner && !readOnly;
   const dateFixed = config.dateMode === "fixed";
@@ -45,10 +57,14 @@ export function Hero({ config, eventId, isOwner, dateSettings, announcement, unl
     ? buildGoogleCalendarLink(calendarParams)
     : null;
 
+  // [data-event-details]: own font (globals.css) and color (inline) from
+  // "Schriften & Farben"; StyleDialog's live preview updates the same elements.
+  const details = { "data-event-details": "", style: detailsCssVars(eventStyle) as React.CSSProperties };
+
   return (
     <section className="page-shell relative py-6">
       <div className="animate-fade-up rounded-[2rem] border border-leaf/20 bg-[var(--surface)] p-5 text-center shadow-(--shadow) sm:p-8">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-honey-dark">
+        <p {...details} className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-honey-dark">
           <EditableField
             eventId={eventId}
             fieldKey="kicker"
@@ -59,7 +75,7 @@ export function Hero({ config, eventId, isOwner, dateSettings, announcement, unl
             className="text-sm font-semibold uppercase tracking-[0.2em] text-honey-dark"
           />
         </p>
-        <h1 className="font-display text-[clamp(1.5rem,9vw,3rem)] leading-none text-leaf-dark sm:text-6xl md:text-7xl">
+        <h1 className="font-display text-[calc(clamp(1.5rem,9vw,3rem)*var(--heading-scale,1))] leading-none hyphens-auto text-leaf-dark sm:text-6xl md:text-7xl">
           <EditableField
             eventId={eventId}
             fieldKey="title"
@@ -68,7 +84,7 @@ export function Hero({ config, eventId, isOwner, dateSettings, announcement, unl
             isOwner={canEdit}
             ariaLabel={t("titleEdit")}
             editHint={t("mitDemTitelAndert")}
-            className="font-display text-[clamp(1.5rem,9vw,3rem)] leading-none text-leaf-dark sm:text-6xl md:text-7xl"
+            className="font-display text-[calc(clamp(1.5rem,9vw,3rem)*var(--heading-scale,1))] leading-none hyphens-auto text-leaf-dark sm:text-6xl md:text-7xl"
           />
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-muted sm:text-xl">
@@ -84,7 +100,7 @@ export function Hero({ config, eventId, isOwner, dateSettings, announcement, unl
           />
         </p>
 
-        <dl className="mx-auto mt-8 grid max-w-xl gap-3 text-left sm:grid-cols-3 sm:text-center">
+        <dl {...details} className="mx-auto mt-8 grid max-w-xl gap-3 text-left sm:grid-cols-3 sm:text-center">
           <div>
             <dt className="text-xs font-bold uppercase tracking-wide text-leaf">{t("datum")}</dt>
             <dd className="mt-1 font-semibold">

@@ -1,7 +1,6 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { LOCALE_NAMES, LOCALES, type Locale } from "@/i18n/config";
@@ -9,9 +8,9 @@ import { todayInBerlin, type DateMode, type DateModeRequest } from "@/lib/date-p
 import { buildDateModeRequest, dateWindowOf, initialDateDraft, type DateDraft } from "@/lib/date-poll-form";
 import { dateWindowError, latestAllowedDate, type EventPlan } from "@/lib/event-plan";
 import { isThemeSelectable, unlockedThemesFor } from "@/lib/features";
-import type { UnlockContext } from "@/lib/products";
+import { formatPrice, PRODUCTS, type UnlockContext } from "@/lib/products";
 import { startHref } from "@/lib/start-intent";
-import { THEME_ASSETS, THEME_CLASS_NAMES, THEME_LABELS, themeCardLabel, type ThemeKey } from "@/lib/theme-presets";
+import { THEME_LABELS, type ThemeKey } from "@/lib/theme-presets";
 import { MAX_GUEST_CAPACITY } from "@/lib/guest-capacity";
 import { validateGuestCheckboxes, type GuestCheckbox } from "@/lib/guest-checkboxes";
 import {
@@ -22,7 +21,7 @@ import {
 } from "@/lib/validation";
 import { Button } from "./Button";
 import { DateModeFields } from "./DateModeFields";
-import { LockIcon } from "./EditIcons";
+import { DesignGrid } from "./DesignGrid";
 import { EventPasswordFields } from "./EventPasswordFields";
 import { GuestCheckboxFields } from "./GuestCheckboxFields";
 import { LegalLink } from "./LegalLink";
@@ -31,11 +30,6 @@ import { UnlockDialog, type UnlockScope } from "./UnlockDialog";
 import { useErrorText } from "./useErrorText";
 
 const THEME_KEYS = Object.keys(THEME_LABELS) as ThemeKey[];
-
-// Height of the side graphic on a design card, relative to the card. Most
-// side graphics fill their width; natur's plants hug the very right edge,
-// so it is shown larger.
-const SIDE_GRAPHIC_HEIGHT: Partial<Record<ThemeKey, string>> = { natur: "h-[320%]" };
 
 type EventDialogProps = (
   | {
@@ -50,8 +44,9 @@ type EventDialogProps = (
       initialTheme?: ThemeKey;
     }
   | {
-      // Owner's event page: design and password protection - the title is
-      // edited inline on the page itself.
+      // Owner's event page "Einstellungen": language, password, seat limit,
+      // guest questions and the badge - the design has its own dialog
+      // (DesignDialog), the title is edited inline on the page itself.
       mode: "settings";
       event: {
         id: string;
@@ -116,7 +111,6 @@ export function EventDialog(props: EventDialogProps) {
     mode === "create" && props.unlock.paymentMode !== "dummy" && props.unlock.eventCredits === 0;
   // A locked date option was clicked while createFirst: the hint shows.
   const [createFirstHint, setCreateFirstHint] = useState(false);
-  const originalTheme = mode === "settings" ? props.event.theme : undefined;
   const originalPassword = mode === "settings" ? props.event.accessPassword : null;
   const [isProtected, setIsProtected] = useState(originalPassword !== null);
   const [password, setPassword] = useState(originalPassword ?? "");
@@ -127,6 +121,8 @@ export function EventDialog(props: EventDialogProps) {
   const [maxGuestsInput, setMaxGuestsInput] = useState(originalMaxGuests !== null ? String(originalMaxGuests) : "");
   const originalCheckboxes = mode === "settings" ? props.event.guestCheckboxes : [];
   const [guestCheckboxes, setGuestCheckboxes] = useState<GuestCheckbox[]>(originalCheckboxes);
+  // Settings: "Ohne Made with GASTZILLA-Logo" opened (its purchase dialog).
+  const [noBadgeOpen, setNoBadgeOpen] = useState(false);
 
   const createPlan: EventPlan | null =
     mode === "create" ? (paidUnlocked ? "paid" : props.createPlan) : null;
@@ -209,14 +205,12 @@ export function EventDialog(props: EventDialogProps) {
 
     // Settings: only send what changed; nothing changed = just close.
     const changes: {
-      theme?: ThemeKey;
       accessPassword?: string | null;
       maxGuests?: number | null;
       guestCheckboxes?: GuestCheckbox[];
       language?: Locale;
     } = {};
     if (mode === "settings") {
-      if (theme !== originalTheme) changes.theme = theme;
       if (language !== originalLanguage) changes.language = language;
       if (accessPassword !== originalPassword) changes.accessPassword = accessPassword;
       if (maxGuests !== originalMaxGuests) changes.maxGuests = maxGuests;
@@ -343,74 +337,19 @@ export function EventDialog(props: EventDialogProps) {
       </div>
       <p className="mt-1 text-xs text-muted">{t("languageHint")}</p>
 
-      <p className="mt-5 text-sm font-semibold text-leaf-dark">{t("design")}</p>
-      {/* Design cards: each one a small preview in the design's own
-          colors - its background gradient, its logo (as on the invitation) and
-          right side graphic.
-          The theme class sits on an inner layer, so the selection ring
-          keeps the page's colors. */}
-      <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {THEME_KEYS.map((key) => {
-          const selectable = isThemeSelectable(unlockedThemes, key, originalTheme);
-          const sideGraphic = THEME_ASSETS[key].plantsRight;
-          const selected = theme === key;
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => {
-                if (!selectable) {
-                  setUnlockTarget({ kind: "theme", theme: key });
-                  return;
-                }
-                setTheme(key);
-              }}
-              disabled={saving}
-              aria-pressed={selected}
-              aria-disabled={!selectable || undefined}
-              className={`relative h-24 overflow-hidden rounded-2xl text-left shadow-sm ring-offset-2 ring-offset-surface transition hover:-translate-y-0.5 hover:shadow-md ${
-                selected ? "ring-3 ring-leaf" : "ring-1 ring-leaf/20"
-              }`}
-            >
-              <span className={`${THEME_CLASS_NAMES[key]} theme-card absolute inset-0 block`}>
-                <span className="theme-card-bg absolute inset-0 block" aria-hidden="true" />
-                {sideGraphic ? (
-                  // Side graphics are tall (1:2) with the motif at the bottom:
-                  // shown 1.5x the card height (SIDE_GRAPHIC_HEIGHT), anchored
-                  // bottom right - the card cuts off the empty top.
-                  <span
-                    className={`absolute right-0 bottom-0 block aspect-1/2 ${SIDE_GRAPHIC_HEIGHT[key] ?? "h-[150%]"}`}
-                    aria-hidden="true"
-                  >
-                    <Image src={sideGraphic} alt="" fill sizes="80px" className="object-contain object-bottom-right" />
-                  </span>
-                ) : null}
-                {/* Title centred between logo and side graphic: the spacer
-                    on the right is as wide as the graphic. */}
-                <span className="relative flex h-full items-center gap-1.5 p-2.5">
-                  <Image
-                    src={THEME_ASSETS[key].logo}
-                    alt=""
-                    width={68}
-                    height={68}
-                    className="h-17 w-17 shrink-0 object-contain"
-                  />
-                  <span className="min-w-0 flex-1 text-center font-display text-sm leading-tight font-semibold hyphens-auto text-ink">
-                    {themeCardLabel(key, locale)}
-                    {selectable ? null : <span className="sr-only"> {t("gesperrt")}</span>}
-                  </span>
-                  <span className={`block shrink-0 ${sideGraphic ? "w-11" : "w-3"}`} aria-hidden="true" />
-                </span>
-              </span>
-              {selectable ? null : (
-                <span className="absolute top-1.5 right-1.5 rounded-full bg-surface p-1 text-leaf-dark shadow-sm">
-                  <LockIcon />
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
+      {/* Settings: the design has its own dialog (DesignDialog). */}
+      {mode === "create" ? (
+        <>
+          <p className="mt-5 text-sm font-semibold text-leaf-dark">{t("design")}</p>
+          <DesignGrid
+            selected={theme}
+            unlockedThemes={unlockedThemes}
+            disabled={saving}
+            onPickAction={setTheme}
+            onLockedAction={(key) => setUnlockTarget({ kind: "theme", theme: key })}
+          />
+        </>
+      ) : null}
 
       {withDateBlock ? (
         <div className="mt-5">
@@ -508,6 +447,19 @@ export function EventDialog(props: EventDialogProps) {
         disabled={saving}
       />
 
+      {mode === "settings" ? (
+        <div className="mt-5">
+          <p className="text-sm font-semibold text-leaf-dark">{t("badgeHeading")}</p>
+          {props.event.badgeHidden ? (
+            <p className="mt-2 text-sm text-muted">{t("badgeRemoved")}</p>
+          ) : (
+            <Button variant="outline" className="mt-2" onClick={() => setNoBadgeOpen(true)} disabled={saving}>
+              {t("removeBadgeButton", { price: formatPrice(PRODUCTS.no_badge.priceCents, locale) })}
+            </Button>
+          )}
+        </div>
+      ) : null}
+
       {mode === "create" ? (
         <p className="mt-4 text-xs text-muted">
           {t.rich("createPrivacyNote", {
@@ -570,6 +522,17 @@ export function EventDialog(props: EventDialogProps) {
           }
           onCloseAction={() => setUnlockTarget(null)}
           onUnlockedAction={(scope) => handleUnlocked(unlockTarget, scope)}
+        />
+      ) : mode === "settings" && noBadgeOpen ? (
+        <UnlockDialog
+          kind="no_badge"
+          eventId={props.event.id}
+          eventCredits={props.unlock.eventCredits}
+          paymentMode={props.unlock.paymentMode}
+          onCloseAction={() => setNoBadgeOpen(false)}
+          // The page refresh (done by the dialog) hides the badge and turns
+          // this button into "Logo entfernt".
+          onUnlockedAction={() => {}}
         />
       ) : unlockTarget?.kind === "credit" ? (
         <UnlockDialog

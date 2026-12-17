@@ -128,17 +128,31 @@ html[data-site-theme="dark"] {
   --color-star-empty: var(--star-empty);
   --color-tagline: var(--tagline);
   --color-danger-soft: var(--danger-soft);
-  /* --font-nunito and --font-fredoka are generated at runtime by next/font
-     (see layout.tsx) and applied via a className, not declared in any
-     stylesheet the IDE can see - these are not actually unresolved. */
+  /* --font-nunito, --font-mplus (and the event fonts) are generated at
+     runtime by next/font (see HtmlShell, lib/event-fonts.ts) and applied via
+     a className, not declared in any stylesheet the IDE can see - these are
+     not actually unresolved.
+     "inline" puts these values right into the utilities, so font-sans and
+     font-display read --event-body-font / --event-heading-font where they
+     are used: the host's fonts of a paid event, set on [data-event-style]
+     (lib/event-style.ts), with the site fonts as fallback. */
   /* noinspection CssUnresolvedCustomProperty */
-  --font-sans: var(--font-nunito);
+  --font-sans: var(--event-body-font, var(--font-nunito));
   /* noinspection CssUnresolvedCustomProperty */
-  --font-display: var(--font-fredoka);
+  --font-display: var(--event-heading-font, var(--font-mplus));
 }
 
 * {
   box-sizing: border-box;
+}
+
+/* Headings: M PLUS Rounded 1c at 500 matches the stroke of the old
+   Fredoka 400 (font-semibold falls on 700, like Fredoka 600). In the base
+   layer, so a font-* weight utility still wins. */
+@layer base {
+  .font-display {
+    font-weight: 500;
+  }
 }
 
 html {
@@ -2407,6 +2421,104 @@ html[data-cookie-banner] .cookie-banner {
 
 [data-theme-root] .made-with-badge {
   color: var(--leaf-dark);
+}
+
+/* "Schriften & Farben" sizes (lib/event-style.ts): Tailwind's text-*
+   utilities read --text-* in rem (relative to <html>), so a font-size on
+   the wrapper would not reach them - the variables themselves are scaled.
+   Declared on every element (*): a var() inside a custom property resolves
+   where it is declared, and headings (.font-display) use their own scale.
+   Line heights are ratios and follow along. Event page only - dialogs sit
+   outside [data-event-style]. */
+[data-event-style] {
+  /* noinspection CssUnresolvedCustomProperty */
+  --text-scale: var(--body-scale, 1);
+  /* Text without a text-* class. */
+  /* noinspection CssUnresolvedCustomProperty */
+  font-size: calc(1rem * var(--body-scale, 1));
+}
+
+[data-event-style] .font-display {
+  /* noinspection CssUnresolvedCustomProperty */
+  --text-scale: var(--heading-scale, 1);
+}
+
+/* The line above the title and date, time, place (Hero) - own font and
+   size; their own color comes inline (detailsCssVars). Fallback: the body
+   font at normal size. In the base layer, so the kicker's own text-sm
+   utility still sets its size (scaled through --text-scale). */
+@layer base {
+  [data-event-style] [data-event-details] {
+    /* noinspection CssUnresolvedCustomProperty */
+    --text-scale: var(--details-scale, 1);
+    /* noinspection CssUnresolvedCustomProperty */
+    font-family: var(--event-details-font, var(--event-body-font, var(--font-nunito))), sans-serif;
+    /* noinspection CssUnresolvedCustomProperty */
+    font-size: calc(1rem * var(--details-scale, 1));
+    /* Values without a color class (date, place) follow the details color
+       too - inherited from the page, they would keep the text color. */
+    color: var(--ink);
+  }
+}
+
+/* Bold and italic per row (styleToDataAttrs). Each row stands on its own:
+   headings and the details lines start upright at their own weight instead
+   of taking the body text's bold or italic (base layer, so their font-*
+   utilities still win). No faked faces - a switch exists only where the
+   font has the real one (FONT_FACES), and the browser adds none either. */
+[data-event-style] {
+  font-synthesis: none;
+}
+
+@layer base {
+  [data-event-style] .font-display,
+  [data-event-style] [data-event-details] {
+    font-style: normal;
+  }
+
+  [data-event-style] [data-event-details] {
+    font-weight: 400;
+  }
+}
+
+[data-event-style][data-heading-bold] .font-display {
+  font-weight: 700;
+}
+
+[data-event-style][data-heading-italic] .font-display {
+  font-style: italic;
+}
+
+[data-event-style][data-body-bold] {
+  font-weight: 700;
+}
+
+[data-event-style][data-body-italic] {
+  font-style: italic;
+}
+
+[data-event-style][data-details-bold] [data-event-details],
+[data-event-style][data-details-bold] [data-event-details] * {
+  font-weight: 700;
+}
+
+[data-event-style][data-details-italic] [data-event-details],
+[data-event-style][data-details-italic] [data-event-details] * {
+  font-style: italic;
+}
+
+[data-event-style] * {
+  --text-xs: calc(0.75rem * var(--text-scale));
+  --text-sm: calc(0.875rem * var(--text-scale));
+  --text-base: calc(1rem * var(--text-scale));
+  --text-lg: calc(1.125rem * var(--text-scale));
+  --text-xl: calc(1.25rem * var(--text-scale));
+  --text-2xl: calc(1.5rem * var(--text-scale));
+  --text-3xl: calc(1.875rem * var(--text-scale));
+  --text-4xl: calc(2.25rem * var(--text-scale));
+  --text-5xl: calc(3rem * var(--text-scale));
+  --text-6xl: calc(3.75rem * var(--text-scale));
+  --text-7xl: calc(4.5rem * var(--text-scale));
 }
 
 /* BALODEC logo under the footer links of site pages (LegalLinks). */

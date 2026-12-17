@@ -46,8 +46,9 @@ export function TermsDe() {
         <p>
           Darüber hinaus bieten wir kostenpflichtige Erweiterungen an,
           insbesondere weitere Events, die Freischaltung eines Events (alle
-          Designs inklusive, Terminabstimmung, Termin vorerst offen lassen und
-          ein Termin bis zu zwölf Monate nach dem Erstellen), einzelne
+          Designs inklusive, Terminabstimmung, Termin vorerst offen lassen, ein
+          Termin bis zu zwölf Monate nach dem Erstellen sowie eigene
+          Schriftarten, Schriftgrößen und Farben für die Event-Seite), einzelne
           Premium-Designs sowie eine Event-Seite ohne den Hinweis „made with
           GASTZILLA“. Umfang und Preis der jeweiligen Erweiterung ergeben sich
           aus der Beschreibung im Bestellvorgang.
