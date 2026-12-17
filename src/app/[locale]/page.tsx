@@ -93,6 +93,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
           title: event.title,
           theme: event.theme as ThemeKey,
           plan: event.plan,
+          logoUrl: event.logoUrl,
           stage,
           deletionDate,
         };

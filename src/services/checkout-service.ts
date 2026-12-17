@@ -15,6 +15,7 @@ import {
   type PurchaseProduct,
   type WithdrawalReason,
 } from "@/lib/checkout";
+import { destroyLogo } from "@/lib/cloudinary-logo";
 import { sendEmail } from "@/lib/email";
 import { legalAttachments } from "@/lib/legal-attachments";
 import { LEGAL_INFO } from "@/lib/legal-info";
@@ -682,7 +683,18 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<void> {
         return;
       }
       const refunded = await refundPurchase(intent);
-      if (!refunded) console.warn(`Refund for payment intent ${intent}: no paid purchase found - nothing taken back`);
+      if (!refunded) {
+        console.warn(`Refund for payment intent ${intent}: no paid purchase found - nothing taken back`);
+        return;
+      }
+      // The events the refund deleted take their uploaded logo with them.
+      for (const deleted of refunded.deletedEvents) {
+        try {
+          await destroyLogo(deleted.ownerId, deleted.id);
+        } catch (error) {
+          console.error(`Refund: destroying the logo of event ${deleted.id} failed:`, error);
+        }
+      }
       return;
     }
     default:

@@ -6,6 +6,7 @@ import type { DateSettings } from "@/lib/date-poll-form";
 import type { EventConfig } from "@/lib/event-config";
 import { isEventPlan, latestAllowedDate, type EventPlan } from "@/lib/event-plan";
 import type { EventStyle } from "@/lib/event-style";
+import { displayedLogoUrl, isLogoUploadAllowed } from "@/lib/event-logo";
 import { unlockedThemesFor } from "@/lib/features";
 import type { GuestCheckbox } from "@/lib/guest-checkboxes";
 import type { InvitationBase } from "@/lib/invitation-text";
@@ -48,6 +49,11 @@ export type EventViewData = {
   /** "Schriften & Farben" - only while the event is paid (a refund turns
    *  it free again: the stored style stays but is not applied). */
   style: EventStyle;
+  /** The paid event's own logo (already in `config.assets.logo`); null for
+   *  the design's logo. A stored logo of a refunded (free) event is ignored. */
+  logoUrl: string | null;
+  /** Owner only: own logos can be uploaded in this environment. */
+  logoUploadAllowed: boolean;
   config: EventConfig;
   /** Owner only. */
   accessPassword: string | null;
@@ -124,6 +130,9 @@ export async function getEventView(address: string): Promise<EventView> {
     };
   }
 
+  const logoUrl = displayedLogoUrl({ plan, logoUrl: event.logoUrl ?? null });
+  const logoUploadAllowed = isOwner && isLogoUploadAllowed(paymentMode(), process.env.VERCEL_ENV);
+
   const config: EventConfig = {
     kicker: event.kicker,
     title: event.title,
@@ -144,7 +153,7 @@ export async function getEventView(address: string): Promise<EventView> {
       phone: event.contactPhone,
       email: event.contactEmail,
     },
-    assets: THEME_ASSETS[theme],
+    assets: { ...THEME_ASSETS[theme], logo: logoUrl ?? THEME_ASSETS[theme].logo },
   };
 
   const announcement: InvitationBase | null = isOwner
@@ -197,6 +206,8 @@ export async function getEventView(address: string): Promise<EventView> {
     guestCheckboxes: event.guestCheckboxes,
     badgeHidden: event.badgeHidden,
     style: plan === "paid" ? event.style : {},
+    logoUrl,
+    logoUploadAllowed,
     config,
     accessPassword,
     unlockedThemes,

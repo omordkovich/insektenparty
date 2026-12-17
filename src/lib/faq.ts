@@ -9,7 +9,7 @@ export const FAQ: FaqItem[] = [
   {
     question: "Ist GASTZILLA kostenlos?",
     answer:
-      "Dein erstes Event ist kostenlos: Jedes Konto bekommt einmalig ein Event mit festem Termin, der höchstens drei Monate nach dem Erstellen liegt, mit Gästeliste, Einladung als Text oder Bild mit QR-Code, Passwortschutz und den Farbdesigns. Terminabstimmung, ein noch offener Termin, Termine bis zwölf Monate nach dem Erstellen, eigene Schriften und Farben und eine Event-Seite ohne „made with Gastzilla“-Logo sind kostenpflichtige Extras, ebenso die Premium-Designs. Weitere Events kannst du jederzeit dazukaufen.",
+      "Dein erstes Event ist kostenlos: Jedes Konto bekommt einmalig ein Event mit festem Termin, der höchstens drei Monate nach dem Erstellen liegt, mit Gästeliste, Einladung als Text oder Bild mit QR-Code, Passwortschutz und den Farbdesigns. Terminabstimmung, ein noch offener Termin, Termine bis zwölf Monate nach dem Erstellen, eigene Schriften und Farben, ein eigenes Logo und eine Event-Seite ohne „made with Gastzilla“-Logo sind kostenpflichtige Extras, ebenso die Premium-Designs. Weitere Events kannst du jederzeit dazukaufen.",
   },
   {
     question: "Wie lange bleibt mein Event gespeichert?",
@@ -72,7 +72,7 @@ const FAQ_EN: FaqItem[] = [
   {
     question: "Is GASTZILLA free?",
     answer:
-      "Your first event is on us: every account gets one free event with a fixed date up to three months ahead, including the guest list, the invitation as a message or a picture with a QR code, password protection and the colour designs. Date polls, leaving the date open, dates up to twelve months ahead, your own fonts and colours, removing the “made with Gastzilla” logo and the premium designs are paid extras. You can buy more events whenever you need them.",
+      "Your first event is on us: every account gets one free event with a fixed date up to three months ahead, including the guest list, the invitation as a message or a picture with a QR code, password protection and the colour designs. Date polls, leaving the date open, dates up to twelve months ahead, your own fonts and colours, your own logo, removing the “made with Gastzilla” logo and the premium designs are paid extras. You can buy more events whenever you need them.",
   },
   {
     question: "How long is my event stored?",
@@ -134,7 +134,7 @@ const FAQ_RU: FaqItem[] = [
   {
     question: "GASTZILLA - это бесплатно?",
     answer:
-      "Первое мероприятие - за наш счёт: каждый аккаунт один раз получает бесплатное мероприятие с точной датой не дальше чем через три месяца, со списком гостей, приглашением текстом или картинкой с QR-кодом, защитой паролем и цветными дизайнами. Голосование за дату, открытая дата, дата на срок до двенадцати месяцев, свои шрифты и цвета, страница без логотипа «made with Gastzilla» и премиум-дизайны - платные опции. Дополнительные мероприятия можно докупить в любой момент.",
+      "Первое мероприятие - за наш счёт: каждый аккаунт один раз получает бесплатное мероприятие с точной датой не дальше чем через три месяца, со списком гостей, приглашением текстом или картинкой с QR-кодом, защитой паролем и цветными дизайнами. Голосование за дату, открытая дата, дата на срок до двенадцати месяцев, свои шрифты и цвета, собственный логотип, страница без логотипа «made with Gastzilla» и премиум-дизайны - платные опции. Дополнительные мероприятия можно докупить в любой момент.",
   },
   {
     question: "Как долго хранится моё мероприятие?",

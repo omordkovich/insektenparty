@@ -6,6 +6,7 @@ import { datePollOptions, events, userEntitlements } from "@/db/schema";
 import { isDateMode, todayInBerlin } from "@/lib/date-poll";
 import type { LifecycleInput } from "@/lib/event-lifecycle";
 import type { GuestCheckbox } from "@/lib/guest-checkboxes";
+import { displayedLogoUrl } from "@/lib/event-logo";
 import { isEventPlan, type EventPlan } from "@/lib/event-plan";
 import type { EventStyle } from "@/lib/event-style";
 import { FREE_EVENT_FEATURE } from "@/lib/features";
@@ -133,6 +134,35 @@ export async function getEventForNotification(
   return event;
 }
 
+export type EventLogoReportInfo = {
+  id: string;
+  ownerId: string | null;
+  title: string;
+  slug: string;
+  language: string;
+  logoUrl: string | null;
+  plan: string;
+};
+
+// What "Verstoß melden" needs: the event's current logo (a logo report always
+// points at one image), its plan (only a paid event shows it), its owner
+// (informed on removal) and its language (the reporter's mails).
+export async function getEventForLogoReport(id: string): Promise<EventLogoReportInfo | undefined> {
+  const [event] = await getDb()
+    .select({
+      id: events.id,
+      ownerId: events.ownerId,
+      title: events.title,
+      slug: events.slug,
+      language: events.language,
+      logoUrl: events.logoUrl,
+      plan: events.plan,
+    })
+    .from(events)
+    .where(eq(events.id, id));
+  return event;
+}
+
 export type EventAccessRow = {
   id: string;
   ownerId: string | null;
@@ -163,6 +193,8 @@ export type EventListRow = LifecycleInput & {
   title: string;
   theme: string;
   plan: EventPlan;
+  /** Own logo of a paid event; null otherwise (a refunded event shows its design). */
+  logoUrl: string | null;
 };
 
 // The owner's events with what the "Meine Events" list needs: the plan and
@@ -181,6 +213,7 @@ export async function getEventsByOwner(ownerId: string): Promise<EventListRow[]>
       title: events.title,
       theme: events.theme,
       plan: events.plan,
+      logoUrl: events.logoUrl,
       dateMode: events.dateMode,
       eventDate: events.eventDate,
       eventEndDate: events.eventEndDate,
@@ -191,12 +224,16 @@ export async function getEventsByOwner(ownerId: string): Promise<EventListRow[]>
     .leftJoin(latestPoll, eq(latestPoll.eventId, events.id))
     .where(eq(events.ownerId, ownerId))
     .orderBy(desc(events.createdAt));
-  return rows.map(({ createdAt, ...row }) => ({
-    ...row,
-    plan: isEventPlan(row.plan) ? row.plan : "free",
-    dateMode: isDateMode(row.dateMode) ? row.dateMode : "unknown",
-    createdOn: todayInBerlin(createdAt),
-  }));
+  return rows.map(({ createdAt, ...row }) => {
+    const plan = isEventPlan(row.plan) ? row.plan : "free";
+    return {
+      ...row,
+      plan,
+      logoUrl: displayedLogoUrl({ plan, logoUrl: row.logoUrl }),
+      dateMode: isDateMode(row.dateMode) ? row.dateMode : "unknown",
+      createdOn: todayInBerlin(createdAt),
+    };
+  });
 }
 
 export type LifecycleJobRow = LifecycleInput & {
@@ -410,10 +447,65 @@ export async function updateEvent(
 export async function deleteEvent(
   id: string,
   ownerId: string,
-): Promise<{ id: string } | undefined> {
+): Promise<{ id: string; logoUrl: string | null } | undefined> {
   const [deleted] = await getDb()
     .delete(events)
     .where(and(eq(events.id, id), eq(events.ownerId, ownerId)))
-    .returning({ id: events.id });
+    .returning({ id: events.id, logoUrl: events.logoUrl });
   return deleted;
+}
+
+// Every event with its owner and stored logo, for the daily sweep of
+// uploaded images that no event refers to any more.
+export async function getAllLogoRefs(): Promise<
+  { id: string; ownerId: string | null; logoUrl: string | null }[]
+> {
+  return getDb()
+    .select({ id: events.id, ownerId: events.ownerId, logoUrl: events.logoUrl })
+    .from(events);
+}
+
+// Plan and stored own logo of an event the user owns. Undefined when the
+// event does not exist or belongs to someone else.
+export async function getEventLogoInfo(
+  id: string,
+  ownerId: string,
+): Promise<{ plan: EventPlan; logoUrl: string | null } | undefined> {
+  const [event] = await getDb()
+    .select({ plan: events.plan, logoUrl: events.logoUrl })
+    .from(events)
+    .where(and(eq(events.id, id), eq(events.ownerId, ownerId)));
+  if (!event) return undefined;
+  return { plan: isEventPlan(event.plan) ? event.plan : "free", logoUrl: event.logoUrl };
+}
+
+// Sets (or, with null/null, clears) the own logo and the time the rights
+// were confirmed. False when the event is not the user's.
+export async function setEventLogo(
+  id: string,
+  ownerId: string,
+  logoUrl: string | null,
+  confirmedAt: Date | null,
+): Promise<boolean> {
+  const updated = await getDb()
+    .update(events)
+    .set({ logoUrl, logoRightsConfirmedAt: confirmedAt })
+    .where(and(eq(events.id, id), eq(events.ownerId, ownerId)))
+    .returning({ id: events.id });
+  return updated.length > 0;
+}
+
+// Compare-and-set clear: only when the event still carries exactly this
+// image. False when it was replaced or removed in the meantime.
+export async function clearEventLogoIf(
+  id: string,
+  ownerId: string,
+  expectedUrl: string,
+): Promise<boolean> {
+  const updated = await getDb()
+    .update(events)
+    .set({ logoUrl: null, logoRightsConfirmedAt: null })
+    .where(and(eq(events.id, id), eq(events.ownerId, ownerId), eq(events.logoUrl, expectedUrl)))
+    .returning({ id: events.id });
+  return updated.length > 0;
 }

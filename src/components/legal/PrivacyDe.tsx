@@ -431,6 +431,32 @@ export function PrivacyDe() {
           Standardvertragsklauseln der EU-Kommission. Weitere Informationen:{" "}
           <ExternalLink href="https://cloudinary.com/privacy" />
         </p>
+        <p>
+          <strong>Eigene Logos:</strong> Bei kostenpflichtigen Events kannst du
+          ein eigenes Logo (JPG oder PNG) hochladen. Wir verkleinern es auf
+          höchstens 256 x 256 Pixel, wandeln es in WebP um und entfernen dabei
+          Metadaten wie EXIF- und Standortangaben. Das Bild speichern wir bei
+          Cloudinary in einem eigenen Cloudinary-Konto, das nur für hochgeladene
+          Logos genutzt wird; Cloudinary handelt dabei als unser
+          Auftragsverarbeiter (Art. 28 DSGVO). Zweck ist die Anzeige des Logos
+          auf deiner Event-Seite und in „Meine Events“. Das Logo ist für alle
+          sichtbar, die den Einladungslink kennen. Rechtsgrundlage ist die
+          Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Beim Hochladen
+          bestätigst du, dass du die Rechte am Bild hast und abgebildete
+          Personen einverstanden sind; den Zeitpunkt dieser Bestätigung
+          speichern wir als Nachweis (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+        <p>
+          <strong>Meldungen:</strong> Gäste können über „Verstoß melden“ Inhalte eines Events melden (Logo, Texte, Gästeliste, Sonstiges). Dafür erfassen wir den betroffenen Bereich, den Grund (rechtswidrig oder beleidigend, Urheberrecht, Recht am eigenen Bild, Sonstiges), die Erläuterung, den Namen und die
+          E-Mail-Adresse der meldenden Person sowie die Bestätigung, dass die
+          Angaben nach bestem Wissen gemacht werden. Wir nutzen diese Daten, um
+          die Meldung zu prüfen, der meldenden Person eine Bestätigung und das
+          Ergebnis zu schicken und dem Veranstalter den betroffenen Bereich und den Grund mitzuteilen. Er
+          kann der Entscheidung per E-Mail an <EmailLink /> widersprechen.
+          Rechtsgrundlage ist unser berechtigtes Interesse, rechtswidrige
+          Inhalte zu erkennen und zu entfernen (Art. 6 Abs. 1 lit. f DSGVO).
+          Die Meldung wird mit dem Event gelöscht.
+        </p>
       </Section>
 
       <Section title="14. Schriftarten">
@@ -581,6 +607,15 @@ export function PrivacyDe() {
             <strong>Zahlungs- und Rechnungsdaten:</strong> gemäß den
             gesetzlichen Aufbewahrungsfristen (bis zu 10 Jahre, § 147 AO, § 257
             HGB).
+          </li>
+          <li>
+            <strong>Eigene Logos:</strong> bis du sie löschst, das Design des
+            Events wechselst oder das Event gelöscht wird (auch automatisch nach
+            Ablauf, bei Erstattung des Events oder mit deinem Konto). Ein
+            täglicher Lauf entfernt übrig gebliebene Logos.
+          </li>
+          <li>
+            <strong>Meldungen:</strong> bis das Event gelöscht wird.
           </li>
           <li>
             <strong>Zähler des Hilfe-Chats:</strong> bis zum Folgetag.

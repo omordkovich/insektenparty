@@ -172,4 +172,35 @@ describe("getEventView", () => {
     viewer();
     expect(await getEventView(event.slug)).toMatchObject({ status: "ok", style: {} });
   });
+
+  const LOGO = "https://res.cloudinary.com/x/image/upload/v1/upload/u/e.webp";
+
+  it("shows a paid event's own logo", async () => {
+    viewer();
+    vi.mocked(getEventByAddress).mockResolvedValue({ ...event, plan: "paid", logoUrl: LOGO } as never);
+    const view = await getEventView(event.slug);
+    expect(view).toMatchObject({ status: "ok", logoUrl: LOGO });
+    expect(view.status === "ok" && view.config.assets.logo).toBe(LOGO);
+  });
+
+  it("falls back to the design logo once the event is free again (refund)", async () => {
+    viewer();
+    vi.mocked(getEventByAddress).mockResolvedValue({ ...event, logoUrl: LOGO } as never);
+    const view = await getEventView(event.slug);
+    expect(view).toMatchObject({ status: "ok", logoUrl: null });
+    expect(view.status === "ok" && view.config.assets.logo).not.toBe(LOGO);
+  });
+
+  it("allows the logo upload for the owner only", async () => {
+    vi.mocked(getEventByAddress).mockResolvedValue({ ...event, plan: "paid", logoUrl: LOGO } as never);
+    viewer();
+    expect(await getEventView(event.slug)).toMatchObject({ logoUrl: LOGO, logoUploadAllowed: false });
+    viewer({ isOwner: true });
+    expect(await getEventView(event.slug)).toMatchObject({ logoUploadAllowed: true });
+  });
+
+  it("has no custom logo for a free event", async () => {
+    viewer();
+    expect(await getEventView(event.slug)).toMatchObject({ logoUrl: null });
+  });
 });

@@ -6,12 +6,14 @@ import type { Locale } from "@/i18n/config";
 import type { EventPlan } from "@/lib/event-plan";
 import type { EventStyle } from "@/lib/event-style";
 import type { GuestCheckbox } from "@/lib/guest-checkboxes";
+import { ownerToolbarButtons } from "@/lib/owner-toolbar";
 import type { UnlockContext } from "@/lib/products";
 import type { ThemeKey } from "@/lib/theme-presets";
 import { DesignDialog } from "./DesignDialog";
-import { GearIcon, PaletteIcon, TypeIcon } from "./EditIcons";
+import { GearIcon, ImageUploadIcon, PaletteIcon, TrashIcon, TypeIcon } from "./EditIcons";
 import { EventDialog } from "./EventDialog";
 import { EDIT_ICON_BUTTON_CLASS } from "./InlineEditShell";
+import { LogoDialog } from "./LogoDialog";
 import { StyleDialog } from "./StyleDialog";
 
 export type EventOwnerToolbarProps = {
@@ -29,13 +31,20 @@ export type EventOwnerToolbarProps = {
   /** "Schriften & Farben" are part of a paid event. */
   plan: EventPlan;
   style: EventStyle;
+  /** The host's own logo (paid events only), null = the design's logo. */
+  logoUrl: string | null;
+  /** Uploading an own logo is open here (real payments or not production). */
+  logoUploadAllowed: boolean;
+  /** The event is over: only "Logo löschen" remains (when there is a logo). */
+  readOnly?: boolean;
   className?: string;
 };
 
-type OpenDialog = "designs" | "style" | "settings" | null;
+type OpenDialog = "logo" | "designs" | "style" | "settings" | null;
 
-// Owner only, next to the event logo: three stacked icons - "Designs",
-// "Schriften & Farben" and "Einstellungen" - each with its own dialog.
+// Owner only, next to the event logo: stacked icons - "Eigenes Logo" (or
+// "Logo löschen" once there is one), "Designs", "Schriften & Farben" and
+// "Einstellungen" - each with its own dialog.
 export function EventOwnerToolbar({
   eventId,
   theme,
@@ -48,9 +57,13 @@ export function EventOwnerToolbar({
   unlock,
   plan,
   style,
+  logoUrl,
+  logoUploadAllowed,
+  readOnly = false,
   className = "",
 }: EventOwnerToolbarProps) {
   const t = useTranslations("eventDialog");
+  const tLogo = useTranslations("logoDialog");
   const [open, setOpen] = useState<OpenDialog>(null);
   const close = () => setOpen(null);
   // The style just saved in "Schriften & Farben" until the page refresh brings
@@ -63,11 +76,16 @@ export function EventOwnerToolbar({
     setDraftStyle(null);
   }
 
-  const buttons: { key: Exclude<OpenDialog, null>; label: string; icon: React.ReactNode }[] = [
-    { key: "designs", label: t("designs"), icon: <PaletteIcon /> },
-    { key: "style", label: t("styleTitle"), icon: <TypeIcon /> },
-    { key: "settings", label: t("eventEinstellungen"), icon: <GearIcon /> },
-  ];
+  const all: Record<Exclude<OpenDialog, null>, { label: string; icon: React.ReactNode }> = {
+    logo:
+      logoUrl !== null
+        ? { label: tLogo("deleteLogo"), icon: <TrashIcon /> }
+        : { label: tLogo("ownLogo"), icon: <ImageUploadIcon /> },
+    designs: { label: t("designs"), icon: <PaletteIcon /> },
+    style: { label: t("styleTitle"), icon: <TypeIcon /> },
+    settings: { label: t("eventEinstellungen"), icon: <GearIcon /> },
+  };
+  const buttons = ownerToolbarButtons({ logoUrl, logoUploadAllowed, readOnly }).map((key) => ({ key, ...all[key] }));
 
   return (
     <>
@@ -86,7 +104,9 @@ export function EventOwnerToolbar({
           </button>
         ))}
       </div>
-      {open === "designs" ? (
+      {open === "logo" ? (
+        <LogoDialog eventId={eventId} plan={plan} logoUrl={logoUrl} unlock={unlock} onCloseAction={close} />
+      ) : open === "designs" ? (
         <DesignDialog
           eventId={eventId}
           theme={theme}

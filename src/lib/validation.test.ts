@@ -21,6 +21,7 @@ import {
   validatePollVote,
   validateProposals,
   validateMaxGuests,
+  validateLogoReport,
 } from "@/lib/validation";
 
 const validGuest = {
@@ -780,5 +781,31 @@ describe("validateFeedback", () => {
 
   it("needs the publication consent", () => {
     expect(validateFeedback({ ...valid, consent: false })).toEqual({ ok: false, error: err("publishConsentRequired") });
+  });
+});
+
+describe("validateLogoReport", () => {
+  const valid = {
+    target: "texts",
+    reason: "illegal",
+    details: "Der Text ist beleidigend.",
+    name: "Mara Muster",
+    email: "mara@example.com",
+    goodFaith: true,
+  };
+
+  it("accepts a target and returns it", () => {
+    const result = validateLogoReport(valid);
+    expect(result.ok && result.value.target).toBe("texts");
+  });
+
+  it("needs a target", () => {
+    const rest: Partial<typeof valid> = { ...valid };
+    delete rest.target;
+    expect(validateLogoReport(rest)).toEqual({ ok: false, error: err("logoReportTargetRequired") });
+  });
+
+  it("rejects an unknown target", () => {
+    expect(validateLogoReport({ ...valid, target: "foo" })).toEqual({ ok: false, error: err("logoReportTargetRequired") });
   });
 });

@@ -32,6 +32,12 @@ describe("shouldShowMaintenance", () => {
     expect(shouldShowMaintenance({ ...on, pathname: "/feedbacks" })).toBe(true);
   });
 
+  it("keeps the logo report review page reachable (link in the admin mail)", () => {
+    for (const pathname of ["/logo-meldung", "/en/logo-meldung"]) {
+      expect(shouldShowMaintenance({ ...on, pathname })).toBe(false);
+    }
+  });
+
   it("does not treat look-alike paths as event pages", () => {
     expect(shouldShowMaintenance({ ...on, pathname: "/party" })).toBe(true);
     expect(shouldShowMaintenance({ ...on, pathname: "/apix" })).toBe(true);

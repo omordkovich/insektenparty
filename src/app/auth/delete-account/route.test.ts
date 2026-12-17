@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { getClaims, signOut, deleteUser } = vi.hoisted(() => ({
+const { getClaims, signOut, deleteUser, destroyUserLogos } = vi.hoisted(() => ({
   getClaims: vi.fn(),
   signOut: vi.fn(),
   deleteUser: vi.fn(),
+  destroyUserLogos: vi.fn(),
 }));
 
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }), headers: async () => new Headers() }));
@@ -11,6 +12,7 @@ vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({ auth: { getClaims, signOut } }),
 }));
 vi.mock("@/repositories/user-repository", () => ({ deleteUser }));
+vi.mock("@/lib/cloudinary-logo", () => ({ destroyUserLogos }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
 import { POST } from "./route";
@@ -30,6 +32,8 @@ describe("POST /auth/delete-account", () => {
     getClaims.mockReset();
     signOut.mockReset();
     deleteUser.mockReset();
+    destroyUserLogos.mockReset();
+    destroyUserLogos.mockResolvedValue(undefined);
     signOut.mockResolvedValue({ error: null });
     deleteUser.mockResolvedValue(undefined);
   });
@@ -59,6 +63,7 @@ describe("POST /auth/delete-account", () => {
 
     expect(response.status).toBe(200);
     expect(deleteUser).toHaveBeenCalledWith("u1");
+    expect(destroyUserLogos).toHaveBeenCalledWith("u1");
     expect(signOut).toHaveBeenCalled();
   });
 
@@ -79,5 +84,6 @@ describe("POST /auth/delete-account", () => {
 
     expect(response.status).toBe(500);
     expect(signOut).not.toHaveBeenCalled();
+    expect(destroyUserLogos).not.toHaveBeenCalled();
   });
 });

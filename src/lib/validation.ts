@@ -4,6 +4,7 @@ import { z } from "zod";
 import { proposalSchedule, type Proposal } from "@/lib/date-poll";
 import { MAX_GUEST_CAPACITY } from "@/lib/guest-capacity";
 import { MAX_GUEST_CHECKBOXES } from "@/lib/guest-checkboxes";
+import { LOGO_REPORT_DETAILS_MAX, LOGO_REPORT_DETAILS_MIN, LOGO_REPORT_REASONS, REPORT_TARGETS, type LogoReportReason, type ReportTarget } from "@/lib/event-logo";
 import { THEME_LABELS, type ThemeKey } from "@/lib/theme-presets";
 
 // All input validation, shared by the forms (browser) and the API routes
@@ -858,4 +859,35 @@ const feedbackSchema = z
 // "Mein Vorname darf erscheinen" tick, and the publication consent.
 export function validateFeedback(value: unknown): FieldResult<FeedbackInput> {
   return toFieldResult(feedbackSchema.safeParse(value));
+}
+
+// --- "Verstoß melden" (report a logo, texts, the guest list or anything else) ---
+
+export type LogoReportInput = {
+  target: ReportTarget;
+  reason: LogoReportReason;
+  details: string;
+  name: string;
+  email: string;
+};
+
+const logoReportSchema = z
+  .object({
+    target: z.enum(REPORT_TARGETS, { error: msg("logoReportTargetRequired") }),
+    reason: z.enum(LOGO_REPORT_REASONS, { error: msg("logoReportReasonRequired") }),
+    details: z
+      .string({ error: msg("logoReportDetailsTooShort", { min: LOGO_REPORT_DETAILS_MIN }) })
+      .trim()
+      .min(LOGO_REPORT_DETAILS_MIN, msg("logoReportDetailsTooShort", { min: LOGO_REPORT_DETAILS_MIN }))
+      .max(LOGO_REPORT_DETAILS_MAX, msg("logoReportDetailsTooLong", { max: LOGO_REPORT_DETAILS_MAX })),
+    name: guestNameSchema,
+    email: emailSchema,
+    goodFaith: z.literal(true, { error: msg("logoReportGoodFaithRequired") }),
+  })
+  .transform(({ target, reason, details, name, email }): LogoReportInput => ({ target, reason, details, name, email }));
+
+// Reason, explanation (10-1000 characters), name, e-mail and the "nach bestem
+// Wissen" tick. No account needed: the reporter is any visitor.
+export function validateLogoReport(value: unknown): FieldResult<LogoReportInput> {
+  return toFieldResult(logoReportSchema.safeParse(value));
 }

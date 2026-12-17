@@ -43,7 +43,7 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     id: "edit-event",
     question: "How do I edit my event?",
     answer:
-      "Open your event page - you'll find it on the start page under “My events”. You edit the heading, welcome text, location, date and contact details right on the page with the pencil. Next to the logo you'll find three icons: the palette switches the design in one tap, “Aa” lets you pick your own fonts, text sizes and colours in an unlocked event, and the gear holds the language, password, number of participants and your questions for guests.",
+      "Open your event page - you'll find it on the start page under “My events”. You edit the heading, welcome text, location, date and contact details right on the page with the pencil. Next to the logo you'll find several icons: the image icon uploads your own logo in an unlocked event or deletes it again (in a free event it shows you how to unlock it), the palette switches the design in one tap, “Aa” lets you pick your own fonts, text sizes and colours in an unlocked event, and the gear holds the language, password, number of participants and your questions for guests.",
     inCatalog: true,
   },
   {
@@ -89,10 +89,24 @@ export const HELP_TOPICS_EN: HelpTopicSource[] = [
     inCatalog: false,
   },
   {
+    id: "own-logo",
+    question: "How do I add my own logo to my event?",
+    answer:
+      "Your own logo comes with an unlocked event. Open your event page and tap the image icon next to the logo. Pick a JPG or PNG (up to 10 MB), then move and zoom it until the circle shows the part you want, and confirm that you have the rights to the picture and that anyone in it agrees. We store it at 256 x 256 pixels at most and strip metadata such as location data. The logo shows as a circle on your event page and in “My events”, and anyone with the invitation link can see it. The bin icon deletes it for good and your event goes back to the design's logo; the same happens if you switch the design. Guests tap the logo and choose “Report a problem” on the event info page - we review the report and remove the picture if it is justified.",
+    inCatalog: false,
+  },
+  {
+    id: "report-content",
+    question: "How do I report a problem in an event?",
+    answer:
+      "Tap the logo on the event page and choose “Report a problem” on the event info page. You say what is affected (the logo, if the event shows its own, the texts, the guest list or something else), the reason (unlawful or offensive, copyright, right to your own image or other), add a short explanation and your name and email address, and confirm that your details are true to the best of your knowledge. We review every report ourselves - nothing is automatic. For a logo we can remove the picture straight away; for other content we remove it ourselves and then mark the report as done, or we reject the report. You get a confirmation and the result by email. If something is removed, the host is told by email what was removed and why, can object to the decision by replying to info@gastzilla.de, and can of course also go to court. We keep the report data until the event is deleted. As the host you do not see the report option in your own event.",
+    inCatalog: false,
+  },
+  {
     id: "buy-extras",
     question: "What do the extras cost and how do I pay?",
     answer: (locale) =>
-      `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - with all designs, date polls, leaving the date open, dates up to 12 months ahead and your own fonts and colours for the event page. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, removing the “made with Gastzilla” logo from your event page ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. You can buy them right in GASTZILLA - when you create an event, in its settings or on the design pages.`,
+      `An unlocked event costs ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - with all designs, date polls, leaving the date open, dates up to 12 months ahead and your own fonts and colours and your own logo for the event page. A single premium design costs ${formatPrice(PRODUCTS.theme.priceCents, locale)}, removing the “made with Gastzilla” logo from your event page ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. You can buy them right in GASTZILLA - when you create an event, in its settings or on the design pages.`,
     inCatalog: true,
   },
   {

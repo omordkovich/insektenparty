@@ -39,7 +39,7 @@ export function TermsEn() {
           In addition, we offer paid extensions, in particular further events,
           unlocking an event (all designs included, date poll, leaving the date
           open for now, a date up to twelve months after creation and custom
-          fonts, font sizes and colours for the event page),
+          fonts, font sizes and colours for the event page, and your own logo),
           individual premium designs and an event page without the “made with
           GASTZILLA” note. The scope and price of each extension are shown in
           its description during the ordering process.
@@ -164,8 +164,20 @@ export function TermsEn() {
           people’s data that you enter.
         </p>
         <p>
+          For paid events you can upload your own logo (JPG or PNG). Each time,
+          you confirm that you hold all rights to the image (in particular
+          copyright and trademark rights) and that any people shown agree to
+          it (right to one’s own image). The logo is visible to everyone who
+          has the invitation link. Unlawful images and images that infringe
+          the rights of others are prohibited. Guests can report violations of these rules (logo, texts, guest list): tapping the logo opens the event info page with “Report a problem”. We review every report.
+        </p>
+        <p>
           We may remove content that breaks these rules and suspend accounts in
-          the case of serious or repeated violations.
+          the case of serious or repeated violations. We do not refund a logo
+          that is removed after a report. To the extent permitted by law, you
+          indemnify us against claims by third parties that are brought against
+          us because of a logo you uploaded, including reasonable legal defence
+          costs.
         </p>
       </Section>
 

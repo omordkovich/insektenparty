@@ -1,6 +1,7 @@
 import { err, type ErrorMessage } from "@/i18n/errors";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import { formatDateRangeLabel, formatTimeLabel } from "@/lib/calendar";
+import { destroyLogo } from "@/lib/cloudinary-logo";
 import { todayInBerlin } from "@/lib/date-poll";
 import { checkPlanRules, dateWindowError, latestAllowedDate } from "@/lib/event-plan";
 import { validateEventStyle, withoutColors, type EventStyle } from "@/lib/event-style";
@@ -26,6 +27,7 @@ import {
   createEvent,
   deleteEvent,
   getEventAddress,
+  getEventLogoInfo,
   getEventPlanInfo,
   getEventSchedule,
   getEventStyle,
@@ -371,6 +373,7 @@ export async function updateEventForOwner(
 
   // Only a theme that actually changes is checked, so grandfathered events
   // keep their (now premium) theme even if a client re-sends it unchanged.
+  let clearLogo = false;
   if (themeUpdate !== undefined) {
     const currentTheme = await getEventTheme(id, ownerId);
     if (currentTheme === undefined) {
@@ -393,6 +396,10 @@ export async function updateEventForOwner(
           styleUpdate = withoutColors(currentStyle);
         }
       }
+      // The own logo belongs to the design it was made for: a new design
+      // takes it away (the image itself is destroyed after saving).
+      const logoInfo = await getEventLogoInfo(id, ownerId);
+      clearLogo = logoInfo?.logoUrl != null;
     }
   }
 
@@ -425,11 +432,13 @@ export async function updateEventForOwner(
     ...(capacityUpdate !== undefined ? { maxGuests: capacityUpdate } : {}),
     ...(checkboxesUpdate !== undefined ? { guestCheckboxes: checkboxesUpdate } : {}),
     ...(styleUpdate !== undefined ? { style: styleUpdate } : {}),
+    ...(clearLogo ? { logoUrl: null, logoRightsConfirmedAt: null } : {}),
   });
 
   if (!updated) {
     return { ok: false, status: 404, error: err("eventNotFound") };
   }
+  if (clearLogo) await destroyLogoQuietly(ownerId, id);
 
   return { ok: true, data: updated };
 }
@@ -442,5 +451,16 @@ export async function deleteEventForOwner(
   if (!deleted) {
     return { ok: false, status: 404, error: err("eventNotFound") };
   }
+  if (deleted.logoUrl) await destroyLogoQuietly(ownerId, id);
   return { ok: true, data: { ok: true } };
+}
+
+// The database change already happened; a failed cleanup at Cloudinary is
+// only logged (the daily sweep removes what is left).
+async function destroyLogoQuietly(ownerId: string, eventId: string): Promise<void> {
+  try {
+    await destroyLogo(ownerId, eventId);
+  } catch (error) {
+    console.error(`Destroying the logo of event ${eventId} failed:`, error);
+  }
 }

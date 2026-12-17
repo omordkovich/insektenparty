@@ -23,6 +23,8 @@ type EventListItem = {
   title: string;
   theme: ThemeKey;
   plan: EventPlan;
+  /** Own logo of a paid event, shown round instead of the design's logo. */
+  logoUrl: string | null;
   stage: LifecycleStage;
   /** YYYY-MM-DD: the day the event is deleted. */
   deletionDate: string;
@@ -95,11 +97,11 @@ export function EventList({ initialEvents, entitlements, paymentMode, startInten
                       className={`${THEME_CLASS_NAMES[event.theme]} theme-card flex min-w-0 flex-1 items-center gap-3 bg-transparent!`}
                     >
                       <Image
-                        src={THEME_ASSETS[event.theme].logo}
+                        src={event.logoUrl ?? THEME_ASSETS[event.theme].logo}
                         alt=""
                         width={40}
                         height={40}
-                        className="h-10 w-10 shrink-0 object-contain"
+                        className={`h-10 w-10 shrink-0 ${event.logoUrl ? "rounded-full object-cover" : "object-contain"}`}
                       />
                       <span className="min-w-0 flex-1 text-center">
                         <span className="flex flex-col items-center gap-0.5 sm:flex-row sm:justify-center sm:gap-2">

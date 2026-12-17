@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   boolean,
   date,
@@ -8,6 +9,7 @@ import {
   smallint,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
   varchar,
   time,
@@ -69,6 +71,12 @@ export const events = pgTable("events", {
   // "Schriften & Farben" of a paid event (see lib/event-style.ts); {} = the
   // design's defaults. Only applied while plan = "paid".
   style: jsonb("style").$type<EventStyle>().notNull().default({}),
+  // Own logo (Cloudinary URL, null = the design's logo). Only applied while
+  // plan = 'paid'. logoRightsConfirmedAt: host confirmed to hold the rights.
+  logoUrl: text("logo_url"),
+  logoRightsConfirmedAt: timestamp("logo_rights_confirmed_at", {
+    withTimezone: true,
+  }),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -232,3 +240,39 @@ export const helpUsage = pgTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.day] })],
 );
+
+// Reports of event content ("Verstoß melden": logo, texts, guest list, other;
+// the name is historical). FK to events (on delete cascade), the checks
+// (target, reason, status, logo_url only with target "logo") and RLS live in
+// the migration.
+export const logoReports = pgTable(
+  "logo_reports",
+  {
+    id: uuid("id").defaultRandom().primaryKey().notNull(),
+    eventId: uuid("event_id").notNull(),
+    // "logo" | "texts" | "guests" | "other"; the table holds all reports
+    // despite its name.
+    target: text("target").notNull().default("logo"),
+    // The reported image; only set when target is "logo".
+    logoUrl: text("logo_url"),
+    // "illegal" | "copyright" | "personal_rights" | "other"
+    reason: text("reason").notNull(),
+    details: text("details").notNull(),
+    reporterName: text("reporter_name").notNull(),
+    reporterEmail: text("reporter_email").notNull(),
+    locale: text("locale").notNull(),
+    // "open" | "removed" | "rejected"
+    status: text("status").notNull().default("open"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+  },
+  (table) => [
+    uniqueIndex("logo_reports_open_unique")
+      .on(table.eventId, sql`lower(${table.reporterEmail})`, table.target)
+      .where(sql`${table.status} = 'open'`),
+  ],
+);
+
+export type LogoReportRecord = typeof logoReports.$inferSelect;

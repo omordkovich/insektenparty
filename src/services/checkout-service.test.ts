@@ -33,6 +33,7 @@ vi.mock("@/repositories/checkout-repository", () => ({
   isPurchaseCreditConsumed: vi.fn(async () => false),
   hidePurchasedEventBadge: vi.fn(async () => true),
 }));
+vi.mock("@/lib/cloudinary-logo", () => ({ destroyLogo: vi.fn(async () => undefined) }));
 vi.mock("@/services/event-service", () => ({
   createEventForOwner: vi.fn(async () => ({ ok: true, data: { slug: "mein-event-ab12" } })),
 }));
@@ -66,6 +67,7 @@ const { getEventForNotification, getEventPlanInfo } = await import("@/repositori
 const { denyIfOver, getEventLifecycle } = await import("@/services/event-lifecycle-service");
 const { getUserContact } = await import("@/repositories/user-repository");
 const { sendEmail } = await import("@/lib/email");
+const { destroyLogo } = await import("@/lib/cloudinary-logo");
 const { stripeLivemode } = await import("@/lib/stripe");
 const { PRODUCTS: CATALOG } = await import("@/lib/products");
 const { getUserEntitlements } = await import("@/services/entitlement-service");
@@ -546,6 +548,10 @@ const paidRow = (overrides: Record<string, unknown> = {}) =>
     ...overrides,
   });
 
+// What refundPurchase returns: the refunded purchase plus the events it took back.
+const refundedRow = (deletedEvents: { id: string; ownerId: string }[]) =>
+  ({ ...(paidRow({ status: "refunded" }) as object), deletedEvents }) as never;
+
 function stripeSession(overrides: Record<string, unknown> = {}) {
   return {
     id: SESSION_ID,
@@ -951,13 +957,35 @@ describe("handleStripeEvent", () => {
   });
 
   it("refunds on a full refund", async () => {
-    vi.mocked(repo.refundPurchase).mockResolvedValue(paidRow({ status: "refunded" }));
+    vi.mocked(repo.refundPurchase).mockResolvedValue(refundedRow([]));
     await handleStripeEvent(event("charge.refunded", { payment_intent: "pi_1", amount: 99, amount_refunded: 99 }));
     expect(repo.refundPurchase).toHaveBeenCalledWith("pi_1");
   });
 
+  it("destroys the logo image of every event the refund deleted", async () => {
+    vi.mocked(destroyLogo).mockClear();
+    vi.mocked(repo.refundPurchase).mockResolvedValue(
+      refundedRow([
+        { id: "e1", ownerId: "u1" },
+        { id: "e2", ownerId: "u1" },
+      ]),
+    );
+    await handleStripeEvent(event("charge.refunded", { payment_intent: "pi_1", amount: 99, amount_refunded: 99 }));
+    expect(destroyLogo).toHaveBeenCalledTimes(2);
+    expect(destroyLogo).toHaveBeenCalledWith("u1", "e1");
+    expect(destroyLogo).toHaveBeenCalledWith("u1", "e2");
+  });
+
+  it("still finishes the refund when destroying an image rejects", async () => {
+    vi.mocked(destroyLogo).mockRejectedValueOnce(new Error("cloudinary"));
+    vi.mocked(repo.refundPurchase).mockResolvedValue(refundedRow([{ id: "e1", ownerId: "u1" }]));
+    await expect(
+      handleStripeEvent(event("charge.refunded", { payment_intent: "pi_1", amount: 99, amount_refunded: 99 })),
+    ).resolves.toBeUndefined();
+  });
+
   it("reads a payment intent object on a refund", async () => {
-    vi.mocked(repo.refundPurchase).mockResolvedValue(paidRow({ status: "refunded" }));
+    vi.mocked(repo.refundPurchase).mockResolvedValue(refundedRow([]));
     await handleStripeEvent(event("charge.refunded", { payment_intent: { id: "pi_2" }, amount: 99, amount_refunded: 99 }));
     expect(repo.refundPurchase).toHaveBeenCalledWith("pi_2");
   });

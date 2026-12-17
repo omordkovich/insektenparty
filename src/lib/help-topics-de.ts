@@ -44,7 +44,7 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     id: "edit-event",
     question: "Wie bearbeite ich mein Event?",
     answer:
-      "Öffne deine Event-Seite - du findest sie auf der Startseite unter „Meine Events“. Überschrift, Begrüßungstext, Ort, Termin und Kontaktangaben bearbeitest du direkt auf der Seite über den Stift. Neben dem Logo findest du drei Symbole: Über die Palette wechselst du das Design mit einem Klick, über „Aa“ wählst du in einem freigeschalteten Event eigene Schriften, Schriftgrößen und Farben, und über das Zahnrad änderst du Sprache, Passwort, Teilnehmerzahl und deine Fragen an die Gäste.",
+      "Öffne deine Event-Seite - du findest sie auf der Startseite unter „Meine Events“. Überschrift, Begrüßungstext, Ort, Termin und Kontaktangaben bearbeitest du direkt auf der Seite über den Stift. Neben dem Logo findest du mehrere Symbole: Das Bild-Symbol lädt in einem freigeschalteten Event ein eigenes Logo hoch oder löscht es wieder (in einem kostenlosen Event zeigt es dir, wie du es freischaltest). Die Palette wechselt das Design mit einem Klick. Über „Aa“ wählst du in einem freigeschalteten Event eigene Schriften, Schriftgrößen und Farben. Über das Zahnrad änderst du Sprache, Passwort, Teilnehmerzahl und deine Fragen an die Gäste.",
     inCatalog: true,
   },
   {
@@ -90,10 +90,24 @@ export const HELP_TOPICS_DE: HelpTopicSource[] = [
     inCatalog: false,
   },
   {
+    id: "own-logo",
+    question: "Wie lade ich ein eigenes Logo für mein Event hoch?",
+    answer:
+      "Ein eigenes Logo gibt es in einem freigeschalteten Event. Öffne deine Event-Seite und tippe auf das Bild-Symbol neben dem Logo. Wähle ein JPG oder PNG (bis 10 MB), verschiebe und zoome es, bis im Kreis der richtige Ausschnitt zu sehen ist, und bestätige, dass du die Rechte am Bild hast und abgebildete Personen einverstanden sind. Gespeichert wird das Bild höchstens 256 x 256 Pixel groß, Metadaten wie Standortangaben werden entfernt. Das Logo erscheint rund auf deiner Event-Seite und in „Meine Events“ und ist für alle sichtbar, die den Einladungslink kennen. Mit dem Papierkorb-Symbol löschst du es endgültig, dann zeigt dein Event wieder das Logo des Designs; dasselbe passiert, wenn du das Design wechselst. Gäste tippen dafür auf das Logo und wählen in den Event-Infos „Verstoß melden“ - wir prüfen die Meldung und entfernen das Bild, wenn sie berechtigt ist.",
+    inCatalog: false,
+  },
+  {
+    id: "report-content",
+    question: "Wie melde ich einen Verstoß in einem Event?",
+    answer:
+      "Tippe auf der Event-Seite auf das Logo und wähle in den Event-Infos „Verstoß melden“. Du gibst an, was betroffen ist (das Logo, sofern das Event ein eigenes zeigt, die Texte, die Gästeliste oder etwas anderes), den Grund (rechtswidrig oder beleidigend, Urheberrecht, Recht am eigenen Bild oder sonstiges), eine kurze Erklärung, deinen Namen und deine E-Mail-Adresse und bestätigst, dass deine Angaben nach bestem Wissen stimmen. Wir prüfen jede Meldung selbst, nichts läuft automatisch. Beim Logo können wir das Bild direkt entfernen; andere Inhalte entfernen wir selbst und markieren die Meldung dann als erledigt, oder wir lehnen sie ab. Du bekommst eine Bestätigung und das Ergebnis per E-Mail. Wird etwas entfernt, erfährt der Veranstalter per E-Mail, was entfernt wurde und warum, kann der Entscheidung per Antwort an info@gastzilla.de widersprechen und natürlich auch den Rechtsweg gehen. Die Meldedaten bleiben gespeichert, bis das Event gelöscht wird. Als Veranstalter siehst du die Meldefunktion nicht in deinem eigenen Event.",
+    inCatalog: false,
+  },
+  {
     id: "buy-extras",
     question: "Was kosten die Extras und wie bezahle ich?",
     answer: (locale) =>
-      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen, Termin bis 12 Monate im Voraus und eigenen Schriften und Farben für deine Event-Seite. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne „made with Gastzilla“-Logo ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Kaufen kannst du sie direkt in GASTZILLA: beim Erstellen oder in den Einstellungen deines Events und auf den Design-Seiten.`,
+      `Ein freigeschaltetes Event kostet ${formatPrice(PRODUCTS.paid_event.priceCents, locale)} - mit allen Designs, Terminabstimmung, Termin offen lassen, Termin bis 12 Monate im Voraus und eigenen Schriften und Farben und einem eigenen Logo für deine Event-Seite. Ein einzelnes Premium-Design kostet ${formatPrice(PRODUCTS.theme.priceCents, locale)}, eine Event-Seite ohne „made with Gastzilla“-Logo ${formatPrice(PRODUCTS.no_badge.priceCents, locale)}. Kaufen kannst du sie direkt in GASTZILLA: beim Erstellen oder in den Einstellungen deines Events und auf den Design-Seiten.`,
     inCatalog: true,
   },
   {

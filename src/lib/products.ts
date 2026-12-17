@@ -20,6 +20,7 @@ export const PAID_EVENT_FEATURE_KEYS = [
   "terminOffenLassen",
   "datumBis12Monate",
   "schriftenUndFarben",
+  "eigenesLogo",
 ] as const;
 
 const PRICE_FORMAT: Record<Locale, (euros: number, cents: string) => string> = {

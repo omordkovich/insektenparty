@@ -289,7 +289,9 @@ export async function markPurchaseExpired(sessionId: string): Promise<void> {
 // upgraded with it (deleted together with its guests) and a hidden badge.
 // Under the buyer's ledger lock so a credit isn't spent while it is removed.
 // Undefined = no paid purchase with this payment (unknown or already refunded).
-export async function refundPurchase(paymentIntentId: string): Promise<PurchaseRecord | undefined> {
+export async function refundPurchase(
+  paymentIntentId: string,
+): Promise<(PurchaseRecord & { deletedEvents: { id: string; ownerId: string }[] }) | undefined> {
   return getDb().transaction(async (tx) => {
     const [current] = await tx
       .select({ userId: purchases.userId })
@@ -317,11 +319,17 @@ export async function refundPurchase(paymentIntentId: string): Promise<PurchaseR
     }
 
     const buyerId = refunded.userId;
-    if (!buyerId) return refunded;
+    if (!buyerId) return { ...refunded, deletedEvents: [] };
+    let deletedEvents: { id: string; ownerId: string }[] = [];
     const ownEvent = (ids: string[]) => and(inArray(events.id, ids), eq(events.ownerId, buyerId));
 
     if (rollback.deleteEventIds.length > 0) {
-      await tx.delete(events).where(ownEvent(rollback.deleteEventIds));
+      const removed = await tx
+        .delete(events)
+        .where(ownEvent(rollback.deleteEventIds))
+        .returning({ id: events.id, ownerId: events.ownerId });
+      // ownEvent matches on ownerId, so it is always the buyer here.
+      deletedEvents = removed.map((event) => ({ id: event.id, ownerId: buyerId }));
     }
     if (rollback.showBadgeEventIds.length > 0) {
       await tx.update(events).set({ badgeHidden: false, updatedAt: now }).where(ownEvent(rollback.showBadgeEventIds));
@@ -333,7 +341,7 @@ export async function refundPurchase(paymentIntentId: string): Promise<PurchaseR
         .set({ theme: REFUND_FALLBACK_THEME, updatedAt: now })
         .where(and(eq(events.ownerId, buyerId), eq(events.theme, theme), eq(events.plan, "free")));
     }
-    return refunded;
+    return { ...refunded, deletedEvents };
   });
 }
 

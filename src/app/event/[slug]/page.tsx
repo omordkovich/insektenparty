@@ -78,6 +78,7 @@ export default async function EventPage({ params, searchParams }: EventPageProps
         config={config}
         logoHref={isOwner ? "/" : `/event/${slug}/info`}
         readOnly={readOnly}
+        customLogo={view.logoUrl !== null}
         themeEdit={
           unlock
             ? {
@@ -92,6 +93,8 @@ export default async function EventPage({ params, searchParams }: EventPageProps
                 unlock,
                 plan: view.plan,
                 style: view.style,
+                logoUrl: view.logoUrl,
+                logoUploadAllowed: view.logoUploadAllowed,
               }
             : undefined
         }

@@ -1,11 +1,12 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-// Signed links of the feedback feature (feedback page, moderation, unsubscribe):
+// Signed links of the feedback feature (feedback page, moderation, unsubscribe,
+// logo report review):
 // `<base64url(JSON payload)>.<base64url(HMAC-SHA256)>`. Nothing is stored -
 // the server only checks the signature. Changing FEEDBACK_SECRET makes every
 // link invalid. Kept free of Next.js so it can be tested.
 
-export type FeedbackTokenKind = "feedback" | "moderate" | "unsubscribe";
+export type FeedbackTokenKind = "feedback" | "moderate" | "unsubscribe" | "logo_report";
 
 // The feedback link is valid for this many days after the mail went out.
 export const FEEDBACK_LINK_VALID_DAYS = 30;

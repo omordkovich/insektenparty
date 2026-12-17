@@ -42,3 +42,17 @@ describe("feedback tokens", () => {
     }
   });
 });
+
+describe("logo report tokens", () => {
+  it("round-trips for its own kind only, with an expiry", () => {
+    const token = signFeedbackToken({ kind: "logo_report", id: "r1", exp: "2027-01-16" }, S);
+    expect(verifyFeedbackToken(token, "logo_report", S, "2027-01-16")).toEqual({ id: "r1" });
+    expect(verifyFeedbackToken(token, "logo_report", S, "2027-01-17")).toBeNull();
+    expect(verifyFeedbackToken(token, "moderate", S, "2026-12-17")).toBeNull();
+  });
+
+  it("is not accepted where a review moderation token is expected", () => {
+    const token = signFeedbackToken({ kind: "moderate", id: "r1" }, S);
+    expect(verifyFeedbackToken(token, "logo_report", S, "2026-12-17")).toBeNull();
+  });
+});

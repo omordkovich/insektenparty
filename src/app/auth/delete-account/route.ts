@@ -2,6 +2,7 @@ import { apiErrors } from "@/i18n/api-errors";
 import { err } from "@/i18n/errors";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+import { destroyUserLogos } from "@/lib/cloudinary-logo";
 import { getRequestUserId } from "@/lib/supabase/request-auth";
 import { createClient } from "@/lib/supabase/server";
 import { deleteUser } from "@/repositories/user-repository";
@@ -36,6 +37,9 @@ export async function POST(request: Request) {
     console.error("POST /auth/delete-account failed:", error);
     return fail(err("accountDeleteFailed"), 500);
   }
+
+  // The account's events are gone; so must be their uploaded logos (never throws).
+  await destroyUserLogos(userId);
 
   // Clears the session cookies. The user no longer exists, so Supabase may
   // refuse the logout call - irrelevant, the account is gone either way.

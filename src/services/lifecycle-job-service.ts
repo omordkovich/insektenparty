@@ -1,3 +1,4 @@
+import { destroyLogo, isCloudinaryConfigured } from "@/lib/cloudinary-logo";
 import { deletionDate, isDueForDeletion, stichtag } from "@/lib/event-lifecycle";
 import { dueMail, type LifecycleMail } from "@/lib/lifecycle-mails";
 import { deleteEventById, getAllLifecycleRows, markMailSent } from "@/repositories/event-repository";
@@ -6,6 +7,7 @@ import { deleteExpiredUsedFreeEvents } from "@/repositories/entitlement-reposito
 import { deleteHelpUsageBefore } from "@/repositories/help-usage-repository";
 import { deletePendingReviewsCreatedBefore } from "@/repositories/review-repository";
 import { getUsersDueForFeedbackRequest, markFeedbackRequestSent } from "@/repositories/user-repository";
+import { sweepOrphanLogos } from "@/services/event-logo-service";
 import { sendMissingConfirmations, sendNoEffectReminder } from "@/services/checkout-service";
 import { sendFeedbackRequestMail, sendLifecycleMail } from "@/services/notification-service";
 
@@ -16,7 +18,7 @@ export const PENDING_REVIEW_MAX_DAYS = 30;
 // it was sent, so a second run on the same day does nothing. `<=` rules in
 // dueMail / isDueForDeletion catch up on a skipped day. An error on one
 // event is logged and never stops the others; its mail is retried next run.
-export async function runLifecycleJob(today: string): Promise<{ mailed: number; deleted: number }> {
+export async function runLifecycleJob(today: string): Promise<{ mailed: number; deleted: number; logosSwept: number }> {
   const rows = await getAllLifecycleRows();
   let mailed = 0;
   let deleted = 0;
@@ -29,6 +31,14 @@ export async function runLifecycleJob(today: string): Promise<{ mailed: number; 
         deleted += 1;
       } catch (error) {
         console.error(`Lifecycle job: deleting event ${row.id} failed:`, error);
+        continue;
+      }
+      if (row.ownerId && isCloudinaryConfigured()) {
+        try {
+          await destroyLogo(row.ownerId, row.id);
+        } catch (error) {
+          console.error(`Lifecycle job: destroying the logo of event ${row.id} failed:`, error);
+        }
       }
       continue;
     }
@@ -76,7 +86,17 @@ export async function runLifecycleJob(today: string): Promise<{ mailed: number; 
   } catch (error) {
     console.error("Lifecycle job: forgetting used free events of deleted accounts failed:", error);
   }
-  return { mailed, deleted };
+  // Uploaded logos that no event refers to any more (a failed earlier
+  // cleanup, a deleted account): the images must not outlive their event.
+  let logosSwept = 0;
+  if (isCloudinaryConfigured()) {
+    try {
+      logosSwept = await sweepOrphanLogos();
+    } catch (error) {
+      console.error("Lifecycle job: sweeping orphan logos failed:", error);
+    }
+  }
+  return { mailed, deleted, logosSwept };
 }
 
 // "Wie gefällt dir GASTZILLA?" - once per account, the day after sign-up.

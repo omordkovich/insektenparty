@@ -407,6 +407,29 @@ export function PrivacyEn() {
           USA, the European Commission’s standard contractual clauses apply.
           More information: <ExternalLink href="https://cloudinary.com/privacy" />
         </p>
+        <p>
+          <strong>Your own logos:</strong> For paid events you can upload your
+          own logo (JPG or PNG). We scale it down to at most 256 x 256 pixels,
+          convert it to WebP and remove metadata such as EXIF and location
+          data. We store the image with Cloudinary in a separate Cloudinary
+          account used only for uploaded logos; Cloudinary acts as our
+          processor (Art. 28 GDPR). The purpose is to show the logo on your
+          event page and in “My events”. The logo is visible to everyone who
+          has the invitation link. The legal basis is performance of the
+          contract (Art. 6(1)(b) GDPR). When you upload, you confirm that you
+          hold the rights to the image and that any people shown agree; we
+          store the time of this confirmation as proof (Art. 6(1)(f) GDPR).
+        </p>
+        <p>
+          <strong>Reports:</strong> Guests can report content of an event via “Report a problem” (logo, texts, guest list, other). For this we collect the affected area, the reason (unlawful or offensive, copyright, right to one’s own image, other), the explanation, the reporter’s name and e-mail
+          address, and the confirmation that the report is made in good faith.
+          We use this data to review the report, to send the reporter a
+          confirmation and the result, and to tell the host the affected area and the reason. The
+          host can object to the decision by e-mail to <EmailLink />. The legal
+          basis is our legitimate interest in detecting and removing unlawful
+          content (Art. 6(1)(f) GDPR). The report is deleted together with the
+          event.
+        </p>
       </Section>
 
       <Section title="14. Fonts">
@@ -554,6 +577,15 @@ export function PrivacyEn() {
           <li>
             <strong>Server log files:</strong> only briefly, then deleted
             automatically.
+          </li>
+          <li>
+            <strong>Your own logos:</strong> until you delete them, change the
+            event’s design or the event is deleted (including automatically
+            after it expires, on a refund of the event, or with your account).
+            A daily job removes any leftovers.
+          </li>
+          <li>
+            <strong>Reports:</strong> until the event is deleted.
           </li>
           <li>
             <strong>Reviews:</strong> published ones until you withdraw your

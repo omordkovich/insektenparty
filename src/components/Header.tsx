@@ -10,11 +10,15 @@ type HeaderProps = {
   /** Owner only: the toolbar (Designs, Schriften & Farben, Einstellungen)
    *  at the logo's corner. */
   themeEdit?: Omit<EventOwnerToolbarProps, "className">;
-  /** The event is over: no toolbar, whatever `themeEdit` says. */
+  /** The event is over: only "Logo löschen" stays in the toolbar (and only
+   *  with a logo), whatever else `themeEdit` says. */
   readOnly?: boolean;
+  /** The host's own logo (paid event): round, always 256 px. Guests report
+   *  it on the event info page the logo links to. */
+  customLogo?: boolean;
 };
 
-export function Header({ config, logoHref, themeEdit, readOnly = false }: HeaderProps) {
+export function Header({ config, logoHref, themeEdit, readOnly = false, customLogo = false }: HeaderProps) {
   return (
     <header className="relative flex items-center justify-center overflow-hidden pt-6 pb-4">
       <FloatingAccents accentOne={config.assets.accentOne} accentTwo={config.assets.accentTwo} />
@@ -29,12 +33,12 @@ export function Header({ config, logoHref, themeEdit, readOnly = false }: Header
             alt={`${config.title} Logo`}
             width={256}
             height={256}
-            className="h-auto w-64"
+            className={customLogo ? "h-64 w-64 rounded-full object-cover" : "h-auto w-64"}
             preload
           />
         </Link>
-        {themeEdit && !readOnly ? (
-          <EventOwnerToolbar {...themeEdit} className="absolute bottom-2 left-full ml-3" />
+        {themeEdit && (!readOnly || themeEdit.logoUrl !== null) ? (
+          <EventOwnerToolbar {...themeEdit} readOnly={readOnly} className="absolute bottom-2 left-full ml-3" />
         ) : null}
       </div>
     </header>

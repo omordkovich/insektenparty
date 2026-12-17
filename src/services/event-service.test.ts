@@ -17,12 +17,14 @@ vi.mock("@/repositories/event-repository", () => ({
   updateEvent: vi.fn(async (_id: string, _owner: string, fields: Record<string, unknown>) => fields),
   createEvent: vi.fn(),
   deleteEvent: vi.fn(),
+  getEventLogoInfo: vi.fn(async () => ({ plan: "free", logoUrl: null })),
   getEventAddress: vi.fn(async () => ({ slug: "anna-sommerfest-k7q2xm", slugKey: "k7q2xm", slugName: "anna" })),
 }));
 vi.mock("@/services/event-lifecycle-service", () => ({
   EVENT_OVER_ERROR: { key: "eventOver" },
   denyIfOver: vi.fn(async () => null),
 }));
+vi.mock("@/lib/cloudinary-logo", () => ({ destroyLogo: vi.fn(async () => undefined) }));
 vi.mock("@/services/entitlement-service", () => ({ getUserEntitlements: vi.fn() }));
 vi.mock("@/repositories/user-repository", () => ({ getUserDisplayName: vi.fn(async () => "Anna Müller") }));
 vi.mock("@/repositories/date-poll-repository", () => ({
@@ -34,8 +36,9 @@ vi.mock("@/lib/date-poll", async (importOriginal) => ({
   todayInBerlin: () => "2026-07-01",
 }));
 
-const { createEventForOwner, updateEventForOwner } = await import("@/services/event-service");
-const { createEvent, getEventAddress, getEventPlanInfo, getEventStyle, getEventTheme, updateEvent } = await import(
+const { createEventForOwner, deleteEventForOwner, updateEventForOwner } = await import("@/services/event-service");
+const { destroyLogo } = await import("@/lib/cloudinary-logo");
+const { createEvent, deleteEvent, getEventAddress, getEventLogoInfo, getEventPlanInfo, getEventStyle, getEventTheme, updateEvent } = await import(
   "@/repositories/event-repository"
 );
 const { getUserEntitlements } = await import("@/services/entitlement-service");
@@ -699,5 +702,65 @@ describe("updateEventForOwner - fonts and colors", () => {
     vi.mocked(getEventStyle).mockResolvedValue({ accentColor: "#654321" });
     expect(await update({ theme: "weiss", style: { accentColor: "#123456" } })).toMatchObject({ ok: true });
     expect(vi.mocked(updateEvent).mock.calls[0][2]).toEqual({ theme: "weiss", style: { accentColor: "#123456" } });
+  });
+});
+
+describe("own logo on design change and delete", () => {
+  const LOGO = "https://res.cloudinary.com/x/image/upload/v1/upload/owner-id/event-id.webp";
+
+  beforeEach(() => {
+    vi.mocked(updateEvent).mockClear();
+    vi.mocked(destroyLogo).mockClear();
+    vi.mocked(getEventTheme).mockResolvedValue("natur");
+    vi.mocked(getEventPlanInfo).mockResolvedValue({ ownerId: "owner-id", plan: "paid", createdOn: "2026-07-01" });
+    vi.mocked(getEventStyle).mockResolvedValue({});
+    vi.mocked(getEventLogoInfo).mockResolvedValue({ plan: "paid", logoUrl: LOGO });
+  });
+
+  it("clears the logo in the same update and destroys the image after it", async () => {
+    expect(await update({ theme: "weiss" })).toMatchObject({ ok: true });
+    expect(vi.mocked(updateEvent).mock.calls[0][2]).toMatchObject({
+      theme: "weiss",
+      logoUrl: null,
+      logoRightsConfirmedAt: null,
+    });
+    expect(destroyLogo).toHaveBeenCalledWith("owner-id", "event-id");
+  });
+
+  it("does not destroy the image when saving fails", async () => {
+    vi.mocked(updateEvent).mockResolvedValueOnce(undefined);
+    expect(await update({ theme: "weiss" })).toMatchObject({ ok: false, status: 404 });
+    expect(destroyLogo).not.toHaveBeenCalled();
+  });
+
+  it("keeps the logo when the design stays the same", async () => {
+    expect(await update({ theme: "natur" })).toMatchObject({ ok: true });
+    expect(vi.mocked(updateEvent).mock.calls[0][2]).not.toHaveProperty("logoUrl");
+    expect(destroyLogo).not.toHaveBeenCalled();
+  });
+
+  it("changes the design without logo handling when there is no logo", async () => {
+    vi.mocked(getEventLogoInfo).mockResolvedValue({ plan: "paid", logoUrl: null });
+    expect(await update({ theme: "weiss" })).toMatchObject({ ok: true });
+    expect(vi.mocked(updateEvent).mock.calls[0][2]).not.toHaveProperty("logoUrl");
+    expect(destroyLogo).not.toHaveBeenCalled();
+  });
+
+  it("destroys the image when the event is deleted", async () => {
+    vi.mocked(deleteEvent).mockResolvedValueOnce({ id: "event-id", logoUrl: LOGO });
+    expect(await deleteEventForOwner("event-id", "owner-id")).toEqual({ ok: true, data: { ok: true } });
+    expect(destroyLogo).toHaveBeenCalledWith("owner-id", "event-id");
+  });
+
+  it("does not call Cloudinary when a deleted event had no logo", async () => {
+    vi.mocked(deleteEvent).mockResolvedValueOnce({ id: "event-id", logoUrl: null });
+    expect(await deleteEventForOwner("event-id", "owner-id")).toMatchObject({ ok: true });
+    expect(destroyLogo).not.toHaveBeenCalled();
+  });
+
+  it("stays ok when destroying the image rejects", async () => {
+    vi.mocked(deleteEvent).mockResolvedValueOnce({ id: "event-id", logoUrl: LOGO });
+    vi.mocked(destroyLogo).mockRejectedValueOnce(new Error("cloudinary down"));
+    expect(await deleteEventForOwner("event-id", "owner-id")).toEqual({ ok: true, data: { ok: true } });
   });
 });

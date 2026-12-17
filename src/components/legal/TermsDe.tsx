@@ -48,7 +48,7 @@ export function TermsDe() {
           insbesondere weitere Events, die Freischaltung eines Events (alle
           Designs inklusive, Terminabstimmung, Termin vorerst offen lassen, ein
           Termin bis zu zwölf Monate nach dem Erstellen sowie eigene
-          Schriftarten, Schriftgrößen und Farben für die Event-Seite), einzelne
+          Schriftarten, Schriftgrößen und Farben für die Event-Seite sowie ein eigenes Logo), einzelne
           Premium-Designs sowie eine Event-Seite ohne den Hinweis „made with
           GASTZILLA“. Umfang und Preis der jeweiligen Erweiterung ergeben sich
           aus der Beschreibung im Bestellvorgang.
@@ -177,8 +177,20 @@ export function TermsDe() {
           von dir eingegebenen Daten Dritter verwenden darfst.
         </p>
         <p>
+          Bei kostenpflichtigen Events kannst du ein eigenes Logo hochladen
+          (JPG oder PNG). Dafür bestätigst du jedes Mal, dass du alle Rechte an
+          dem Bild hast (insbesondere Urheber- und Markenrechte) und dass
+          abgebildete Personen einverstanden sind (Recht am eigenen Bild). Das
+          Logo ist für alle sichtbar, die den Einladungslink kennen. Rechtswidrige
+          Bilder und Bilder, die Rechte Dritter verletzen, sind untersagt. Gäste können Verstöße gegen diese Regeln (Logo, Texte, Gästeliste) melden: Ein Tipp auf das Logo öffnet die Event-Infos mit „Verstoß melden“. Wir prüfen jede Meldung.
+        </p>
+        <p>
           Wir dürfen Inhalte, die gegen diese Regeln verstoßen, entfernen und
-          Konten bei schwerwiegenden oder wiederholten Verstößen sperren.
+          Konten bei schwerwiegenden oder wiederholten Verstößen sperren. Ein
+          Logo, das nach einer Meldung entfernt wird, erstatten wir nicht. Du
+          stellst uns im gesetzlich zulässigen Rahmen von Ansprüchen Dritter
+          frei, die wegen eines von dir hochgeladenen Logos gegen uns erhoben
+          werden, einschließlich der angemessenen Kosten der Rechtsverteidigung.
         </p>
       </Section>
 
