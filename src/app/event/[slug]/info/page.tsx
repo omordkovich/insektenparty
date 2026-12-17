@@ -3,12 +3,15 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { eventLocale } from "@/i18n/request-locale";
 import { EventExpiredPage } from "@/components/EventExpiredPage";
+import { LogoReportDialog } from "@/components/LogoReportDialog";
 import { SiteHeader } from "@/components/SiteHeader";
 import { formatCreatedDate } from "@/lib/calendar";
+import { displayedLogoUrl } from "@/lib/event-logo";
 import { getEventByAddress } from "@/repositories/event-repository";
 import { getUserDisplayName } from "@/repositories/user-repository";
 import { getViewerAccess } from "@/services/event-access-service";
 import { getEventLifecycle } from "@/services/event-lifecycle-service";
+import { getAccountReporter } from "@/services/logo-report-service";
 
 type EventInfoPageProps = {
   params: Promise<{ slug: string }>;
@@ -28,13 +31,20 @@ export default async function EventInfoPage({ params }: EventInfoPageProps) {
   setRequestLocale(locale);
 
   // Like the event page: long past, only the owner still gets in.
-  const [{ isOwner }, lifecycle] = await Promise.all([getViewerAccess(event), getEventLifecycle(event.id)]);
+  const [{ userId, isOwner }, lifecycle] = await Promise.all([getViewerAccess(event), getEventLifecycle(event.id)]);
   if (lifecycle?.stage === "expired" && !isOwner) {
     return <EventExpiredPage />;
   }
 
   const t = await getTranslations("event");
   const ownerName = event.ownerId ? await getUserDisplayName(event.ownerId) : null;
+  // "Verstoß melden" (DSA notice) lives here: only for guests, always. The logo
+  // is reportable only while the event shows the host's own logo (as on the
+  // event page).
+  const reportableLogo = isOwner ? null : displayedLogoUrl(event);
+  // Signed in: the report goes out under the account's name and e-mail, without
+  // reCAPTCHA (see submitLogoReport).
+  const reporter = userId && !isOwner ? await getAccountReporter(userId) : null;
 
   return (
     <>
@@ -54,6 +64,11 @@ export default async function EventInfoPage({ params }: EventInfoPageProps) {
         >
           {t("backToEvent")}
         </Link>
+        {!isOwner ? (
+          <div className="mt-3">
+            <LogoReportDialog eventId={event.id} logoUrl={reportableLogo} reporter={reporter} />
+          </div>
+        ) : null}
       </main>
     </>
   );
